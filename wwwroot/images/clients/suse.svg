@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 88" width="220" height="88">
+  <g transform="translate(68,6)">
+    <path d="M18 32c-2-11 7-22 22-24 14-2 27 4 32 14 2 4 1 11-4 13-4 2-9-1-9-5 0-3 2-5 5-5-2-4-8-6-16-6-10 0-17 6-17 13 0 5 4 9 10 9h20c4 0 7-2 9-5" fill="none" stroke="#30BA78" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="62" cy="18" r="3" fill="#0C322C"/>
+  </g>
+  <text x="110" y="74" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="800" fill="#0C322C" letter-spacing="4">SUSE</text>
+</svg>

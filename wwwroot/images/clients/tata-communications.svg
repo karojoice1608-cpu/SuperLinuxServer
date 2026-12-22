@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 72" width="272" height="72">
+  <g transform="translate(10,24)">
+    <!-- Authentic TATA geometric wordmark (matching official Tata Communications horizontal header) -->
+    <!-- T -->
+    <polygon points="0,0 24,0 24,5.5 15,5.5 15,24 9,24 9,5.5 0,5.5" fill="#1256A0"/>
+    <!-- A -->
+    <polygon points="31,0 38.5,0 47.5,24 40.5,24 34.75,7.5 29,24 22,24" fill="#1256A0"/>
+    <!-- T -->
+    <polygon points="48,0 72,0 72,5.5 63,5.5 63,24 57,24 57,5.5 48,5.5" fill="#1256A0"/>
+    <!-- A -->
+    <polygon points="79,0 86.5,0 95.5,24 88.5,24 82.75,7.5 77,24 70,24" fill="#1256A0"/>
+    <!-- COMMUNICATIONS -->
+    <text x="103" y="21.5" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="600" fill="#111827" letter-spacing="0.35">COMMUNICATIONS</text>
+  </g>
+</svg>

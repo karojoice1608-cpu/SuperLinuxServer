@@ -1,0 +1,1592 @@
+@{
+    ViewData["Title"] = "Enterprise Linux Dedicated Servers";
+}
+
+<!-- ====================================================================
+     HERO SECTION: DEDICATED SERVERS (Turquoise bg, Deep Blue heading, White highlights, Electric Blue buttons)
+     ==================================================================== -->
+<section class="hero-banner">
+    <div class="container position-relative">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6">
+                <div class="hero-tag">
+                    <i class="bi bi-hdd-rack-fill"></i> HIGH-PERFORMANCE BARE METAL HOSTING
+                </div>
+                <h1 class="display-5 fw-bold">
+                    Power Your Business with Enterprise-Grade <span class="text-white">Linux Dedicated Servers.</span>
+                </h1>
+                <p class="hero-desc">
+                    Experience uncompromising speed, powerful dedicated hardware, and complete server control. Built for demanding workloads, high-traffic websites, and businesses that need maximum reliability.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mb-3">
+                    <a href="#dedicated-plans" class="btn btn-sls-red btn-lg rounded-pill px-4">
+                        <i class="bi bi-hdd-stack me-2"></i>View Dedicated Plans
+                    </a>
+                </div>
+                <!-- White Highlights -->
+                <div class="hero-highlights">
+                    <div class="hero-highlight-item">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>100% Dedicated Bare Metal</span>
+                    </div>
+                    <div class="hero-highlight-item">
+                        <i class="bi bi-cpu-fill"></i>
+                        <span>Zero Virtualization Overhead</span>
+                    </div>
+                    <div class="hero-highlight-item">
+                        <i class="bi bi-terminal-fill"></i>
+                        <span>Out-of-Band IPMI / iDRAC</span>
+                    </div>
+                    <div class="hero-highlight-item">
+                        <i class="bi bi-shield-check"></i>
+                        <span>99.99% Hardware & Power SLA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Bare-Metal Dedicated Server Visual Showcase with Integrated 3-Step Process -->
+            <div class="col-lg-6">
+                <div class="hero-datacenter-wrapper">
+                    <div class="hero-datacenter-card">
+                        <img src="~/images/linux-datacenter-server.jpg" asp-append-version="true" alt="High Performance Enterprise Linux Infrastructure" class="hero-datacenter-img" />
+
+                        <!-- Top Floating Status Pill -->
+                        <div class="hero-datacenter-top-pill">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="server-status-dot"></span>
+                                <span class="fw-semibold">Single-Tenant AMD EPYC Bare Metal</span>
+                            </div>
+                            <span class="badge-stat">
+                                <i class="bi bi-shield-check text-success me-1"></i> 99.99% SLA
+                            </span>
+                        </div>
+
+                        <!-- Integrated 3-Step Process in Banner -->
+                        <div class="hero-banner-stepper">
+                            <div class="stepper-header">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="stepper-tag">How It Works</span>
+                                    <span class="stepper-heading">Deploy Your Dedicated Server in Three Steps</span>
+                                </div>
+                                <span class="stepper-subtext d-none d-sm-inline">
+                                    <i class="bi bi-cpu-fill text-danger me-1"></i> Zero Virtualization Overhead
+                                </span>
+                            </div>
+
+                            <div class="stepper-items-grid">
+                                <!-- Step 1 -->
+                                <a href="#dedicated-plans" class="stepper-step-item" title="Pick Server">
+                                    <span class="stepper-step-num">1</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Pick Server</span>
+                                        <span class="stepper-step-desc">Choose from dedicated plans or custom specs.</span>
+                                    </div>
+                                </a>
+
+                                <!-- Step 2 -->
+                                <a href="#calculator" class="stepper-step-item" title="Server Setup">
+                                    <span class="stepper-step-num">2</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Server Setup</span>
+                                        <span class="stepper-step-desc">Hardware RAID and Linux OS are configured.</span>
+                                    </div>
+                                </a>
+
+                                <!-- Step 3 -->
+                                <a href="#get-started" class="stepper-step-item" title="Move In">
+                                    <span class="stepper-step-num">3</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Move In</span>
+                                        <span class="stepper-step-desc">Full root &amp; IPMI access with team help.</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 2: INTERACTIVE 3-TAB DEDICATED SERVER OVERVIEW
+     ==================================================================== -->
+<section id="server-capabilities" class="py-5 bg-sls-white">
+    <div class="container py-lg-4">
+        <div class="text-center mb-4">
+            <span class="badge bg-sls-soft-grey text-danger border border-2 px-3 py-1 rounded-pill text-uppercase mb-2" style="letter-spacing: 0.5px; font-weight: 700; border-color: var(--sls-primary-red) !important;">
+                Dedicated Server Architecture
+            </span>
+            <h2 class="display-6 fw-bold mb-3">Everything You Need in a Powerful Linux Dedicated Server</h2>
+            <p class="text-muted mx-auto" style="max-width: 720px;">
+                Discover the features, hardware capabilities, and operating systems designed to deliver exceptional performance, flexibility, and complete server control.
+            </p>
+        </div>
+
+        <!-- Horizontal 2-Tab Navigation -->
+        <div class="d-flex justify-content-center mb-5">
+            <ul class="nav comparison-tabs-nav" id="serverCapabilitiesTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="cap-features-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-cap-features" type="button" role="tab"
+                            aria-controls="tab-cap-features" aria-selected="true">
+                        <i class="bi bi-stars"></i> Key Features &amp; Benefits
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="cap-os-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-cap-os" type="button" role="tab"
+                            aria-controls="tab-cap-os" aria-selected="false">
+                        <i class="bi bi-disc-fill"></i> Linux Operating Systems
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Tab Panels -->
+        <div class="tab-content" id="serverCapabilitiesTabsContent">
+            <!-- TAB 1: KEY FEATURES & BENEFITS -->
+            <div class="tab-pane fade show active" id="tab-cap-features" role="tabpanel" aria-labelledby="cap-features-tab">
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-hdd-rack-fill"></i>
+                            </div>
+                            <h4>Dedicated Physical Hardware</h4>
+                            <p>Exclusive server resources designed to deliver consistent performance without sharing physical hardware with other customers.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-speedometer2"></i>
+                            </div>
+                            <h4>High Performance</h4>
+                            <p>Latest-generation processors, enterprise NVMe storage arrays, and low-latency tier-1 bandwidth designed for maximum computing throughput.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-terminal-fill"></i>
+                            </div>
+                            <h4>Full Root Access</h4>
+                            <p>Complete administrative privileges via SSH and IPMI, giving you absolute freedom to configure your server, install software, and manage your Linux environment.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-shield-lock-fill"></i>
+                            </div>
+                            <h4>Advanced Security</h4>
+                            <p>Continuous DDoS protection, robust firewall filtering, kernel hardening, and isolated environments that safeguard your systems 24/7.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h4>Enterprise-Grade Reliability</h4>
+                            <p>Reliable server infrastructure designed to support demanding applications and business-critical workloads.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-sliders"></i>
+                            </div>
+                            <h4>Flexible Server Configuration</h4>
+                            <p>Tailor your server with the exact CPU, memory, drive setup, and Linux distribution that align with your business requirements.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+                            <h4>Easy Scalability</h4>
+                            <p>Upgrade compute capacity, attach additional storage volumes, and scale bandwidth seamlessly as your user base and data requirements expand.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-headset"></i>
+                            </div>
+                            <h4>Technical Assistance</h4>
+                            <p>Certified Linux system administrators and network engineers ready around the clock to support your critical server operations.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-display"></i>
+                            </div>
+                            <h4>Out-of-Band IPMI &amp; KVM</h4>
+                            <p>Access BIOS controls, mount custom ISOs, and troubleshoot your Linux console remotely even if SSH or networking is down.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-patch-check-fill"></i>
+                            </div>
+                            <h4>99.99% Uptime &amp; SLA</h4>
+                            <p>Tier-III/IV redundant power feeds, dual uplinks, and a hardware replacement SLA built for uninterrupted uptime.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-arrow-left-right"></i>
+                            </div>
+                            <h4>Zero-Downtime Migration</h4>
+                            <p>Guided transition of websites, databases, and Linux services from your existing host with seamless encrypted syncing.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card cap-card h-100">
+                            <div class="feature-icon-box">
+                                <i class="bi bi-globe2"></i>
+                            </div>
+                            <h4>Dedicated IPv4 &amp; IPv6</h4>
+                            <p>Dedicated IPv4 addresses and IPv6 blocks with clean reputation and custom reverse DNS (PTR) management included.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: LINUX OPERATING SYSTEMS -->
+            <div class="tab-pane fade" id="tab-cap-os" role="tabpanel" aria-labelledby="cap-os-tab">
+                <div class="row g-4 justify-content-center">
+                    <!-- 1. Ubuntu -->
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="os-card os-showcase-card h-100">
+                            <div class="os-svg-badge mb-3">
+                                <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                                    <circle cx="32" cy="32" r="30" fill="#E95420" />
+                                    <circle cx="32" cy="32" r="14" fill="none" stroke="#FFFFFF" stroke-width="5.5" />
+                                    <circle cx="48" cy="32" r="5" fill="#FFFFFF" stroke="#E95420" stroke-width="2" />
+                                    <circle cx="24" cy="18.1" r="5" fill="#FFFFFF" stroke="#E95420" stroke-width="2" />
+                                    <circle cx="24" cy="45.9" r="5" fill="#FFFFFF" stroke="#E95420" stroke-width="2" />
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold mb-2">Ubuntu</h5>
+                            <p class="small mb-0">24.04 &amp; 22.04 LTS releases optimized for modern apps and containers.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Debian -->
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="os-card os-showcase-card h-100">
+                            <div class="os-svg-badge mb-3">
+                                <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                                    <circle cx="32" cy="32" r="30" fill="#A80030" />
+                                    <path d="M35.5 46.2c-9.8 1-18.3-6.6-18-16.6.3-8.6 7.5-15.6 16.2-15.4 7.3.2 13 6.1 12.6 13.3-.3 5.9-5.1 10.6-11 10.4-4.7-.1-8.4-3.9-8.1-8.6.2-3.6 3.2-6.5 6.8-6.3 2.7.1 4.8 2.4 4.6 5-.1 1.9-1.7 3.4-3.6 3.3" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold mb-2">Debian</h5>
+                            <p class="small mb-0">Universal Linux distribution prized for rock-solid stability and security.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. AlmaLinux -->
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="os-card os-showcase-card h-100">
+                            <div class="os-svg-badge mb-3">
+                                <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                                    <circle cx="32" cy="32" r="30" fill="#0F4266" />
+                                    <path d="M32 14 L38 26 L50 28 L41 37 L43 49 L32 43 L21 49 L23 37 L14 28 L26 26 Z" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+                                    <circle cx="32" cy="14" r="3.5" fill="#FF4649" />
+                                    <circle cx="50" cy="28" r="3.5" fill="#86C43F" />
+                                    <circle cx="43" cy="49" r="3.5" fill="#25C2E3" />
+                                    <circle cx="21" cy="49" r="3.5" fill="#FBBF24" />
+                                    <circle cx="14" cy="28" r="3.5" fill="#38BDF8" />
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold mb-2">AlmaLinux</h5>
+                            <p class="small mb-0">1:1 RHEL binary-compatible enterprise Linux backed by long-term support.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Rocky Linux -->
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="os-card os-showcase-card h-100">
+                            <div class="os-svg-badge mb-3">
+                                <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                                    <circle cx="32" cy="32" r="30" fill="#10B981" />
+                                    <path d="M16 44 L29 22 L39 35 L47 26 L52 44 Z" fill="#FFFFFF" stroke="#065F46" stroke-width="2" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold mb-2">Rocky Linux</h5>
+                            <p class="small mb-0">Community-built enterprise Linux engineered for predictable production workloads.</p>
+                        </div>
+                    </div>
+
+                    <!-- 5. CentOS Stream -->
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="os-card os-showcase-card h-100">
+                            <div class="os-svg-badge mb-3">
+                                <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+                                    <circle cx="32" cy="32" r="30" fill="#262577" />
+                                    <rect x="17" y="17" width="13" height="13" rx="2" fill="#932279" />
+                                    <rect x="34" y="17" width="13" height="13" rx="2" fill="#EFA724" />
+                                    <rect x="17" y="34" width="13" height="13" rx="2" fill="#9CCD2A" />
+                                    <rect x="34" y="34" width="13" height="13" rx="2" fill="#204D9C" />
+                                </svg>
+                            </div>
+                            <h5 class="fw-bold mb-2">CentOS Stream</h5>
+                            <p class="small mb-0">Continuously delivered upstream Linux platform for next-gen enterprise stacks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 4: DEDICATED SERVER PLANS & PRICING (Soft Grey Background)
+     ==================================================================== -->
+<section id="dedicated-plans" class="py-5 section-pricing">
+    <div class="container py-lg-4">
+        <div class="text-center mb-5">
+            <span class="badge bg-white text-danger border border-2 px-3 py-1 rounded-pill text-uppercase mb-2" style="letter-spacing: 0.5px; font-weight: 700; border-color: var(--sls-primary-red) !important;">
+                Server Lineup
+            </span>
+            <h2 class="display-6 fw-bold">Pre-Configured Enterprise Dedicated Servers</h2>
+            <p class="text-muted mx-auto" style="max-width: 650px;">
+                Ready-to-deploy bare-metal machines assembled with redundant hardware. Need custom drive bays or GPU nodes? Contact our enterprise engineers.
+            </p>
+                <!-- Billing Cycle Switcher (Monthly or Yearly) -->
+                <div class="d-flex justify-content-center mt-4">
+                    <div class="billing-term-pill-toggle p-1 bg-white border rounded-pill shadow-sm d-inline-flex gap-1 justify-content-center">
+                        <button type="button" class="btn btn-sm rounded-pill billing-cycle-btn px-4 py-2 active" data-cycle="monthly">
+                            <span>Monthly</span>
+                        </button>
+                        <button type="button" class="btn btn-sm rounded-pill billing-cycle-btn px-4 py-2" data-cycle="yearly">
+                            <span>Yearly</span>
+                            <span class="badge bg-success text-white ms-2 small">Save 17% (2 Months Free)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Savings Highlights Strip -->
+            <div class="savings-highlights-strip mb-5">
+                <div class="row g-2 justify-content-center text-center">
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="savings-chip">
+                            <i class="bi bi-gift-fill text-danger"></i> Pay for 10 months, use for 12 (2 Months Free)
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="savings-chip">
+                            <i class="bi bi-cash-stack text-success"></i> Save up to <span class="currency-val" data-inr="27996">₹27,996</span> yearly on Dedicated Pro
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <div class="savings-chip">
+                            <i class="bi bi-shield-lock-fill text-danger"></i> Need Dual Quad (48 GB) or Dual Hexa (64 GB)? Use calculator below
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                    <div class="row g-4 justify-content-center">
+                        <!-- TIER 1: DEDICATED STARTER (Rs. 9,998 / mo = 2x Rs. 4,999) -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="pricing-card h-100 d-flex flex-column">
+                                <div class="plan-header text-center">
+                                    <h3 class="plan-name">DEDICATED STARTER</h3>
+                                    <p class="plan-tagline">Intel Quad Core bare-metal Linux node for production apps &amp; databases</p>
+
+                                    <div class="plan-price-box" data-inr-monthly="9998" data-inr-original="25998">
+                                        <div class="plan-original-price text-muted text-decoration-line-through small mb-1">
+                                            <span class="orig-currency">₹</span><span class="orig-amount">25,998</span> / mo
+                                        </div>
+                                        <span class="plan-currency">₹</span>
+                                        <span class="plan-amount">9,998</span>
+                                        <span class="plan-period">/ month</span>
+                                        <div class="plan-sub-period text-success fw-bold small mt-1">
+                                            Regular ₹25,998 / mo &mdash; Save ₹16,000 / mo
+                                        </div>
+                                    </div>
+
+                                    <div class="plan-save-pill">
+                                        <i class="bi bi-tag-fill text-success me-1"></i>
+                                        <span class="save-badge-text">Pay yearly to save ₹19,996 (17% off)</span>
+                                    </div>
+
+                                    <div class="specs-grid-4">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Processor</span>
+                                            <span class="spec-val">Intel Quad Core</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">RAM</span>
+                                            <span class="spec-val">8 GB RAM</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Storage</span>
+                                            <span class="spec-val">2 x 500 GB SATA</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Bandwidth</span>
+                                            <span class="spec-val">5 TB / Month</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <ul class="plan-features-list flex-grow-1">
+                                    <li>
+                                        <i class="bi bi-cpu text-danger"></i>
+                                        <span><strong>Intel Quad Core</strong> Processors</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-memory text-danger"></i>
+                                        <span><strong>8 GB RAM</strong> Powered Server</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-hdd-stack text-danger"></i>
+                                        <span><strong>2 x 500 GB</strong> SATA Hard Disks</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-diagram-3 text-danger"></i>
+                                        <span><strong>5 TB</strong> Bandwidth Per Month</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-wifi text-danger"></i>
+                                        <span><strong>100 Mbps</strong> Port Speed</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-check-circle-fill text-success"></i>
+                                        <span><strong>2 Dedicated IP</strong> Addresses</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-code-square text-danger"></i>
+                                        <span>PHP, Node JS, Python</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-database text-danger"></i>
+                                        <span>Maria DB, MySql, Postgres</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-person-check-fill text-success"></i>
+                                        <span><strong>Full Root Access</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-lock-fill text-success"></i>
+                                        <span><strong>FREE SSL</strong> for all sites</span>
+                                    </li>
+                                </ul>
+
+                                <a href="/Contact?service=Dedicated&amp;specs=DEDICATED%20STARTER%20(Intel%20Quad%20Core,%208%20GB%20RAM,%202%20x%20500%20GB%20SATA,%205%20TB%20Bandwidth,%20100%20Mbps,%202%20Dedicated%20IPs)&amp;price=9998" class="btn btn-outline-danger rounded-pill w-100 justify-content-center py-2 fw-bold">
+                                    <span>Buy Now</span> <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- TIER 2: DEDICATED BUSINESS (Rs. 11,998 / mo = 2x Rs. 5,999) -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="pricing-card h-100 d-flex flex-column">
+                                <div class="plan-header text-center">
+                                    <h3 class="plan-name">DEDICATED BUSINESS</h3>
+                                    <p class="plan-tagline">Balanced quad-core compute with doubled RAM &amp; monthly transfer</p>
+
+                                    <div class="plan-price-box" data-inr-monthly="11998" data-inr-original="35998">
+                                        <div class="plan-original-price text-muted text-decoration-line-through small mb-1">
+                                            <span class="orig-currency">₹</span><span class="orig-amount">35,998</span> / mo
+                                        </div>
+                                        <span class="plan-currency">₹</span>
+                                        <span class="plan-amount">11,998</span>
+                                        <span class="plan-period">/ month</span>
+                                        <div class="plan-sub-period text-success fw-bold small mt-1">
+                                            Regular ₹35,998 / mo &mdash; Save ₹24,000 / mo
+                                        </div>
+                                    </div>
+
+                                    <div class="plan-save-pill">
+                                        <i class="bi bi-tag-fill text-success me-1"></i>
+                                        <span class="save-badge-text">Pay yearly to save ₹23,996 (17% off)</span>
+                                    </div>
+
+                                    <div class="specs-grid-4">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Processor</span>
+                                            <span class="spec-val">Intel Quad Core</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">RAM</span>
+                                            <span class="spec-val">16 GB RAM</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Storage</span>
+                                            <span class="spec-val">2 x 500 GB SATA</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Bandwidth</span>
+                                            <span class="spec-val">10 TB / Month</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <ul class="plan-features-list flex-grow-1">
+                                    <li>
+                                        <i class="bi bi-cpu text-danger"></i>
+                                        <span><strong>Intel Quad Core</strong> Processors</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-memory text-danger"></i>
+                                        <span><strong>16 GB RAM</strong> Powered Server</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-hdd-stack text-danger"></i>
+                                        <span><strong>2 x 500 GB</strong> SATA Hard Disks</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-diagram-3 text-danger"></i>
+                                        <span><strong>10 TB</strong> Bandwidth Per Month</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-wifi text-danger"></i>
+                                        <span><strong>100 Mbps</strong> Port Speed</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-check-circle-fill text-success"></i>
+                                        <span><strong>2 Dedicated IP</strong> Addresses</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-code-square text-danger"></i>
+                                        <span>PHP, Node JS, Python</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-database text-danger"></i>
+                                        <span>Maria DB, MySql, Postgres</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-person-check-fill text-success"></i>
+                                        <span><strong>Full Root Access</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-lock-fill text-success"></i>
+                                        <span><strong>FREE SSL</strong> for all sites</span>
+                                    </li>
+                                </ul>
+
+                                <a href="/Contact?service=Dedicated&amp;specs=DEDICATED%20BUSINESS%20(Intel%20Quad%20Core,%2016%20GB%20RAM,%202%20x%20500%20GB%20SATA,%2010%20TB%20Bandwidth,%20100%20Mbps,%202%20Dedicated%20IPs)&amp;price=11998" class="btn btn-outline-danger rounded-pill w-100 justify-content-center py-2 fw-bold">
+                                    <span>Buy Now</span> <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- TIER 3: DEDICATED PRO (Rs. 13,998 / mo = 2x Rs. 6,999 - Highlighted Red) -->
+                        <div class="col-lg-4 col-md-6">
+                            <div class="pricing-card featured-plan h-100 d-flex flex-column">
+                                <span class="featured-badge">MOST POPULAR</span>
+                                <div class="plan-header text-center">
+                                    <h3 class="plan-name">DEDICATED PRO</h3>
+                                    <p class="plan-tagline">32 GB Enterprise SATA server with full 1 Gbps port speed</p>
+
+                                    <div class="plan-price-box" data-inr-monthly="13998" data-inr-original="43998">
+                                        <div class="plan-original-price text-muted text-decoration-line-through small mb-1">
+                                            <span class="orig-currency">₹</span><span class="orig-amount">43,998</span> / mo
+                                        </div>
+                                        <span class="plan-currency">₹</span>
+                                        <span class="plan-amount">13,998</span>
+                                        <span class="plan-period">/ month</span>
+                                        <div class="plan-sub-period text-success fw-bold small mt-1">
+                                            Regular ₹43,998 / mo &mdash; Save ₹30,000 / mo
+                                        </div>
+                                    </div>
+
+                                    <div class="plan-save-pill">
+                                        <i class="bi bi-tag-fill text-success me-1"></i>
+                                        <span class="save-badge-text">Pay yearly to save ₹27,996 (17% off)</span>
+                                    </div>
+
+                                    <div class="specs-grid-4">
+                                        <div class="spec-item">
+                                            <span class="spec-label">Processor</span>
+                                            <span class="spec-val">Intel Quad Core</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">RAM</span>
+                                            <span class="spec-val">32 GB RAM</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Storage</span>
+                                            <span class="spec-val">2 x 1 TB Ent. SATA</span>
+                                        </div>
+                                        <div class="spec-item">
+                                            <span class="spec-label">Bandwidth</span>
+                                            <span class="spec-val">1 Gbps / 10 TB</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <ul class="plan-features-list flex-grow-1">
+                                    <li>
+                                        <i class="bi bi-cpu text-danger"></i>
+                                        <span><strong>Intel Quad Core</strong> Processors</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-memory text-danger"></i>
+                                        <span><strong>32 GB RAM</strong> Powered Server</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-hdd-stack text-danger"></i>
+                                        <span><strong>2 x 1 TB</strong> Enterprise SATA Disks</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-diagram-3 text-danger"></i>
+                                        <span><strong>10 TB</strong> Bandwidth Per Month</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-wifi text-danger"></i>
+                                        <span><strong>1 Gbps</strong> Port Speed</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-check-circle-fill text-success"></i>
+                                        <span><strong>2 Dedicated IP</strong> Addresses</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-code-square text-danger"></i>
+                                        <span>PHP, Node JS, Python</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-database text-danger"></i>
+                                        <span>Maria DB, MySql, Postgres</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-person-check-fill text-success"></i>
+                                        <span><strong>Full Root Access</strong></span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-lock-fill text-success"></i>
+                                        <span><strong>FREE SSL</strong> for all sites</span>
+                                    </li>
+                                </ul>
+
+                                <a href="/Contact?service=Dedicated&amp;specs=DEDICATED%20PRO%20(Intel%20Quad%20Core,%2032%20GB%20RAM,%202%20x%201%20TB%20Enterprise%20SATA,%2010%20TB%20Bandwidth,%201%20Gbps,%202%20Dedicated%20IPs)&amp;price=13998" class="btn btn-sls-red rounded-pill w-100 justify-content-center py-2 fw-bold">
+                                    <span>Buy Now</span> <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+    </div>
+</section>
+
+@await Html.PartialAsync("_ServerCalculator", "dedicated")
+
+<!-- ====================================================================
+     SECTION 5: SERVER MANAGEMENT & MIGRATION TABBED SECTION
+     ==================================================================== -->
+<section class="py-5 bg-sls-soft-grey" id="management">
+    <div class="container py-lg-4">
+        <span id="server-management" class="d-block position-relative" style="top: -90px; visibility: hidden;"></span>
+        <span id="migration" class="d-block position-relative" style="top: -90px; visibility: hidden;"></span>
+
+        <!-- Tab Navigation Buttons -->
+        <div class="d-flex justify-content-center mb-5">
+            <ul class="nav comparison-tabs-nav" id="servicesTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="server-management-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-server-management" type="button" role="tab"
+                            aria-controls="tab-server-management" aria-selected="true">
+                        <i class="bi bi-gear-wide-connected"></i> Server Management
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="server-migration-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-server-migration" type="button" role="tab"
+                            aria-controls="tab-server-migration" aria-selected="false">
+                        <i class="bi bi-arrow-left-right"></i> Server Migration
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content" id="servicesTabsContent">
+            <!-- TAB 1: SERVER MANAGEMENT -->
+            <div class="tab-pane fade show active" id="tab-server-management" role="tabpanel" aria-labelledby="server-management-tab">
+                <div class="text-center mb-5">
+                    <span class="badge bg-white text-danger border border-2 px-3 py-1 rounded-pill text-uppercase mb-2" style="letter-spacing: 0.5px; font-weight: 700; border-color: var(--sls-primary-red) !important;">
+                        Management Level
+                    </span>
+                    <h2 class="display-6 fw-bold">Choose Your Level of Management</h2>
+                    <p class="text-muted mx-auto" style="max-width: 650px;">
+                        Select between complete administrative autonomy or full white-glove Linux engineering support.
+                    </p>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    <!-- Self-Managed -->
+                    <div class="col-lg-5 col-md-6">
+                        <div class="mgmt-card self-managed">
+                            <span class="mgmt-badge self"><i class="bi bi-terminal-fill me-2"></i>Self Managed</span>
+                            <h3 class="fw-bold mb-3 text-dark">You Hold the Keys</h3>
+                            <p class="text-secondary mb-4">
+                                Install your own software, configure the Linux stack your way, and manage updates on your schedule. Ideal for developers and system administrators.
+                            </p>
+                            <ul class="plan-features-list mb-4">
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Full administrative &amp; root/SSH control</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Install any custom Linux packages, Docker &amp; frameworks</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Manage custom cron jobs, firewalls &amp; daemons</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> 24x7 infrastructure and network monitoring</li>
+                            </ul>
+                            <a href="#dedicated-plans" class="btn btn-obsidian-sls rounded-pill w-100">Choose a Plan</a>
+                        </div>
+                    </div>
+
+                    <!-- Fully Managed -->
+                    <div class="col-lg-5 col-md-6">
+                        <div class="mgmt-card fully-managed">
+                            <span class="mgmt-badge fully"><i class="bi bi-shield-check me-2"></i>Fully Managed</span>
+                            <h3 class="fw-bold mb-3 text-dark">Hands-Off Server Care</h3>
+                            <p class="text-secondary mb-4">
+                                Our certified Linux engineers handle server setup, CVE security patches, 24x7 monitoring, and performance tuning so you can focus purely on your business.
+                            </p>
+                            <ul class="plan-features-list mb-4">
+                                <li><i class="bi bi-check-circle-fill text-success"></i> 24x7 proactive monitoring &amp; rapid incident response</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Kernel hardening, firewall rules &amp; OS patch management</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> MySQL/PostgreSQL optimization &amp; Nginx fine-tuning</li>
+                                <li><i class="bi bi-check-circle-fill text-success"></i> Dedicated Linux sysadmin &amp; off-site backup checks</li>
+                            </ul>
+                            <a class="btn btn-sls-red rounded-pill w-100 justify-content-center py-3" asp-controller="Home" asp-action="ServerManagement">
+                                <span>Explore Server Management Services</span> <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: SERVER MIGRATION -->
+            <div class="tab-pane fade" id="tab-server-migration" role="tabpanel" aria-labelledby="server-migration-tab">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <span class="badge bg-white text-danger border border-2 px-3 py-1 rounded-pill text-uppercase mb-2" style="letter-spacing: 0.5px; font-weight: 700; border-color: var(--sls-primary-red) !important;">
+                            24x7x365 Help
+                        </span>
+                        <h2 class="display-6 fw-bold mb-3">Support Server Migration</h2>
+                        <p class="text-secondary mb-4">
+                            Our Linux engineering team is available 24x7x365 to guide you through onboarding and seamless data transfers. Reach us by phone, WhatsApp, email, or ticket to move websites, databases, and corporate mail with zero downtime.
+                        </p>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-sm-6">
+                                <div class="p-3 border rounded-3 bg-white shadow-sm h-100">
+                                    <i class="bi bi-telephone-inbound-fill text-danger fs-4 mb-2 d-block"></i>
+
+                                    
+                                    <a href="tel:+917401666633" class="text-danger fw-bold text-decoration-none">+91 74016 66633</a>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 border rounded-3 bg-white shadow-sm h-100">
+                                    <i class="bi bi-envelope-check-fill text-danger fs-4 mb-2 d-block"></i>
+                                    <a href="https://support.celexsa.com/" target="_blank" rel="noopener" class="text-danger fw-bold text-decoration-none">Please raise a ticket</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-3 border" style="background-color: #FFF1F2; border-color: #FECDD3 !important;">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <i class="bi bi-box-arrow-in-right text-danger fs-5"></i>
+                                <strong class="text-danger">Need a complete website or Linux server transfer?</strong>
+                            </div>
+                            <p class="small text-secondary mb-3">
+                                We move websites, MySQL/PostgreSQL databases, email inboxes, and configurations with careful pre-migration testing and minimal cutover window.
+                            </p>
+                            <a class="btn btn-sm btn-sls-red rounded-pill px-4 py-2" asp-controller="Home" asp-action="ServerMigration">
+                                <span>View Migration Services &amp; Request Move</span> <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Migration Summary Card -->
+                    <div class="col-lg-6">
+                        <div class="bg-white p-4 p-lg-5 rounded-4 border shadow-sm">
+                            <h5 class="fw-bold mb-4 text-dark">How Our Migration Process Works</h5>
+
+                            <div class="d-flex gap-3 mb-3">
+                                <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                                     style="width: 36px; height: 36px; flex-shrink: 0;">1</div>
+                                <div>
+                                    <strong class="d-block text-dark">Discovery &amp; Plan</strong>
+                                    <span class="text-secondary small">Share your current server credentials, databases, and email setup. We map out a zero-risk cutover window.</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3 mb-3">
+                                <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                                     style="width: 36px; height: 36px; flex-shrink: 0;">2</div>
+                                <div>
+                                    <strong class="d-block text-dark">Copy Data Across</strong>
+                                    <span class="text-secondary small">We provision your new Linux server and sync data via encrypted rsync without touching or disrupting the live site.</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3 mb-3">
+                                <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                                     style="width: 36px; height: 36px; flex-shrink: 0;">3</div>
+                                <div>
+                                    <strong class="d-block text-dark">Test Pages &amp; Services</strong>
+                                    <span class="text-secondary small">We verify endpoints, SSL certificates, databases, and mailboxes on the new server via staging preview before DNS cutover.</span>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-3">
+                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                                     style="width: 36px; height: 36px; flex-shrink: 0;">4</div>
+                                <div>
+                                    <strong class="d-block text-dark">Switch &amp; Support</strong>
+                                    <span class="text-secondary small">We execute the final delta sync, update DNS records, monitor logs closely, and keep your old server ready as a fallback.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 6: TABBED INFRASTRUCTURE DETAILS (Security & Reliability, What Is Included, Who It Is For)
+     ==================================================================== -->
+<section id="why-choose-us" class="py-5 section-features">
+    <div class="container py-lg-4">
+        <div class="d-flex justify-content-center mb-5">
+            <ul class="nav comparison-tabs-nav" id="advantageEnvironmentTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="security-reliability-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-security-reliability" type="button" role="tab"
+                            aria-controls="tab-security-reliability" aria-selected="true">
+                        <i class="bi bi-shield-lock-fill"></i> Security &amp; Reliability
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="what-is-included-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-what-is-included" type="button" role="tab"
+                            aria-controls="tab-what-is-included" aria-selected="false">
+                        <i class="bi bi-box-seam-fill"></i> What Is Included
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="who-it-is-for-tab" data-bs-toggle="pill"
+                            data-bs-target="#tab-who-it-is-for" type="button" role="tab"
+                            aria-controls="tab-who-it-is-for" aria-selected="false">
+                        <i class="bi bi-people-fill"></i> Who It Is For
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content" id="advantageEnvironmentTabContent">
+            <!-- TAB 1: SECURITY & RELIABILITY (Asymmetrical Overview + Glance Grid) -->
+            <div class="tab-pane fade show active" id="tab-security-reliability" role="tabpanel" aria-labelledby="security-reliability-tab">
+                <div class="row g-4 g-lg-5 align-items-center">
+                    <!-- Left Column: Intro + 3 Horizontal Safeguard Rows -->
+                    <div class="col-lg-6">
+                        <span class="badge bg-white text-danger border border-2 px-3 py-1 rounded-pill text-uppercase mb-3" style="letter-spacing: 0.6px; font-weight: 700; border-color: var(--sls-primary-red) !important;">
+                            SECURITY &amp; RELIABILITY
+                        </span>
+                        <h2 class="display-6 fw-bold mb-3">Security &amp; Reliability</h2>
+                        <p class="text-muted mb-4">
+                            Enterprise infrastructure safeguards engineered to protect your Linux dedicated servers and keep mission-critical workloads online around the clock.
+                        </p>
+
+                        <div class="d-flex flex-column gap-3">
+                            <div class="sec-list-item d-flex align-items-start gap-3">
+                                <div class="sec-list-icon">
+                                    <i class="bi bi-shield-shaded"></i>
+                                </div>
+                                <div>
+                                    <h5 class="h6 fw-bold mb-1">DDoS Protection &amp; Network Filtering</h5>
+                                    <p class="text-muted small mb-0">
+                                        Always-on multi-terabit DDoS mitigation automatically detects and filters volumetric and protocol attacks before traffic reaches your Linux server.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="sec-list-item d-flex align-items-start gap-3">
+                                <div class="sec-list-icon">
+                                    <i class="bi bi-activity"></i>
+                                </div>
+                                <div>
+                                    <h5 class="h6 fw-bold mb-1">Network Monitoring &amp; Hardware Reliability</h5>
+                                    <p class="text-muted small mb-0">
+                                        Continuous 24/7 automated latency and link monitoring paired with ECC memory, hardware RAID NVMe drives, and dual redundant PSUs.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="sec-list-item d-flex align-items-start gap-3">
+                                <div class="sec-list-icon">
+                                    <i class="bi bi-patch-check-fill"></i>
+                                </div>
+                                <div>
+                                    <h5 class="h6 fw-bold mb-1">Secure Data Centers &amp; SLA Guarantee</h5>
+                                    <p class="text-muted small mb-0">
+                                        ISO-certified Tier-III/IV facilities protected by biometric physical access controls and backed by our 99.99% uptime SLA guarantee.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Platform Architecture At a Glance Box -->
+                    <div class="col-lg-6">
+                        <div class="arch-glance-card p-4 p-md-4 rounded-4">
+                            <div class="d-flex align-items-start justify-content-between mb-3 pb-2">
+                                <div>
+                                    <span class="arch-glance-eyebrow d-block mb-1">PLATFORM ARCHITECTURE</span>
+                                    <h3 class="h4 fw-bold mb-0">Linux Server at a Glance</h3>
+                                </div>
+                                <div class="arch-glance-shield">
+                                    <i class="bi bi-shield-fill-check"></i>
+                                </div>
+                            </div>
+
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <div class="arch-mini-tile h-100">
+                                        <div class="fw-bold mb-1">Bare-Metal CPU</div>
+                                        <div class="small text-muted">AMD EPYC &amp; Intel Xeon</div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="arch-mini-tile h-100">
+                                        <div class="fw-bold mb-1">Out-of-Band Access</div>
+                                        <div class="small text-muted">Full Root SSH &amp; IPMI KVM</div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="arch-mini-tile h-100">
+                                        <div class="fw-bold mb-1">NVMe RAID Storage</div>
+                                        <div class="small text-muted">Enterprise Gen4 RAID Arrays</div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="arch-mini-tile h-100">
+                                        <div class="fw-bold mb-1">Network &amp; Uplinks</div>
+                                        <div class="small text-muted">1 Gbps &ndash; 10 Gbps Unmetered</div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="arch-mini-tile h-100">
+                                        <div class="fw-bold mb-1">DDoS &amp; Firewall</div>
+                                        <div class="small text-muted">Always-On Inline Shield</div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="arch-mini-tile h-100">
+                                        <div class="fw-bold mb-1">Uptime &amp; Hardware SLA</div>
+                                        <div class="small text-muted">99.99% SLA &amp; 2h Replace</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: WHAT IS INCLUDED (2-Column Check Row Grid) -->
+            <div class="tab-pane fade" id="tab-what-is-included" role="tabpanel" aria-labelledby="what-is-included-tab">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">100% Single-Tenant Physical Bare-Metal Node</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">Exclusive AMD EPYC or Intel Xeon CPU Cores</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">Registered DDR4 / DDR5 ECC Server Memory</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">Enterprise PCIe Gen4 NVMe RAID Storage</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">Full Root SSH &amp; Out-of-Band IPMI / iDRAC KVM</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">Dedicated IPv4 Addresses &amp; /64 IPv6 Subnet</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">Redundant 1 Gbps &ndash; 10 Gbps Tier-1 Uplinks</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">Always-On Multi-Terabit DDoS Mitigation</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">Ubuntu, Debian, AlmaLinux, Rocky Linux &amp; Custom ISO</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">24&times;7&times;365 Certified Linux NOC &amp; 2-Hour Hardware SLA</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">Automated Offsite Backups &amp; Bare-Metal Snapshot Options</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="included-pill-card">
+                            <span class="included-pill-icon"><i class="bi bi-check-circle"></i></span>
+                            <span class="fw-bold">Dual Redundant PSUs, Private VLANs &amp; 24/7 Health Telemetry</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: WHO IT IS FOR (3x3 Compact Icon Cards) -->
+            <div class="tab-pane fade" id="tab-who-it-is-for" role="tabpanel" aria-labelledby="who-it-is-for-tab">
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-code-slash"></i></div>
+                            <h5>Developers</h5>
+                            <p>Enjoy full root SSH access, modern CLI tooling, Docker/Podman workflows, and rapid staging rebuilds.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-rocket-takeoff-fill"></i></div>
+                            <h5>Startups</h5>
+                            <p>Launch fast on reliable dedicated hardware that scales cleanly as user traffic and databases grow.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-briefcase-fill"></i></div>
+                            <h5>Small Businesses</h5>
+                            <p>Dependable hosting for business portals, billing tools, and internal apps backed by 99.99% uptime.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-cart-check-fill"></i></div>
+                            <h5>E-Commerce Teams</h5>
+                            <p>Low-latency NVMe RAID storage, Redis caching, and DDoS shielding for responsive peak checkouts.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-people-fill"></i></div>
+                            <h5>Web Development Agencies</h5>
+                            <p>Manage multiple client workloads on isolated dedicated servers with effortless staging and backups.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-buildings-fill"></i></div>
+                            <h5>Enterprises</h5>
+                            <p>Single-tenant private racks, redundant gigabit interconnects, compliance isolation, and custom SLAs.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-database-fill-lock"></i></div>
+                            <h5>Database &amp; Analytics Teams</h5>
+                            <p>Unthrottled ECC memory channels and PCIe Gen4 IOPS built for PostgreSQL, MariaDB, and analytics.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-hdd-network-fill"></i></div>
+                            <h5>SaaS &amp; API Backends</h5>
+                            <p>Predictable bare-metal compute with zero noisy neighbors for high-concurrency production APIs.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-layers-fill"></i></div>
+                            <h5>Managed Service Providers</h5>
+                            <p>Deploy Proxmox VE or KVM virtualization hosts with full IPMI console control and VLAN trunking.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-broadcast"></i></div>
+                            <h5>Media &amp; Game Hosting</h5>
+                            <p>Low-jitter bare-metal nodes and 1–10 Gbps uplinks engineered for real-time streams and multiplayer servers.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-cpu-fill"></i></div>
+                            <h5>DevOps &amp; CI/CD Pipelines</h5>
+                            <p>High-core-count EPYC and Xeon compute for fast parallel builds, container registries, and automation.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="audience-grid-card h-100">
+                            <div class="audience-icon-box"><i class="bi bi-shield-check"></i></div>
+                            <h5>Regulated Workloads</h5>
+                            <p>Physically isolated single-tenant servers supporting strict security policies and encrypted RAID arrays.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 7: 3-COLUMN ARCHITECTURE COMPARISON (VPS vs DEDICATED vs CLOUD)
+     ==================================================================== -->
+<section id="compare" class="py-5 bg-sls-soft-grey">
+    <div class="container py-lg-4">
+        <div class="text-center mb-5">
+            <span class="badge bg-white text-danger border border-2 px-3 py-1 rounded-pill text-uppercase mb-2" style="letter-spacing: 0.5px; font-weight: 700; border-color: var(--sls-primary-red) !important;">
+                Architecture Comparison
+            </span>
+            <h2 class="display-6 fw-bold">Linux VPS vs. Dedicated Server vs. Cloud Server</h2>
+            <p class="text-muted mx-auto" style="max-width: 680px;">
+                Compare virtualization, hardware exclusivity, storage redundancy, and scaling capabilities side by side to select the ideal Linux foundation.
+            </p>
+        </div>
+
+        <div class="scs-table-wrapper">
+            <div class="table-responsive">
+                <table class="table scs-table align-middle">
+                    <thead>
+                        <tr>
+                            <th style="width: 22%;">Feature</th>
+                            <th style="width: 26%;">
+                                <i class="bi bi-hdd-network text-danger me-2"></i>Linux VPS
+                            </th>
+                            <th style="width: 26%;" class="highlight-col">
+                                <i class="bi bi-hdd-rack-fill text-danger me-2"></i>Dedicated Server
+                            </th>
+                            <th style="width: 26%;">
+                                <i class="bi bi-cloud-arrow-up-fill text-danger me-2"></i>Cloud Server
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Architecture &amp; Isolation</strong></td>
+                            <td>KVM Virtual Private Server with isolated kernel</td>
+                            <td class="highlight-col">100% single-tenant physical bare-metal hardware</td>
+                            <td>Multi-node distributed high-availability cluster</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CPU &amp; Compute Power</strong></td>
+                            <td>Guaranteed vCPU slices (2–32 cores)</td>
+                            <td class="highlight-col">Exclusive physical AMD EPYC / Intel Xeon cores</td>
+                            <td>Elastic vCPU allocation with live hotplug</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Memory (ECC RAM)</strong></td>
+                            <td>Dedicated KVM ECC RAM (4 GB – 128 GB)</td>
+                            <td class="highlight-col">Up to 512 GB+ Registered DDR5 ECC RAM</td>
+                            <td>Elastic RAM pool scalable on demand</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Storage Architecture</strong></td>
+                            <td>Local Enterprise RAID-10 NVMe SSD</td>
+                            <td class="highlight-col">Dedicated hardware RAID PCIe Gen4 NVMe arrays</td>
+                            <td>Triple-replicated distributed Ceph NVMe SAN</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Failover &amp; Uptime</strong></td>
+                            <td>Automated snapshots &amp; quick node recovery</td>
+                            <td class="highlight-col">Redundant PSUs &amp; dual-NIC hardware SLA</td>
+                            <td>Self-healing automatic zero-downtime failover</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Resource Scalability</strong></td>
+                            <td>Vertical CPU/RAM upgrades with quick reboot</td>
+                            <td class="highlight-col">Hardware upgrades or multi-node clustering</td>
+                            <td>Instant live vertical &amp; horizontal resizing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Root &amp; Console Access</strong></td>
+                            <td>Full Root SSH + Browser HTML5 VNC</td>
+                            <td class="highlight-col">Full Root SSH + Out-of-Band IPMI / iDRAC KVM</td>
+                            <td>Full Root SSH + Cloud Console &amp; API</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Network &amp; Uplinks</strong></td>
+                            <td>1 Gbps – 10 Gbps port with 10 Gbps DDoS Shield</td>
+                            <td class="highlight-col">Dedicated dual 10 Gbps unmetered uplinks</td>
+                            <td>Private software-defined VPC &amp; VLAN mesh</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best For</strong></td>
+                            <td>Websites, apps, agencies &amp; staging stacks</td>
+                            <td class="highlight-col">Heavy databases, Proxmox/KVM &amp; compliance</td>
+                            <td>Elastic SaaS, Kubernetes &amp; traffic spikes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Main Benefit</strong></td>
+                            <td>Maximum performance per rupee with root control</td>
+                            <td class="highlight-col">Zero noisy neighbors &amp; raw unthrottled IOPS</td>
+                            <td>Built-in multi-node resilience &amp; elastic growth</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Action</strong></td>
+                            <td>
+                                <a href="#get-started" class="btn btn-outline-danger rounded-pill px-4 py-2 fw-bold">
+                                    Inquire for VPS
+                                </a>
+                            </td>
+                            <td class="highlight-col">
+                                <a href="#dedicated-plans" class="btn btn-sls-red rounded-pill px-4 py-2 fw-bold shadow-sm">
+                                    Choose Dedicated Plan
+                                </a>
+                            </td>
+                            <td>
+                                <a href="#get-started" class="btn btn-outline-danger rounded-pill px-4 py-2 fw-bold">
+                                    Inquire for Cloud
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 8: FREQUENTLY ASKED QUESTIONS (White Background)
+     ==================================================================== -->
+<section id="dedicated-faq" class="py-5 bg-sls-white">
+        <div class="container py-lg-4">
+            <div class="text-center mb-4">
+                <span class="badge bg-sls-soft-grey text-danger border border-2 px-3 py-1 rounded-pill text-uppercase mb-2" style="letter-spacing: 0.5px; font-weight: 700; border-color: var(--sls-primary-red) !important;">
+                    Got Questions?
+                </span>
+                <h2 class="display-6 fw-bold">Dedicated Server Questions</h2>
+                <p class="text-muted mx-auto" style="max-width: 680px;">
+                    Everything you need to know about our enterprise bare-metal hardware, IPMI KVM access, RAID arrays, and replacement SLAs.
+                </p>
+            </div>
+
+            <!-- FAQ Real-time Search Box -->
+            <div class="faq-search-wrapper mb-4">
+                <i class="bi bi-search faq-search-icon"></i>
+                <input type="text" id="faqSearch" class="form-control form-control-lg faq-search-input"
+                       placeholder="Search Dedicated Server FAQs (e.g., IPMI, hardware SLA, RAID, subnet, deployment)..." />
+            </div>
+
+            <!-- FAQ Category Filter Pills (Tabs) -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+                <button type="button" class="btn faq-cat-pill active rounded-pill" data-category="All">All FAQs</button>
+                <button type="button" class="btn faq-cat-pill rounded-pill" data-category="Hardware & Provisioning">Hardware &amp; Provisioning</button>
+                <button type="button" class="btn faq-cat-pill rounded-pill" data-category="IPMI & Access">IPMI &amp; Access</button>
+                <button type="button" class="btn faq-cat-pill rounded-pill" data-category="Network & SLA">Network &amp; SLA</button>
+            </div>
+
+            <!-- FAQ Accordion Items -->
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="accordion accordion-sls" id="dedicatedFaqAccordion">
+
+                        <div class="accordion-item faq-item-entry mb-3" data-category="Hardware & Provisioning">
+                            <h2 class="accordion-header" id="dedicatedFaqAccordion-h-1">
+                                <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#dedicatedFaqAccordion-c-1" aria-expanded="true" aria-controls="dedicatedFaqAccordion-c-1">
+                                    <i class="bi bi-lightning-charge me-2 text-danger"></i> How fast will my dedicated server be deployed?
+                                </button>
+                            </h2>
+                            <div id="dedicatedFaqAccordion-c-1" class="accordion-collapse collapse show" aria-labelledby="dedicatedFaqAccordion-h-1" data-bs-parent="#dedicatedFaqAccordion">
+                                <div class="accordion-body text-secondary">
+                                    Standard pre-configured dedicated servers are automated and provisioned within 1 to 4 hours after order verification. Custom server configurations involving specialized hardware RAID configurations or multi-drive NVMe pools are assembled and tested by our datacenter NOC engineers within 24 hours.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item faq-item-entry mb-3" data-category="IPMI & Access">
+                            <h2 class="accordion-header" id="dedicatedFaqAccordion-h-2">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#dedicatedFaqAccordion-c-2" aria-expanded="false" aria-controls="dedicatedFaqAccordion-c-2">
+                                    <i class="bi bi-terminal me-2 text-danger"></i> Do I have full remote IPMI / KVM access?
+                                </button>
+                            </h2>
+                            <div id="dedicatedFaqAccordion-c-2" class="accordion-collapse collapse" aria-labelledby="dedicatedFaqAccordion-h-2" data-bs-parent="#dedicatedFaqAccordion">
+                                <div class="accordion-body text-secondary">
+                                    Yes. Every dedicated server includes out-of-band IPMI 2.0 / iDRAC management with HTML5 browser console access. You can view BIOS POST screens, power cycle or hard reset the server, configure hardware RAID arrays, and remotely mount custom ISO install media directly from your browser.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item faq-item-entry mb-3" data-category="Network & SLA">
+                            <h2 class="accordion-header" id="dedicatedFaqAccordion-h-3">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#dedicatedFaqAccordion-c-3" aria-expanded="false" aria-controls="dedicatedFaqAccordion-c-3">
+                                    <i class="bi bi-shield-check me-2 text-danger"></i> What is your hardware replacement SLA?
+                                </button>
+                            </h2>
+                            <div id="dedicatedFaqAccordion-c-3" class="accordion-collapse collapse" aria-labelledby="dedicatedFaqAccordion-h-3" data-bs-parent="#dedicatedFaqAccordion">
+                                <div class="accordion-body text-secondary">
+                                    We guarantee a 2-hour hardware replacement SLA for any failed server component (including drives, power supplies, memory sticks, and motherboards). Our Tier-4 datacenters maintain cold-spare inventory on site around the clock to ensure instantaneous physical remediation.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item faq-item-entry mb-3" data-category="Hardware & Provisioning">
+                            <h2 class="accordion-header" id="dedicatedFaqAccordion-h-4">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#dedicatedFaqAccordion-c-4" aria-expanded="false" aria-controls="dedicatedFaqAccordion-c-4">
+                                    <i class="bi bi-hdd-rack me-2 text-danger"></i> Can I request custom hardware or additional IP subnets?
+                                </button>
+                            </h2>
+                            <div id="dedicatedFaqAccordion-c-4" class="accordion-collapse collapse" aria-labelledby="dedicatedFaqAccordion-h-4" data-bs-parent="#dedicatedFaqAccordion">
+                                <div class="accordion-body text-secondary">
+                                    Yes. We support custom hardware orders including additional NVMe drives, RAM upgrades, 10Gbps/20Gbps bonded network interfaces, and routed IPv4 subnets (/29, /28, /27, /26, /24) with BGP announcing options. Contact our sales engineering team for a tailored quote.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item faq-item-entry mb-3" data-category="IPMI & Access">
+                            <h2 class="accordion-header" id="dedicatedFaqAccordion-h-5">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#dedicatedFaqAccordion-c-5" aria-expanded="false" aria-controls="dedicatedFaqAccordion-c-5">
+                                    <i class="bi bi-disc me-2 text-danger"></i> Can I install Proxmox VE, KVM, or a custom Linux ISO?
+                                </button>
+                            </h2>
+                            <div id="dedicatedFaqAccordion-c-5" class="accordion-collapse collapse" aria-labelledby="dedicatedFaqAccordion-h-5" data-bs-parent="#dedicatedFaqAccordion">
+                                <div class="accordion-body text-secondary">
+                                    Yes. You can deploy Proxmox VE, Ubuntu, AlmaLinux, Rocky Linux, Debian, or mount any custom ISO over virtual media via IPMI to build your own private virtualization host or bare-metal cluster.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item faq-item-entry mb-3" data-category="Network & SLA">
+                            <h2 class="accordion-header" id="dedicatedFaqAccordion-h-6">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#dedicatedFaqAccordion-c-6" aria-expanded="false" aria-controls="dedicatedFaqAccordion-c-6">
+                                    <i class="bi bi-ethernet me-2 text-danger"></i> What DDoS protection and bandwidth uplinks are provided?
+                                </button>
+                            </h2>
+                            <div id="dedicatedFaqAccordion-c-6" class="accordion-collapse collapse" aria-labelledby="dedicatedFaqAccordion-h-6" data-bs-parent="#dedicatedFaqAccordion">
+                                <div class="accordion-body text-secondary">
+                                    All dedicated bare-metal servers connect via redundant 10 Gbps or 20 Gbps bonded uplinks shielded by 2.5 Tbps always-on inline DDoS mitigation with zero added latency.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- ====================================================================
+     SECTION 9: FINAL CALL TO ACTION
+     ==================================================================== -->
+<section class="py-5 bg-sls-soft-grey" id="final-cta">
+    <div class="container py-lg-4">
+        <div class="cta-banner text-center">
+            <h2>Ready for Uncompromising Bare-Metal Server Power?</h2>
+            <p>
+                Experience 100% dedicated single-tenant performance backed by our enterprise 99.99% network SLA and 24/7/365 certified Linux NOC.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="#get-started" class="btn btn-light text-danger fw-bold rounded-pill px-4 py-3 fs-6 shadow">
+                    <i class="bi bi-envelope-fill me-2"></i>Get in touch
+                </a>
+                <a href="https://wa.me/917401666633?text=Hello%20SuperLinuxServers%20team%2C%20I%E2%80%99m%20interested%20in%20your%20Linux%20Dedicated%20Servers.%20Could%20you%20help%20me%20choose%20the%20right%20setup%3F" target="_blank" rel="noopener" class="btn btn-dark text-white fw-bold rounded-pill px-4 py-3 fs-6 shadow">
+                    <i class="bi bi-whatsapp text-success me-2"></i>WhatsApp us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 10: DIRECT SETUP - GET STARTED FORM
+     ==================================================================== -->
+<section class="py-5 bg-sls-white" id="get-started">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <div class="text-center mb-4">
+                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill text-uppercase mb-2" style="letter-spacing: 0.5px; font-weight: 700;">
+                            Direct Setup
+                        </span>
+                        <h2 class="display-6 fw-bold mb-2">Get started</h2>
+                        <p class="text-muted mx-auto" style="max-width: 580px;">
+                            Tell us what you need and our team will set up your Linux server and answer your questions. Fields marked <span class="text-danger">*</span> are required.
+                        </p>
+                    </div>
+
+                    <div id="getStartedSuccessAlert" class="alert alert-success d-none mb-4" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i> Thank you! Your Linux server enquiry has been sent to <strong>contact@superlinuxservers.com</strong>. Our engineering team will reach out to you shortly.
+                    </div>
+
+                    <form id="getStartedForm" class="sls-inquiry-form" data-form-type="Linux Server Direct Setup Enquiry" data-alert-id="getStartedSuccessAlert">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark" for="gsFullName">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control py-2" id="gsFullName" name="FullName" placeholder="e.g. Rajesh Kumar" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark" for="gsEmail">Email <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control py-2" id="gsEmail" name="Email" placeholder="name@company.com" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark" for="gsPhone">Phone Number <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control py-2" id="gsPhone" name="Phone" placeholder="+91 74016 66633" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark" for="gsCompany">Company Name</label>
+                                <input type="text" class="form-control py-2" id="gsCompany" name="Company" placeholder="Company or organization" />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-dark" for="gsMessage">Message</label>
+                                <textarea class="form-control" id="gsMessage" name="Message" rows="4" placeholder="Tell us about your project or technical requirements..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="gsConsent" required />
+                                    <label class="form-check-label text-secondary small" for="gsConsent">
+                                        I would like to be contacted about my enquiry, and to receive offers and promotions from Superlinuxserver by email and WhatsApp.
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit" class="btn btn-sls-red btn-lg rounded-pill px-5 py-3 fw-bold shadow">
+                                    <span>Get started</span> <i class="bi bi-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@{
+    var internationalClients = new (string Name, string File)[]
+    {
+        ("Vestas", "vestas-intl.png"),
+        ("Star Tower and Parts", "startower-intl.png"),
+        ("Microsoft", "microsoft.svg"),
+        ("Red Hat", "redhat-intl.png"),
+        ("SUSE", "suse-intl.png"),
+        ("ESAB", "esab-intl.png"),
+        ("Valeo", "valeo-intl.png"),
+        ("NVT Phybridge", "nvt-phybridge-intl.png"),
+        ("V SVM", "svm-intl.png"),
+        ("Western Union", "westernunion-intl.png"),
+        ("Uzbekistan Airways", "uzbekistan-airways-intl.png"),
+        ("Irish Web Solutions", "irishweb-intl.png"),
+        ("VTN", "vtn-intl.png"),
+        ("TPH The Printing House", "tph-intl.png"),
+        ("Clean Cayman", "cleancayman-color.png")
+    };
+
+    var indianClients = new (string Name, string File)[]
+    {
+        ("TVS Motor", "tvs-ind.png"),
+        ("Mercedes-Benz India", "mercedes-benz-ind.png"),
+        ("Hyundai India", "hyundai-ind.png"),
+        ("Vestas India", "vestas-india-ind.png"),
+        ("Hindustan Motors", "hindustan-motors-ind.png"),
+        ("Zoho", "zoho-ind.png"),
+        ("Indian Coast Guard", "indian-coast-guard-ind.png"),
+        ("Indian National Congress", "congress-ind.png"),
+        ("Chennai Super Kings", "csk-ind.png"),
+        ("ExNoRa International", "exnora-ind.png"),
+        ("Witco", "witco-ind.png"),
+        ("Tata Communications", "tata-communications-ind.png"),
+        ("Sunbeam Schools", "sunbeam-ind.png"),
+        ("Chettinad Group of Companies", "chettinad-ind.png"),
+        ("Government of Tamil Nadu", "tn-govt-ind.png"),
+        ("TNPCB", "tnpcb-full.png"),
+        ("Anjappar Chettinad Restaurant", "anjappar-ind.png"),
+        ("SDB Since 1971", "sdb-ind.png")
+    };
+}
+
+<!-- ====================================================================
+     SECTION 11: INTERNATIONAL & INDIAN CLIENTS MARQUEE (LINUX PAGE ONLY)
+     ==================================================================== -->
+<section class="py-5 bg-sls-soft-grey clients-marquee-section" id="clients-marquee">
+    <div class="container py-lg-3">
+        <div class="text-center mb-4">
+            <span class="badge bg-white text-danger border border-2 px-3 py-1 rounded-pill text-uppercase mb-2" style="letter-spacing: 0.6px; font-weight: 700; border-color: var(--sls-primary-red) !important;">
+                Our Clients
+            </span>
+            <h2 class="display-6 fw-bold mb-2">International &amp; Indian Clients</h2>
+            <p class="text-muted mx-auto mb-0" style="max-width: 650px;">
+                Organisations across global and Indian markets relying on our business solutions.
+            </p>
+        </div>
+
+        <!-- Row 1: International Clients -->
+        <div class="text-center mt-4 mb-3">
+            <span class="clients-group-pill">
+                <i class="bi bi-globe me-2 text-danger"></i>INTERNATIONAL CLIENTS
+            </span>
+        </div>
+        <div class="clients-marquee-viewport mb-4">
+            <div class="clients-marquee-track clients-track-left">
+                @for (var pass = 0; pass < 2; pass++)
+                {
+                    foreach (var client in internationalClients)
+                    {
+                        <div class="client-logo-tile" aria-hidden="@(pass == 1 ? "true" : null)">
+                            <img src="~/images/clients/@client.File" asp-append-version="true" alt="@client.Name" title="@client.Name" loading="lazy" />
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <!-- Row 2: Indian Clients -->
+        <div class="text-center mt-4 mb-3">
+            <span class="clients-group-pill">
+                <i class="bi bi-geo-alt-fill me-2 text-danger"></i>INDIAN CLIENTS
+            </span>
+        </div>
+        <div class="clients-marquee-viewport">
+            <div class="clients-marquee-track clients-track-right">
+                @for (var pass = 0; pass < 2; pass++)
+                {
+                    foreach (var client in indianClients)
+                    {
+                        <div class="client-logo-tile" aria-hidden="@(pass == 1 ? "true" : null)">
+                            <img src="~/images/clients/@client.File" asp-append-version="true" alt="@client.Name" title="@client.Name" loading="lazy" />
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</section>

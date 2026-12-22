@@ -1,0 +1,168 @@
+@{
+    ViewData["Title"] = "Contact Us & Direct Support";
+}
+
+<!-- ====================================================================
+     SECTION 1: EXPERT SUPPORT HERO (Dark Red & Obsidian Banner Theme)
+     ==================================================================== -->
+<section class="hero-banner" id="contact-support-hero">
+    <div class="container position-relative">
+        <div class="row align-items-center g-4 g-lg-5">
+            <!-- Left Column: Support Overview -->
+            <div class="col-lg-6">
+                <div class="hero-tag">
+                    <i class="bi bi-headset"></i> SUPPORT
+                </div>
+                <h1 class="display-5 fw-bold mb-3">Expert Support, Whenever You Need It</h1>
+                <p class="hero-desc mb-3">
+                    Get reliable assistance for your server-related questions and technical issues. Submit a support request and our technical team will review your request and help you resolve it.
+                </p>
+                <p class="hero-desc mb-2">
+                    Available 24/7 for support requests. Whether you need help with server configuration, troubleshooting, performance or technical guidance, we are here to help.
+                </p>
+                <p class="small text-white-50 mb-4">
+                    Please do not send server passwords.
+                </p>
+
+                <ul class="list-unstyled d-flex flex-column gap-2 mb-4">
+                    <li class="d-flex align-items-center gap-2 fw-medium text-white">
+                        <i class="bi bi-clock-history fs-5" style="color: #FECDD3;"></i>
+                        <span>24/7 Ticket Submission</span>
+                    </li>
+                    <li class="d-flex align-items-center gap-2 fw-medium text-white">
+                        <i class="bi bi-headset fs-5" style="color: #FECDD3;"></i>
+                        <span>Server &amp; Technical Assistance</span>
+                    </li>
+                    <li class="d-flex align-items-center gap-2 fw-medium text-white">
+                        <i class="bi bi-shield-check fs-5" style="color: #FECDD3;"></i>
+                        <span>Secure Support Communication</span>
+                    </li>
+                </ul>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="https://support.celexsa.com/" target="_blank" rel="noopener" class="btn btn-sls-red btn-lg rounded-pill px-4 py-2 fw-semibold shadow">
+                        <i class="bi bi-headset me-2"></i><span>24/7 Support</span> <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column: NOC Support Showcase Image -->
+            <div class="col-lg-6">
+                <div class="hero-datacenter-wrapper">
+                    <div class="hero-datacenter-card">
+                        <img src="~/images/linux-contact-hero-bright.jpg" asp-append-version="true" alt="24x7 Linux Technical Support Engineers" class="hero-datacenter-img" style="height: 390px;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 2: FORM (LEFT) & VISIT US CARD (RIGHT)
+     ==================================================================== -->
+<section class="py-4 py-lg-5 bg-sls-soft-grey" id="get-started">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <!-- Left Side: Contact Form -->
+            <div class="col-lg-7">
+                <div class="form-card">
+                    <div class="text-center mb-4">
+                        <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill text-uppercase mb-2" style="letter-spacing: 0.5px; font-weight: 700;">
+                            CONTACT US
+                        </span>
+                        <h2 class="display-6 fw-bold mb-2">Get in touch with our team</h2>
+                        <p class="text-muted mx-auto" style="max-width: 560px;">
+                            Tell us what you need, including your workload and whether you need a dedicated server, server management, or migration support. Our team will reply with the right setup for you.
+                        </p>
+                    </div>
+
+                    <div id="getStartedSuccessAlert" class="alert alert-success d-none mb-4" role="alert">
+                        <i class="bi bi-check-circle-fill me-2"></i> Thank you! Your Linux server enquiry has been sent to <strong>contact@superlinuxservers.com</strong>. Our engineering team will reach out to you shortly.
+                    </div>
+
+                    <form id="getStartedForm" class="sls-inquiry-form" data-form-type="Linux Server Contact Enquiry" data-alert-id="getStartedSuccessAlert">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark" for="gsFullName">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control py-2" id="gsFullName" name="FullName" placeholder="Your full name" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark" for="gsEmail">Email <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control py-2" id="gsEmail" name="Email" placeholder="name@company.com" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark" for="gsPhone">Phone Number <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control py-2" id="gsPhone" name="Phone" placeholder="+91 74016 66633" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-dark" for="gsCompany">Company Name</label>
+                                <input type="text" class="form-control py-2" id="gsCompany" name="Company" placeholder="Company or organization" />
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-dark" for="gsMessage">Message</label>
+                                <textarea class="form-control" id="gsMessage" name="Message" rows="4" placeholder="Tell us about your project or technical requirements..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="gsConsent" required />
+                                    <label class="form-check-label text-secondary small" for="gsConsent">
+                                        I would like to be contacted about my enquiry, and to receive offers and promotions from Superlinuxserver by email and WhatsApp.
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit" class="btn btn-sls-red btn-lg rounded-pill w-100 py-3 fw-bold shadow">
+                                    <span>Submit request</span> <i class="bi bi-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side: Visit Us Card (Red & Black Gradient Theme) -->
+            <div class="col-lg-5">
+                <div class="visit-us-card p-4 p-lg-5">
+                    <h2 class="h3 fw-bold mb-4 text-center">Visit us</h2>
+
+                    <div class="visit-us-item d-flex align-items-start gap-3 pb-4 mb-4">
+                        <div class="visit-us-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div>
+                            <span class="visit-us-label">Managed By</span>
+                            <div class="visit-us-value">CELEXSA Technologies</div>
+                        </div>
+                    </div>
+
+                    <div class="visit-us-item d-flex align-items-start gap-3 pb-4 mb-4">
+                        <div class="visit-us-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div>
+                            <span class="visit-us-label">Address</span>
+                            <div class="visit-us-value">
+                                2/609, Rajiv Gandhi Salai,<br />
+                                Seevaram, Thoraipakkam, Tamil<br />
+                                Nadu 600097
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="visit-us-item d-flex align-items-start gap-3 border-0 pb-0 mb-0">
+                        <div class="visit-us-icon">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+                        <div>
+                            <span class="visit-us-label">Call Us</span>
+                            <div class="visit-us-value">
+                                <a href="tel:+917401666633" class="text-white text-decoration-none">+91 7401 6666 33</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

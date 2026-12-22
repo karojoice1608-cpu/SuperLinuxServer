@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 88" width="220" height="88">
+  <g transform="translate(12,10)">
+    <circle cx="34" cy="34" r="30" fill="#F0FDF4" stroke="#15803D" stroke-width="3.5"/>
+    <polygon points="34,13 46,44 22,44" fill="#D97706" stroke="#78350F" stroke-width="1.2"/>
+    <rect x="26" y="34" width="16" height="12" fill="#B45309"/>
+    <line x1="20" y1="47" x2="48" y2="47" stroke="#15803D" stroke-width="2.5"/>
+  </g>
+  <text x="84" y="36" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="800" fill="#14532D">GOVERNMENT OF</text>
+  <text x="84" y="53" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="900" fill="#15803D">TAMIL NADU</text>
+  <text x="84" y="68" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#B45309">TRUTH ALONE TRIUMPHS</text>
+</svg>

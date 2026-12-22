@@ -1,0 +1,119 @@
+@model string
+@{
+    var mode = string.IsNullOrWhiteSpace(Model) ? "dedicated" : Model.ToLowerInvariant();
+    var modeLabel = mode switch
+    {
+        "dedicated" => "Dedicated Server",
+        "cloud" => "Cloud Server",
+        _ => "Linux Dedicated Server"
+    };
+}
+    <!-- ====================================================================
+         SECTION: INTERACTIVE RESOURCE SIZING CALCULATOR (ALL 5 TIERS)
+         ==================================================================== -->
+    <section class="py-5 bg-white" id="calculator" data-server-mode="@mode">
+        <div class="container py-4">
+            <div class="section-header text-center mb-5">
+                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill text-uppercase mb-2" style="letter-spacing: 0.5px; font-weight: 700;">
+                    Custom Server Configurator
+                </span>
+                <h2 class="display-6 fw-bold">Interactive Dedicated Server Price Calculator</h2>
+                <p class="text-muted mx-auto mb-4" style="max-width: 680px;">
+                    Customize processor, RAM, and monthly bandwidth for your <strong>@modeLabel</strong> across all 5 dedicated server tiers.
+                </p>
+
+                <!-- Billing Cycle Switcher -->
+                <div class="d-inline-flex flex-wrap justify-content-center align-items-center p-1 rounded-pill bg-light border shadow-sm" style="font-size: 0.88rem;">
+                    <button type="button" class="btn btn-sm rounded-pill px-3 py-1 fw-bold calc-cycle-btn active" data-cycle="monthly" id="calc-monthly-btn" style="transition: all 0.2s ease;">
+                        Monthly Billing
+                    </button>
+                    <button type="button" class="btn btn-sm rounded-pill px-3 py-1 fw-bold calc-cycle-btn text-muted" data-cycle="yearly" id="calc-yearly-btn" style="transition: all 0.2s ease;">
+                        Yearly Billing <span class="badge bg-success-subtle text-success border border-success-subtle ms-1">Save 17% (2 Months Free)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="calculator-card p-4 p-md-5">
+                        <div class="row g-4 align-items-center">
+                            <div class="col-lg-7">
+                                <!-- Processor Slider -->
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label class="fw-bold fs-6 text-white mb-0">
+                                            <i class="bi bi-cpu text-danger me-2"></i> <span id="calc-cpu-label">Processor Tier</span>
+                                        </label>
+                                        <span id="calc-cpu-val" class="badge bg-danger px-3 py-2 fs-6">Intel Quad Core</span>
+                                    </div>
+                                    <input type="range" class="form-range calculator-slider" id="slider-cpu" min="4" max="12" step="4" value="4">
+                                    <div class="d-flex justify-content-between text-secondary small mt-1" id="calc-cpu-ticks">
+                                        <span>Quad Core</span>
+                                        <span>Dual Quad</span>
+                                        <span>Dual Hexa</span>
+                                    </div>
+                                </div>
+
+                                <!-- RAM Slider -->
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label class="fw-bold fs-6 text-white mb-0">
+                                            <i class="bi bi-memory text-info me-2"></i> <span id="calc-ram-label">Server RAM</span>
+                                        </label>
+                                        <span id="calc-ram-val" class="badge bg-info text-dark px-3 py-2 fs-6">8 GB RAM</span>
+                                    </div>
+                                    <input type="range" class="form-range calculator-slider" id="slider-ram" min="8" max="64" step="8" value="8">
+                                    <div class="d-flex justify-content-between text-secondary small mt-1" id="calc-ram-ticks">
+                                        <span>8 GB</span>
+                                        <span>16 GB</span>
+                                        <span>32 GB</span>
+                                        <span>48 GB</span>
+                                        <span>64 GB</span>
+                                    </div>
+                                </div>
+
+                                <!-- Bandwidth Slider -->
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <label class="fw-bold fs-6 text-white mb-0">
+                                            <i class="bi bi-hdd-network text-warning me-2"></i> <span id="calc-storage-label">Bandwidth Per Month</span>
+                                        </label>
+                                        <span id="calc-storage-val" class="badge bg-warning text-dark px-3 py-2 fs-6">5 TB / Month</span>
+                                    </div>
+                                    <input type="range" class="form-range calculator-slider" id="slider-storage" min="5" max="30" step="5" value="5">
+                                    <div class="d-flex justify-content-between text-secondary small mt-1" id="calc-storage-ticks">
+                                        <span>5 TB</span>
+                                        <span>10 TB</span>
+                                        <span>20 TB</span>
+                                        <span>30 TB</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Price summary column (original clean layout) -->
+                            <div class="col-lg-5 text-center border-start border-secondary border-opacity-25 ps-lg-4">
+                                <span class="badge bg-danger text-white border border-danger-subtle px-3 py-1 rounded-pill mb-2 shadow-sm" id="calc-mode-badge">Plan 1 · Dedicated Starter</span>
+                                <span class="text-uppercase small fw-bold text-light opacity-75 d-block" style="letter-spacing: 0.5px;">Estimated Investment</span>
+                                <div class="my-3">
+                                    <span class="fs-2 fw-bold" style="color: #FF4D6D;" id="calc-currency-symbol">₹</span>
+                                    <span class="display-4 fw-extrabold text-white" id="calc-total-price">9,998</span>
+                                    <span class="text-light opacity-75 small">/ month</span>
+                                </div>
+                                <div id="calc-discount-badge" class="mb-3 d-none">
+                                    <span class="badge bg-success text-white px-2 py-1 small" id="calc-yearly-note">
+                                        <i class="bi bi-check-circle me-1"></i> Billed ₹99,980 / year (2 Months Free)
+                                    </span>
+                                </div>
+                                <p class="small text-light opacity-75 mb-4" id="calc-summary-desc">
+                                    Includes 2 x 500 GB SATA Hard Disks, 100 Mbps Port Speed, 2 Dedicated IPs, FREE SSL, and full root access.
+                                </p>
+                                <a href="/Contact" class="btn btn-sls-red rounded-pill w-100 justify-content-center py-3" id="calc-apply-btn">
+                                    <i class="bi bi-check2-circle me-1"></i> Start with this plan
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

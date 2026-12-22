@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 88" width="220" height="88">
+  <rect x="38" y="10" width="144" height="68" rx="8" fill="#FFD100"/>
+  <polygon points="56,64 74,48 162,48 152,64" fill="#111111"/>
+  <text x="112" y="45" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="29" font-weight="900" font-style="italic" fill="#111111" letter-spacing="1">ESAB</text>
+</svg>

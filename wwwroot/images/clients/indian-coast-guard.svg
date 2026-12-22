@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 88" width="220" height="88">
+  <g transform="translate(22,10)">
+    <path d="M28 4 L52 14 V34 C52 50 38 60 28 64 C18 60 4 50 4 34 V14 Z" fill="#0F3A7D" stroke="#F59E0B" stroke-width="3"/>
+    <circle cx="28" cy="31" r="14" fill="#E0F2FE"/>
+    <path d="M20 38 L28 20 L36 38 M22 33 H34" stroke="#0F3A7D" stroke-width="2.8" fill="none"/>
+    <circle cx="28" cy="14" r="3.5" fill="#F59E0B"/>
+  </g>
+  <text x="90" y="39" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="800" fill="#0F3A7D">INDIAN</text>
+  <text x="90" y="56" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="800" fill="#B45309">COAST GUARD</text>
+  <text x="90" y="71" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#475569">Vayam Rakshamah</text>
+</svg>
