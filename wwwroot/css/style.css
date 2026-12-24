@@ -51,7 +51,7 @@ html,
 body {
     overflow-x: clip;
     max-width: 100%;
-    scroll-padding-top: 115px;
+    scroll-padding-top: 24px;
 }
 
 body {
