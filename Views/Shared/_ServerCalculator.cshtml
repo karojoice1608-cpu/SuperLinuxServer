@@ -28,7 +28,7 @@
                         Monthly Billing
                     </button>
                     <button type="button" class="btn btn-sm rounded-pill px-3 py-1 fw-bold calc-cycle-btn text-muted" data-cycle="yearly" id="calc-yearly-btn" style="transition: all 0.2s ease;">
-                        Yearly Billing <span class="badge bg-success-subtle text-success border border-success-subtle ms-1">Save 17% (2 Months Free)</span>
+                        Yearly Billing
                     </button>
                 </div>
             </div>
@@ -92,23 +92,19 @@
 
                             <!-- Price summary column (original clean layout) -->
                             <div class="col-lg-5 text-center border-start border-secondary border-opacity-25 ps-lg-4">
-                                <span class="badge bg-danger text-white border border-danger-subtle px-3 py-1 rounded-pill mb-2 shadow-sm" id="calc-mode-badge">Plan 1 · Dedicated Starter</span>
+                                <span class="badge bg-danger text-white border border-danger-subtle px-3 py-1 rounded-pill mb-2 shadow-sm" id="calc-mode-badge">Plan 1 · Small Biz</span>
                                 <span class="text-uppercase small fw-bold text-light opacity-75 d-block" style="letter-spacing: 0.5px;">Estimated Investment</span>
-                                <div class="my-3">
-                                    <span class="fs-2 fw-bold" style="color: #FF4D6D;" id="calc-currency-symbol">₹</span>
-                                    <span class="display-4 fw-extrabold text-white" id="calc-total-price">9,998</span>
-                                    <span class="text-light opacity-75 small">/ month</span>
+                                <div class="my-3 mb-4">
+                                    <span class="calc-currency-sym sls-curr-sym" id="calc-currency-symbol">₹</span><span class="display-4 fw-extrabold text-white" id="calc-total-price">9,998</span>
+                                    <span class="text-light opacity-75 small" id="calc-period-label">/ month</span>
                                 </div>
-                                <div id="calc-discount-badge" class="mb-3 d-none">
+                                <div id="calc-discount-badge" class="mb-4 d-none">
                                     <span class="badge bg-success text-white px-2 py-1 small" id="calc-yearly-note">
-                                        <i class="bi bi-check-circle me-1"></i> Billed ₹99,980 / year (2 Months Free)
+                                        <i class="bi bi-check-circle me-1"></i> <span class="sls-curr-sym">₹</span>8,332 / month &bull; Save <span class="sls-curr-sym">₹</span>24,995 / year
                                     </span>
                                 </div>
-                                <p class="small text-light opacity-75 mb-4" id="calc-summary-desc">
-                                    Includes 2 x 500 GB SATA Hard Disks, 100 Mbps Port Speed, 2 Dedicated IPs, FREE SSL, and full root access.
-                                </p>
-                                <a href="/Contact" class="btn btn-sls-red rounded-pill w-100 justify-content-center py-3" id="calc-apply-btn">
-                                    <i class="bi bi-check2-circle me-1"></i> Start with this plan
+                                <a href="/Contact#contact-form" class="btn btn-sls-red rounded-pill w-100 justify-content-center py-3" id="calc-apply-btn">
+                                    Start with This Plan <i class="bi bi-arrow-right ms-1"></i>
                                 </a>
                             </div>
                         </div>

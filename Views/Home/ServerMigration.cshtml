@@ -44,21 +44,60 @@
                 </div>
             </div>
 
-            <!-- Right Column: Zero-Downtime Live Migration Visual Card -->
+            <!-- Right Column: Zero-Downtime Live Migration Composite Frame with 3-Step Stepper -->
             <div class="col-lg-6">
                 <div class="hero-datacenter-wrapper">
                     <div class="hero-datacenter-card">
-                        <img src="~/images/linux-server-migration-hero.jpg" alt="Zero-Downtime Linux Server Migration" class="hero-datacenter-img" style="height: 390px;" />
+                        <img src="~/images/linux-server-migration-hero.jpg" asp-append-version="true" alt="Zero-Downtime Linux Server Migration" class="hero-datacenter-img" />
 
-                        <!-- Bottom Floating Status Pill -->
-                        <div class="hero-datacenter-badge">
-                            <div class="badge-status">
+                        <!-- Top Floating Status Pill -->
+                        <div class="hero-datacenter-top-pill">
+                            <div class="d-flex align-items-center gap-2">
                                 <span class="server-status-dot"></span>
-                                <span>Zero-Downtime Live Migration</span>
+                                <span class="fw-semibold">Zero-Downtime Live Migration</span>
                             </div>
                             <span class="badge-stat">
                                 <i class="bi bi-shield-check text-success me-1"></i> 100% Data Safe
                             </span>
+                        </div>
+
+                        <!-- Integrated 3-Step Process -->
+                        <div class="hero-banner-stepper">
+                            <div class="stepper-header">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="stepper-tag">HOW IT WORKS</span>
+                                    <span class="stepper-heading">Migrate in Three Simple Steps</span>
+                                </div>
+                                <span class="stepper-subtext d-none d-sm-inline">
+                                    <i class="bi bi-shield-check text-danger me-1"></i> Zero Downtime
+                                </span>
+                            </div>
+
+                            <div class="stepper-items-grid">
+                                <a href="#migration-process" class="stepper-step-item" title="Audit &amp; Plan">
+                                    <span class="stepper-step-num">1</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Audit &amp; Plan</span>
+                                        <span class="stepper-step-desc">Review sites, DBs &amp; mail</span>
+                                    </div>
+                                </a>
+
+                                <a href="#migration-process" class="stepper-step-item" title="Stage Test">
+                                    <span class="stepper-step-num">2</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Stage Test</span>
+                                        <span class="stepper-step-desc">Copy live &amp; verify safely</span>
+                                    </div>
+                                </a>
+
+                                <a href="#migration-form" class="stepper-step-item" title="Go Live">
+                                    <span class="stepper-step-num">3</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Go Live</span>
+                                        <span class="stepper-step-desc">DNS cutover, 0 downtime</span>
+                                    </div>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -85,47 +124,52 @@
                     At SuperLinuxServers, we eliminate uncertainty through proven engineering runbooks. We make read-only copies without touching your live production traffic, thoroughly test your application on our isolated staging nodes, and perform the final DNS cutover only after your explicit sign-off.
                 </p>
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="#migration-process" class="btn btn-sls-red rounded-pill px-4 py-2">
-                        See How Our Process Works <i class="bi bi-arrow-right ms-1"></i>
+                    <a href="#migration-form" class="btn btn-sls-red rounded-pill px-4 py-2">
+                        Request a Migration Quote <i class="bi bi-arrow-right ms-1"></i>
                     </a>
-                    <a href="#migration-form" class="btn btn-outline-secondary rounded-pill px-4 py-2">
-                        Get Custom Quote
+                    <a href="#what-we-migrate" class="btn btn-outline-secondary rounded-pill px-4 py-2">
+                        What We Can Migrate
                     </a>
                 </div>
             </div>
 
             <div class="col-lg-6">
-                <div class="row g-3">
-                    <!-- Fear 1 -->
-                    <div class="col-sm-6">
-                        <div class="p-4 rounded-4 border bg-light h-100">
-                            <div class="text-danger fs-3 mb-2"><i class="bi bi-database-fill-slash"></i></div>
-                            <h6 class="fw-bold text-dark">Data Loss & Desync</h6>
-                            <p class="text-muted small mb-0">We use transactional database freezing and final delta rsync so not a single byte is lost.</p>
-                        </div>
+                <div class="sls-summary-card">
+                    <div class="sls-summary-card-header">
+                        <span class="sls-summary-header-icon">
+                            <i class="bi bi-shield-fill-check"></i>
+                        </span>
+                        <h5 class="fw-bold mb-0">Our 4 Safety Guardrails</h5>
                     </div>
-                    <!-- Fear 2 -->
-                    <div class="col-sm-6">
-                        <div class="p-4 rounded-4 border bg-light h-100">
-                            <div class="text-danger fs-3 mb-2"><i class="bi bi-globe-americas"></i></div>
-                            <h6 class="fw-bold text-dark">Extended DNS Downtime</h6>
-                            <p class="text-muted small mb-0">We reduce TTLs to 300s in advance, ensuring instant worldwide cutover with zero traffic blackout.</p>
+
+                    <div class="sls-summary-list">
+                        <div class="sls-summary-item">
+                            <span class="sls-summary-item-icon"><i class="bi bi-database-fill-lock"></i></span>
+                            <div>
+                                <strong class="d-block">Data Loss &amp; Desync Protection</strong>
+                                <small>Transactional database snapshots and final delta rsync ensure not a single byte is lost.</small>
+                            </div>
                         </div>
-                    </div>
-                    <!-- Fear 3 -->
-                    <div class="col-sm-6">
-                        <div class="p-4 rounded-4 border bg-light h-100">
-                            <div class="text-danger fs-3 mb-2"><i class="bi bi-envelope-x-fill"></i></div>
-                            <h6 class="fw-bold text-dark">Dropped Client Emails</h6>
-                            <p class="text-muted small mb-0">Dual-delivery mail routing and final incremental IMAP synchronization preserve every inbox message.</p>
+                        <div class="sls-summary-item">
+                            <span class="sls-summary-item-icon"><i class="bi bi-globe-americas"></i></span>
+                            <div>
+                                <strong class="d-block">Zero Extended DNS Downtime</strong>
+                                <small>We reduce DNS TTLs to 300s in advance for instant worldwide cutover with zero traffic blackout.</small>
+                            </div>
                         </div>
-                    </div>
-                    <!-- Fear 4 -->
-                    <div class="col-sm-6">
-                        <div class="p-4 rounded-4 border bg-light h-100">
-                            <div class="text-danger fs-3 mb-2"><i class="bi bi-bug-fill"></i></div>
-                            <h6 class="fw-bold text-dark">Hidden Bugs & Errors</h6>
-                            <p class="text-muted small mb-0">You preview and test your dynamic pages on the new server via local hosts mapping before DNS flips.</p>
+                        <div class="sls-summary-item">
+                            <span class="sls-summary-item-icon"><i class="bi bi-envelope-check-fill"></i></span>
+                            <div>
+                                <strong class="d-block">Zero Dropped Client Emails</strong>
+                                <small>Dual-delivery routing and incremental IMAP synchronization preserve every mailbox and message.</small>
+                            </div>
+                        </div>
+                        <div class="sls-summary-item">
+                            <span class="sls-summary-item-icon"><i class="bi bi-patch-check-fill"></i></span>
+                            <div>
+                                <strong class="d-block">Staging Verification Before Cutover</strong>
+                                <small>Preview and test every dynamic route on the new Linux server via hosts mapping before DNS switches.</small>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -208,55 +252,54 @@
 </section>
 
 <!-- ====================================================================
-     SECTION 4: MIGRATION TYPES WE HANDLE (VERSATILE EXPERTISE)
+     SECTION 4: MIGRATION TYPES WE HANDLE (VERSATILE EXPERTISE TABLE)
      ==================================================================== -->
 <section class="py-5 bg-white" id="migration-types">
     <div class="container py-4">
         <div class="section-header text-center mb-5">
-            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill text-uppercase mb-2" style="font-weight: 700; letter-spacing: 0.5px;">
-                Versatile Expertise
-            </span>
-            <h2 class="display-6 fw-bold">Proven Migration Runbooks for Every Scenario</h2>
+            <span class="sls-gradient-pill mb-3">VERSATILE EXPERTISE</span>
+            <h2 class="display-6 fw-bold">Migration Types We Handle</h2>
             <p class="text-muted mx-auto" style="max-width: 650px;">
-                Whether you need a quick panel-to-panel sync or a complex CentOS EOL distribution upgrade, we follow tested runbooks.
+                Whether you are upgrading from shared hosting, switching providers, or moving onto pure LEMP stacks, we follow proven Linux runbooks.
             </p>
         </div>
 
-        <div class="row g-4">
-            <!-- Type 1 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="benefit-card">
-                    <span class="badge bg-danger text-white rounded-pill mb-3">Fast & Automated</span>
-                    <h5 class="fw-bold">Same-Panel Migration</h5>
-                    <p class="text-muted small">cPanel to cPanel, Plesk to Plesk, or DirectAdmin to DirectAdmin. Complete 1:1 replica of all settings, configurations, and emails.</p>
-                </div>
-            </div>
-
-            <!-- Type 2 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="benefit-card">
-                    <span class="badge bg-dark text-white rounded-pill mb-3">Cost Optimization</span>
-                    <h5 class="fw-bold">Panel to Pure LEMP</h5>
-                    <p class="text-muted small">Move away from expensive cPanel license fees to lightning-fast native Nginx, CyberPanel, or HestiaCP with substantial performance gains.</p>
-                </div>
-            </div>
-
-            <!-- Type 3 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="benefit-card">
-                    <span class="badge bg-danger text-white rounded-pill mb-3">Security Critical</span>
-                    <h5 class="fw-bold">CentOS 7 to AlmaLinux 9</h5>
-                    <p class="text-muted small">CentOS 7 is officially End-of-Life. We smoothly migrate your active environments to enterprise-grade AlmaLinux 9 or Rocky Linux 9.</p>
-                </div>
-            </div>
-
-            <!-- Type 4 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="benefit-card">
-                    <span class="badge bg-dark text-white rounded-pill mb-3">High-Scale</span>
-                    <h5 class="fw-bold">Multi-Tier Architecture</h5>
-                    <p class="text-muted small">Deconstruct monolithic single servers into dedicated web frontends, MariaDB database backends, and Redis cache clusters.</p>
-                </div>
+        <div class="sls-dark-table-wrap">
+            <div class="table-responsive">
+                <table class="table sls-dark-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 34%;">Type of move</th>
+                            <th style="width: 66%;">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">Shared hosting to Linux server</td>
+                            <td>Move growing websites, databases, and email off crowded shared accounts onto dedicated Linux infrastructure with full root control.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Another host to SuperLinuxServers.com</td>
+                            <td>End-to-end encrypted transfers from GoDaddy, HostGator, Bluehost, AWS, DigitalOcean, Hetzner, or any external provider.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">VPS to dedicated Linux server</td>
+                            <td>Scale high-traffic e-commerce stores, APIs, and heavy databases from virtual nodes onto single-tenant bare-metal hardware.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Same-Panel Migration</td>
+                            <td>Direct 1:1 replication for cPanel / WHM, Plesk, and DirectAdmin keeping accounts, crons, SSL certificates, and DNS intact.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Panel to Pure LEMP</td>
+                            <td>Eliminate recurring control panel license overhead by migrating onto tuned native Nginx, PHP-FPM, MariaDB, or CyberPanel stacks.</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Between SuperLinuxServers.com plans</td>
+                            <td>Seamless upgrades or hardware consolidations across SuperLinuxServers.com plans coordinated in your preferred maintenance window.</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -336,88 +379,70 @@
 </section>
 
 <!-- ====================================================================
-     SECTION 6: OUR MIGRATION PROMISES & WHAT WE NEED
+     SECTION 6: OUR MIGRATION PROMISES (GUARANTEED COMMITMENTS)
      ==================================================================== -->
 <section class="py-5 bg-white" id="migration-needs-promises">
     <div class="container py-4">
         <div class="section-header text-center mb-5">
-            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill text-uppercase mb-2" style="font-weight: 700; letter-spacing: 0.5px;">
-                Guaranteed Commitments
-            </span>
-            <h2 class="display-6 fw-bold">Our Migration Promises to You</h2>
+            <span class="sls-gradient-pill mb-3">OUR GUARANTEES</span>
+            <h2 class="display-6 fw-bold">Our Migration Promises</h2>
             <p class="text-muted mx-auto" style="max-width: 650px;">
-                Your online business depends on continuous availability. We treat every migration with absolute care and explicit guarantees.
+                Your online business depends on continuous availability. We protect every move with clear technical safeguards and transparent communication.
             </p>
         </div>
 
-        <div class="row g-5 align-items-center">
-            <!-- Left: Our Promises -->
-            <div class="col-lg-6">
-                <div class="p-4 p-md-5 rounded-4 border bg-light">
-                    <h4 class="fw-bold mb-4 text-dark"><i class="bi bi-shield-fill-check text-danger me-2"></i>What We Promise</h4>
-                    <div class="d-flex align-items-start mb-3">
-                        <i class="bi bi-check-circle-fill text-danger fs-5 me-3 mt-1"></i>
-                        <div>
-                            <strong class="text-dark">Zero Scheduled Downtime:</strong>
-                            <p class="text-muted small mb-0">Your old server serves live traffic continuously until the new server is 100% verified and DNS propagates.</p>
-                        </div>
-                    </div>
-                    <div class="d-flex align-items-start mb-3">
-                        <i class="bi bi-check-circle-fill text-danger fs-5 me-3 mt-1"></i>
-                        <div>
-                            <strong class="text-dark">Zero Lost Data Guarantee:</strong>
-                            <p class="text-muted small mb-0">Every database record, image, mail message, and file is cross-checked with MD5 checksums before DNS cutover.</p>
-                        </div>
-                    </div>
-                    <div class="d-flex align-items-start mb-3">
-                        <i class="bi bi-check-circle-fill text-danger fs-5 me-3 mt-1"></i>
-                        <div>
-                            <strong class="text-dark">Non-Destructive Read-Only Access:</strong>
-                            <p class="text-muted small mb-0">We never modify or delete data on your existing server. Your source system remains untouched as a safe rollback.</p>
-                        </div>
-                    </div>
-                    <div class="d-flex align-items-start">
-                        <i class="bi bi-check-circle-fill text-danger fs-5 me-3 mt-1"></i>
-                        <div>
-                            <strong class="text-dark">Senior Linux Sysadmin Assigned:</strong>
-                            <p class="text-muted small mb-0">A dedicated named engineer manages your entire migration end-to-end with direct WhatsApp communication.</p>
-                        </div>
-                    </div>
+        <div class="row g-4">
+            <!-- Promise 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-promise-card h-100">
+                    <div class="sls-promise-icon"><i class="bi bi-database-fill-check"></i></div>
+                    <h5>Zero data loss</h5>
+                    <p>Every file, database table, and mailbox is verified with checksums and final delta sync before switching traffic.</p>
                 </div>
             </div>
 
-            <!-- Right: What We Need -->
-            <div class="col-lg-6">
-                <div class="p-4 p-md-5 rounded-4 border bg-white shadow-sm">
-                    <h4 class="fw-bold mb-4 text-dark"><i class="bi bi-key-fill text-danger me-2"></i>What We Need From You</h4>
-                    <div class="d-flex align-items-start mb-3">
-                        <div class="badge bg-danger rounded-circle p-2 me-3 mt-1">1</div>
-                        <div>
-                            <strong class="text-dark">Current Server Credentials:</strong>
-                            <p class="text-muted small mb-0">SSH root access, cPanel/Plesk login, or cloud provider panel access for data extraction.</p>
-                        </div>
-                    </div>
-                    <div class="d-flex align-items-start mb-3">
-                        <div class="badge bg-danger rounded-circle p-2 me-3 mt-1">2</div>
-                        <div>
-                            <strong class="text-dark">DNS Management Access:</strong>
-                            <p class="text-muted small mb-0">Access to your domain registrar (Cloudflare, GoDaddy, Namecheap) to adjust TTLs and point DNS records.</p>
-                        </div>
-                    </div>
-                    <div class="d-flex align-items-start mb-3">
-                        <div class="badge bg-danger rounded-circle p-2 me-3 mt-1">3</div>
-                        <div>
-                            <strong class="text-dark">List of Special Applications / Crons:</strong>
-                            <p class="text-muted small mb-0">Details on any custom background daemons, worker queues, external API webhooks, or IP whitelists.</p>
-                        </div>
-                    </div>
-                    <div class="d-flex align-items-start">
-                        <div class="badge bg-danger rounded-circle p-2 me-3 mt-1">4</div>
-                        <div>
-                            <strong class="text-dark">Preferred Cutover Window:</strong>
-                            <p class="text-muted small mb-0">Let us know if you prefer evening hours, weekends, or specific low-traffic times for the final DNS switch.</p>
-                        </div>
-                    </div>
+            <!-- Promise 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-promise-card h-100">
+                    <div class="sls-promise-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                    <h5>Near-zero downtime</h5>
+                    <p>Your existing server stays live throughout synchronization, with low-TTL DNS cutover completed in your quiet window.</p>
+                </div>
+            </div>
+
+            <!-- Promise 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-promise-card h-100">
+                    <div class="sls-promise-icon"><i class="bi bi-check2-circle"></i></div>
+                    <h5>Tested before it goes live</h5>
+                    <p>Websites, PHP versions, databases, SSLs, and mail routing are verified on the target Linux server prior to DNS switch.</p>
+                </div>
+            </div>
+
+            <!-- Promise 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-promise-card h-100">
+                    <div class="sls-promise-icon"><i class="bi bi-chat-dots-fill"></i></div>
+                    <h5>Updates at every stage</h5>
+                    <p>A dedicated Linux engineer keeps you informed at assessment, initial sync, staging sign-off, and final go-live.</p>
+                </div>
+            </div>
+
+            <!-- Promise 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-promise-card h-100">
+                    <div class="sls-promise-icon"><i class="bi bi-arrow-counterclockwise"></i></div>
+                    <h5>Easy rollback</h5>
+                    <p>Your source server remains untouched during the move so traffic can be reverted cleanly in under a minute if ever needed.</p>
+                </div>
+            </div>
+
+            <!-- Promise 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="sls-promise-card h-100">
+                    <div class="sls-promise-icon"><i class="bi bi-headset"></i></div>
+                    <h5>Post-migration support</h5>
+                    <p>Our sysadmins continue monitoring logs, DNS propagation, mail flow, and latency after go-live until everything stabilizes.</p>
                 </div>
             </div>
         </div>
@@ -439,122 +464,269 @@
             </p>
         </div>
 
-        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
+        <div class="mig-quote-shell p-4 p-lg-5 rounded-4">
             <div class="d-flex justify-content-center mb-4">
                 <ul class="nav comparison-tabs-nav" id="migrationQuoteTabs" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link active" id="tab-calc" data-bs-toggle="pill" data-bs-target="#pane-calc" type="button" role="tab" aria-controls="pane-calc" aria-selected="true">
-                            <i class="bi bi-calculator"></i> How It's Calculated
+                            <i class="bi bi-calculator"></i> How Your Quote Is Calculated
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="tab-scopes" data-bs-toggle="pill" data-bs-target="#pane-scopes" type="button" role="tab" aria-controls="pane-scopes" aria-selected="false">
-                            <i class="bi bi-layers"></i> Typical Scopes
+                            <i class="bi bi-grid-fill"></i> Typical Migration Scopes
                         </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="tab-included" data-bs-toggle="pill" data-bs-target="#pane-included" type="button" role="tab" aria-controls="pane-included" aria-selected="false">
-                            <i class="bi bi-shield-check"></i> What's Included Free
+                        <button class="nav-link" id="tab-needs" data-bs-toggle="pill" data-bs-target="#pane-needs" type="button" role="tab" aria-controls="pane-needs" aria-selected="false">
+                            <i class="bi bi-clipboard-check"></i> What We Need From You
                         </button>
                     </li>
                 </ul>
             </div>
 
             <div class="tab-content" id="migrationQuoteContent">
-                <!-- Pane 1: Calculation -->
+                <!-- Pane 1: How Your Quote Is Calculated -->
                 <div class="tab-pane fade show active" id="pane-calc" role="tabpanel" aria-labelledby="tab-calc">
-                    <div class="row g-4 align-items-center">
-                        <div class="col-lg-6">
-                            <h4 class="fw-bold mb-3 text-dark">Free with Any 12-Month Plan</h4>
-                            <p class="text-secondary">
-                                When you deploy any SuperLinuxServer Dedicated, VPS, or Cloud Server on an annual billing commitment, our team provides <strong>100% Free Migration</strong> for your primary infrastructure (up to 30 cPanel accounts or 1 large custom application).
-                            </p>
-                            <div class="alert alert-danger bg-danger-subtle border-danger-subtle mb-0">
-                                <strong>Standalone Migrations:</strong> For monthly plans or third-party server moves, migrations start at a transparent one-time rate of <strong class="currency-val" data-inr="1999">₹1,999</strong> per server.
-                            </div>
-                        </div>
-                        <div class="col-lg-6">
-                            <div class="p-4 rounded-3 border bg-light">
-                                <h6 class="fw-bold text-dark mb-3">Quote Determinants:</h6>
-                                <ul class="list-unstyled mb-0">
-                                    <li class="py-1"><i class="bi bi-check2 text-danger me-2"></i> Total data size (GB / TB to transfer)</li>
-                                    <li class="py-1"><i class="bi bi-check2 text-danger me-2"></i> Database size and complexity (MySQL / Postgres / Redis)</li>
-                                    <li class="py-1"><i class="bi bi-check2 text-danger me-2"></i> Source control panel (cPanel vs bare LEMP/LAMP terminal)</li>
-                                    <li class="py-1"><i class="bi bi-check2 text-danger me-2"></i> Number of active mailboxes and email volume</li>
-                                </ul>
-                            </div>
-                        </div>
+                    <h3 class="h2 fw-bold mb-2">How Your Quote Is Calculated</h3>
+                    <p class="text-muted mb-4">
+                        The price depends on what has to be moved and how carefully it must be handled. These are the factors we look at:
+                    </p>
+
+                    <div class="mig-quote-table-wrap table-responsive">
+                        <table class="table mig-quote-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 30%;">What we look at</th>
+                                    <th style="width: 35%;">What it means for your move</th>
+                                    <th style="width: 35%;">How it affects the quote</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-window-stack text-danger me-2"></i>Number of websites or applications</td>
+                                    <td>One site, several sites, or a full store or portal</td>
+                                    <td>More sites mean more testing and more DNS changes</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-diagram-3 text-danger me-2"></i>Data size</td>
+                                    <td>Website files, databases and mail storage</td>
+                                    <td>Larger data takes longer to copy, verify and sync</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-database text-danger me-2"></i>Databases</td>
+                                    <td>Number, type and size (for example MySQL or PostgreSQL)</td>
+                                    <td>Large or complex databases need extra checks before cutover</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-envelope text-danger me-2"></i>Email accounts and forwarders</td>
+                                    <td>Mailboxes, forwarders and mail history</td>
+                                    <td>More mailboxes mean more transfer and verification time</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-sliders text-danger me-2"></i>Control panels and accounts</td>
+                                    <td>cPanel accounts, Plesk or a manual setup</td>
+                                    <td>Multiple accounts are moved and checked one by one</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-gear text-danger me-2"></i>Special software or settings</td>
+                                    <td>Custom PHP modules, cron jobs, background services</td>
+                                    <td>Custom setups must be rebuilt and tested on the new server</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-arrow-repeat text-danger me-2"></i>Platform change</td>
+                                    <td>Linux to Linux, Windows to Windows, or Windows to Linux</td>
+                                    <td>A platform change needs conversion work and extra testing</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-hdd-rack text-danger me-2"></i>Number of servers</td>
+                                    <td>A single server or several servers, VPS or dedicated</td>
+                                    <td>Each server adds planning, transfer and validation</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
-                <!-- Pane 2: Typical Scopes -->
+                <!-- Pane 2: Typical Migration Scopes -->
                 <div class="tab-pane fade" id="pane-scopes" role="tabpanel" aria-labelledby="tab-scopes">
+                    <h3 class="h2 fw-bold mb-2">Typical Migration Scopes</h3>
+                    <p class="text-muted mb-4">
+                        These examples help clients see where their move fits. The final quote is always based on the submitted details.
+                    </p>
+
+                    <div class="mig-quote-table-wrap table-responsive">
+                        <table class="table table-bordered mig-quote-table mig-scope-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 22%;">Scope Aspect</th>
+                                    <th style="width: 24%;" class="text-danger">Single website or app</th>
+                                    <th style="width: 27%;" class="text-danger">Multiple websites, stores or accounts</th>
+                                    <th style="width: 27%;" class="text-danger">Large or complex move</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">Typical case</td>
+                                    <td>One website or basic application</td>
+                                    <td>Up to 5 websites or cPanel accounts</td>
+                                    <td>Multiple servers, large databases, special software or platform change</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Data</td>
+                                    <td>Up to 20 GB</td>
+                                    <td>Larger combined data</td>
+                                    <td>Large databases (over 50 GB) and complex storage</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Files and databases</td>
+                                    <td>Web files and database copied</td>
+                                    <td>Everything in the single-site scope, for each site</td>
+                                    <td>Planned in stages with extra validation</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Email</td>
+                                    <td>Up to 5 mailboxes moved</td>
+                                    <td>Unlimited mailboxes and forwarders</td>
+                                    <td>Full mail migration with verification</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">DNS</td>
+                                    <td>Record check and guidance</td>
+                                    <td>Scheduled quiet-hours DNS cutover</td>
+                                    <td>Coordinated cutover plan with your DNS admin</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Testing</td>
+                                    <td>Post-move check</td>
+                                    <td>Dedicated staging environment testing</td>
+                                    <td>Staged testing and a rollback plan</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Platform changes</td>
+                                    <td>Not usual</td>
+                                    <td>Not usual</td>
+                                    <td>Windows to Linux or cross-distribution conversion</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pane 3: What We Need From You -->
+                <div class="tab-pane fade" id="pane-needs" role="tabpanel" aria-labelledby="tab-needs">
+                    <h3 class="h2 fw-bold mb-2">What We Need From You to Provide a Quote</h3>
+                    <p class="text-muted mb-4">
+                        Having these five details ready gives you the fastest and most accurate quote:
+                    </p>
+
+                    <div class="mig-quote-table-wrap table-responsive">
+                        <table class="table mig-quote-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 32%;">What we need</th>
+                                    <th style="width: 36%;">Details</th>
+                                    <th style="width: 32%;">Why we ask</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-key text-danger me-2"></i>Access to the current server</td>
+                                    <td>Login details, shared only through our encrypted credentials portal, never by plain email</td>
+                                    <td>To see the real size, software and settings before quoting</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-list-ul text-danger me-2"></i>List of domains, databases and mailboxes</td>
+                                    <td>Which sites and email accounts must move</td>
+                                    <td>To define the exact scope and avoid surprises</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-globe text-danger me-2"></i>Access to your domain registrar or DNS</td>
+                                    <td>Access to update nameservers or A records, or contact details of your DNS admin</td>
+                                    <td>To point your domain to the new server at the right moment</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-gear text-danger me-2"></i>Special software or custom settings</td>
+                                    <td>Specific PHP modules, cron frequencies or software your site depends on</td>
+                                    <td>To rebuild the same environment on the new server</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold"><i class="bi bi-calendar-event text-danger me-2"></i>Preferred date and time for the switch</td>
+                                    <td>A quiet maintenance window such as late night or a weekend</td>
+                                    <td>To schedule engineers and reduce downtime</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Included With Every Migration & Ready to Move Commitment Card -->
+        <div class="mig-commitment-card p-4 p-lg-5 rounded-4 mt-4" id="included-with-migration">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-8">
+                    <div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+                        <span class="badge bg-white text-danger border px-3 py-1 rounded-pill text-uppercase" style="letter-spacing: 0.5px; font-weight: 700; border-color: var(--sls-primary-red) !important;">
+                            OUR COMMITMENT
+                        </span>
+                        <h3 class="h2 fw-bold mb-0">Included With Every Migration</h3>
+                    </div>
+                    <p class="text-muted mb-4">
+                        Every quote we provide includes end-to-end technical safeguards and support:
+                    </p>
+
                     <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="p-4 rounded-3 border h-100 bg-light">
-                                <span class="badge bg-secondary mb-2">Scope A</span>
-                                <h5 class="fw-bold">Standard Web Server</h5>
-                                <p class="text-muted small">Up to 10 WordPress / PHP sites or 1 standard cPanel account (&lt; 50 GB data). Completed in under 4 hours.</p>
-                                <strong class="text-danger">Free on Annual Plans</strong>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle text-success fs-5 flex-shrink-0 mt-1"></i>
+                                <span class="mig-commit-item">Secure handling of your credentials through an encrypted portal</span>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="p-4 rounded-3 border h-100 bg-light">
-                                <span class="badge bg-danger mb-2">Scope B</span>
-                                <h5 class="fw-bold">E-Commerce & Large DB</h5>
-                                <p class="text-muted small">WooCommerce, Magento, or custom app with 50-250 GB data, active transactions, and multi-GB MySQL database.</p>
-                                <strong class="text-danger">Free on Annual VPS Plans</strong>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle text-success fs-5 flex-shrink-0 mt-1"></i>
+                                <span class="mig-commit-item">A full backup or copy of your data before the move</span>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="p-4 rounded-3 border h-100 bg-light">
-                                <span class="badge bg-dark mb-2">Scope C</span>
-                                <h5 class="fw-bold">Enterprise Multi-Node Cluster</h5>
-                                <p class="text-muted small">Multiple bare-metal nodes, separate database replicas, Redis caching, 500+ GB data, and custom CI/CD pipelines.</p>
-                                <strong class="text-danger">Free on Dedicated Server Plans</strong>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle text-success fs-5 flex-shrink-0 mt-1"></i>
+                                <span class="mig-commit-item">Testing of your site and databases on the new server before the switch</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle text-success fs-5 flex-shrink-0 mt-1"></i>
+                                <span class="mig-commit-item">Email and DNS guidance throughout the switch</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle text-success fs-5 flex-shrink-0 mt-1"></i>
+                                <span class="mig-commit-item">A named engineer or team to contact during the move</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-check-circle text-success fs-5 flex-shrink-0 mt-1"></i>
+                                <span class="mig-commit-item">No hidden charges: the quote lists everything clearly</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Pane 3: Included Free -->
-                <div class="tab-pane fade" id="pane-included" role="tabpanel" aria-labelledby="tab-included">
-                    <div class="row g-4">
-                        <div class="col-md-6">
-                            <div class="d-flex align-items-start">
-                                <i class="bi bi-check-circle-fill text-danger fs-4 me-3"></i>
-                                <div>
-                                    <h6 class="fw-bold mb-1">Free SSL Re-issuance</h6>
-                                    <p class="text-muted small">Let's Encrypt or commercial SSL re-installation with automatic HTTP-to-HTTPS redirect.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="d-flex align-items-start">
-                                <i class="bi bi-check-circle-fill text-danger fs-4 me-3"></i>
-                                <div>
-                                    <h6 class="fw-bold mb-1">OS Security Hardening</h6>
-                                    <p class="text-muted small">Fail2ban, UFW/CSF firewall rules, and SSH port hardening applied to your destination server.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="d-flex align-items-start">
-                                <i class="bi bi-check-circle-fill text-danger fs-4 me-3"></i>
-                                <div>
-                                    <h6 class="fw-bold mb-1">PHP & Web Stack Optimization</h6>
-                                    <p class="text-muted small">OPcache enablement, PHP memory limit tuning, and Nginx caching configured free of charge.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="d-flex align-items-start">
-                                <i class="bi bi-check-circle-fill text-danger fs-4 me-3"></i>
-                                <div>
-                                    <h6 class="fw-bold mb-1">7 Days Post-Cutover Hypercare</h6>
-                                    <p class="text-muted small">Priority support engineer assigned to monitor error logs and answer questions for 7 days post-move.</p>
-                                </div>
-                            </div>
+                <div class="col-lg-4">
+                    <div class="mig-ready-box p-4 rounded-4 text-center">
+                        <h4 class="h5 fw-bold mb-2">Ready to move?</h4>
+                        <p class="small text-muted mb-4">
+                            Fill in the short form and get your quote within 24 hours.
+                        </p>
+                        <a href="#migration-form" class="btn btn-sls-red rounded-pill w-100 justify-content-center py-3 fw-bold shadow-sm mb-3">
+                            <i class="bi bi-send me-2"></i>Request My Migration Quote
+                        </a>
+                        <div class="small fw-semibold">
+                            <i class="bi bi-telephone text-danger me-1"></i> Or call: <a href="tel:+917401666633" class="text-dark text-decoration-none fw-bold">+91 7401 6666 33</a>
                         </div>
                     </div>
                 </div>
@@ -696,8 +868,8 @@
                 <a href="#migration-form" class="btn btn-light text-danger fw-bold rounded-pill px-4 py-3 fs-6 shadow">
                     <i class="bi bi-envelope-fill me-2"></i>Get in touch
                 </a>
-                <a href="https://wa.me/917401666633?text=Hello%20SuperLinuxServers%20team%2C%20I%E2%80%99d%20like%20to%20talk%20to%20a%20migration%20expert%20about%20migrating%20my%20servers.%20Could%20you%20please%20connect%20me%3F" target="_blank" rel="noopener" class="btn btn-dark text-white fw-bold rounded-pill px-4 py-3 fs-6 shadow">
-                    <i class="bi bi-whatsapp text-success me-2"></i>WhatsApp us
+                <a href="https://wa.me/917401666633?text=Hello%20SuperLinuxServers%20team%2C%20I%E2%80%99d%20like%20to%20talk%20to%20a%20migration%20expert%20about%20migrating%20my%20servers.%20Could%20you%20please%20connect%20me%3F" target="_blank" rel="noopener" class="btn btn-dark text-white fw-bold rounded-pill px-4 py-3 fs-6 shadow d-inline-flex align-items-center">
+                    <partial name="_WhatsAppIcon" />WhatsApp us
                 </a>
             </div>
         </div>

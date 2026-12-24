@@ -134,6 +134,9 @@
                             <span class="sls-brand-badge" style="color: #94a3b8;">Powered by CELEXSA</span>
                         </div>
                     </div>
+                    <p class="sls-footer-desc">
+                        Enterprise bare-metal Linux dedicated servers, proactive 24&times;7 sysadmin management, and zero-downtime migrations engineered for reliability.
+                    </p>
                 </div>
 
                 <!-- Column 2: Super Suite -->
@@ -163,13 +166,18 @@
                 <div class="col-lg-3 col-md-4 col-6">
                     <h5 class="footer-heading">Resources</h5>
                     <ul class="footer-links">
-                        <li><a href="https://support.celexsa.com/" target="_blank" rel="noopener">Support</a></li>
-                        <li><a asp-controller="Home" asp-action="Contact">Contact</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact" asp-fragment="contact-support-hero">Support</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact" asp-fragment="contact-form">Contact</a></li>
                         <li><a asp-controller="Home" asp-action="DedicatedServers" asp-fragment="dedicated-plans">Plans &amp; Pricing</a></li>
                         <li><a asp-controller="Home" asp-action="Privacy">Privacy Policy</a></li>
                         <li><a asp-controller="Home" asp-action="Terms">Terms &amp; Conditions</a></li>
                     </ul>
                 </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 SuperLinuxServers.com. All rights reserved.</span>
+                <span>Powered by <a href="https://www.celexsa.com/" target="_blank" rel="noopener" class="fw-semibold text-decoration-none">CELEXSA</a></span>
             </div>
         </div>
     </footer>

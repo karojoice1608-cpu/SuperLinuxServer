@@ -24,25 +24,26 @@
                     Please do not send server passwords.
                 </p>
 
-                <ul class="list-unstyled d-flex flex-column gap-2 mb-4">
-                    <li class="d-flex align-items-center gap-2 fw-medium text-white">
-                        <i class="bi bi-clock-history fs-5" style="color: #FECDD3;"></i>
-                        <span>24/7 Ticket Submission</span>
-                    </li>
-                    <li class="d-flex align-items-center gap-2 fw-medium text-white">
-                        <i class="bi bi-headset fs-5" style="color: #FECDD3;"></i>
-                        <span>Server &amp; Technical Assistance</span>
-                    </li>
-                    <li class="d-flex align-items-center gap-2 fw-medium text-white">
-                        <i class="bi bi-shield-check fs-5" style="color: #FECDD3;"></i>
-                        <span>Secure Support Communication</span>
-                    </li>
-                </ul>
-
-                <div class="d-flex flex-wrap gap-3">
-                    <a href="https://support.celexsa.com/" target="_blank" rel="noopener" class="btn btn-sls-red btn-lg rounded-pill px-4 py-2 fw-semibold shadow">
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <a href="https://support.celexsa.com/" target="_blank" rel="noopener" class="btn btn-sls-red btn-lg rounded-pill px-4">
                         <i class="bi bi-headset me-2"></i><span>24/7 Support</span> <i class="bi bi-arrow-right ms-1"></i>
                     </a>
+                </div>
+
+                <!-- Support highlights -->
+                <div class="hero-highlights">
+                    <div class="hero-highlight-item">
+                        <i class="bi bi-clock-history"></i>
+                        <span>24/7 Ticket Submission</span>
+                    </div>
+                    <div class="hero-highlight-item">
+                        <i class="bi bi-cpu"></i>
+                        <span>Server &amp; Technical Assistance</span>
+                    </div>
+                    <div class="hero-highlight-item">
+                        <i class="bi bi-shield-check"></i>
+                        <span>Secure Support Communication</span>
+                    </div>
                 </div>
             </div>
 
@@ -59,14 +60,13 @@
 </section>
 
 <!-- ====================================================================
-     SECTION 2: FORM (LEFT) & VISIT US CARD (RIGHT)
+     SECTION 2: CENTERED CONTACT FORM
      ==================================================================== -->
-<section class="py-4 py-lg-5 bg-sls-soft-grey" id="get-started">
+<section class="py-5 bg-sls-soft-grey" id="get-started">
     <div class="container">
-        <div class="row g-4 align-items-center">
-            <!-- Left Side: Contact Form -->
-            <div class="col-lg-7">
-                <div class="form-card">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-card" id="contact-form">
                     <div class="text-center mb-4">
                         <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill text-uppercase mb-2" style="letter-spacing: 0.5px; font-weight: 700;">
                             CONTACT US
@@ -100,8 +100,8 @@
                                 <input type="text" class="form-control py-2" id="gsCompany" name="Company" placeholder="Company or organization" />
                             </div>
                             <div class="col-12">
-                                <label class="form-label fw-semibold text-dark" for="gsMessage">Message</label>
-                                <textarea class="form-control" id="gsMessage" name="Message" rows="4" placeholder="Tell us about your project or technical requirements..."></textarea>
+                                <label class="form-label fw-semibold text-dark" for="gsMessage">Message <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="gsMessage" name="Message" rows="4" placeholder="Tell us about your project or technical requirements...">@(ViewBag.PrefilledMessage ?? "")</textarea>
                             </div>
                             <div class="col-12">
                                 <div class="form-check">
@@ -112,52 +112,66 @@
                                 </div>
                             </div>
                             <div class="col-12 text-center mt-4">
-                                <button type="submit" class="btn btn-sls-red btn-lg rounded-pill w-100 py-3 fw-bold shadow">
-                                    <span>Submit request</span> <i class="bi bi-arrow-right ms-1"></i>
+                                <button type="submit" class="btn btn-sls-red btn-lg rounded-pill px-5 py-3 fw-bold shadow">
+                                    <span>Submit Request</span> <i class="bi bi-arrow-right ms-1"></i>
                                 </button>
                             </div>
                         </div>
                     </form>
                 </div>
             </div>
+        </div>
+    </div>
+</section>
 
-            <!-- Right Side: Visit Us Card (Red & Black Gradient Theme) -->
-            <div class="col-lg-5">
-                <div class="visit-us-card p-4 p-lg-5">
+<!-- ====================================================================
+     SECTION 3: HORIZONTAL VISIT US BANNER
+     ==================================================================== -->
+<section class="pb-5 pt-2 bg-sls-soft-grey" id="visit-us">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="visit-us-card visit-us-horizontal p-4 p-lg-5">
                     <h2 class="h3 fw-bold mb-4 text-center">Visit us</h2>
 
-                    <div class="visit-us-item d-flex align-items-start gap-3 pb-4 mb-4">
-                        <div class="visit-us-icon">
-                            <i class="bi bi-building"></i>
-                        </div>
-                        <div>
-                            <span class="visit-us-label">Managed By</span>
-                            <div class="visit-us-value">CELEXSA Technologies</div>
-                        </div>
-                    </div>
-
-                    <div class="visit-us-item d-flex align-items-start gap-3 pb-4 mb-4">
-                        <div class="visit-us-icon">
-                            <i class="bi bi-geo-alt"></i>
-                        </div>
-                        <div>
-                            <span class="visit-us-label">Address</span>
-                            <div class="visit-us-value">
-                                2/609, Rajiv Gandhi Salai,<br />
-                                Seevaram, Thoraipakkam, Tamil<br />
-                                Nadu 600097
+                    <div class="row g-4 align-items-start">
+                        <div class="col-md-4 visit-us-col">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="visit-us-icon">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                                <div>
+                                    <span class="visit-us-label">MANAGED BY</span>
+                                    <div class="visit-us-value">CELEXSA Technologies</div>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="visit-us-item d-flex align-items-start gap-3 border-0 pb-0 mb-0">
-                        <div class="visit-us-icon">
-                            <i class="bi bi-telephone"></i>
+                        <div class="col-md-4 visit-us-col">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="visit-us-icon">
+                                    <i class="bi bi-geo-alt"></i>
+                                </div>
+                                <div>
+                                    <span class="visit-us-label">ADDRESS</span>
+                                    <div class="visit-us-value">
+                                        2/609, Rajiv Gandhi Salai, Seevaram, Thoraipakkam, Tamil Nadu 600097
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <span class="visit-us-label">Call Us</span>
-                            <div class="visit-us-value">
-                                <a href="tel:+917401666633" class="text-white text-decoration-none">+91 7401 6666 33</a>
+
+                        <div class="col-md-4 visit-us-col">
+                            <div class="d-flex align-items-start gap-3">
+                                <div class="visit-us-icon">
+                                    <i class="bi bi-telephone"></i>
+                                </div>
+                                <div>
+                                    <span class="visit-us-label">CALL US</span>
+                                    <div class="visit-us-value">
+                                        <a href="tel:+917401666633" class="text-white text-decoration-none">+91 7401 6666 33</a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

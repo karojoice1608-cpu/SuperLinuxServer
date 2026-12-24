@@ -51,6 +51,7 @@ html,
 body {
     overflow-x: clip;
     max-width: 100%;
+    scroll-padding-top: 115px;
 }
 
 body {
@@ -3241,8 +3242,13 @@ body {
 }
 
 /* Pricing Inner Elements & Chips */
-#MainContentArea .plan-name,
-#MainContentArea .plan-currency,
+#MainContentArea .plan-name {
+    color: #18080B !important;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
 #MainContentArea .plan-amount,
 #MainContentArea .plan-features-list li strong,
 #MainContentArea .specs-grid-4 .spec-item .spec-val,
@@ -3252,6 +3258,51 @@ body {
 #MainContentArea .step-card h4,
 #MainContentArea .step-card-clean h4 {
     color: #18080B !important;
+}
+
+.sls-curr-sym,
+#MainContentArea .orig-currency {
+    font-size: 0.72em !important;
+    font-weight: 700 !important;
+    vertical-align: 0.14em !important;
+    color: #DC2626 !important;
+    margin-right: 0.08em;
+    line-height: 1;
+    display: inline-block;
+}
+
+#MainContentArea .plan-currency {
+    font-size: 1.95rem !important;
+    font-weight: 700 !important;
+    vertical-align: 0.28em !important;
+    color: #DC2626 !important;
+    margin-right: 0.08em;
+    line-height: 1;
+    display: inline-block;
+}
+
+#MainContentArea #calc-currency-symbol,
+#MainContentArea .calculator-card .sls-curr-sym,
+#MainContentArea .calculator-card .calc-currency-sym,
+#MainContentArea #calc-discount-badge .sls-curr-sym {
+    color: #FCA5A5 !important;
+}
+
+#MainContentArea #calc-currency-symbol,
+#MainContentArea .calc-currency-sym {
+    font-size: 2.25rem !important;
+    font-weight: 700 !important;
+    vertical-align: 0.26em !important;
+    margin-right: 0.08em;
+    line-height: 1;
+    display: inline-block;
+}
+
+#MainContentArea .save-badge-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
 }
 
 #MainContentArea .plan-tagline,
@@ -3563,6 +3614,17 @@ body {
     line-height: 1.5;
 }
 
+@media (min-width: 768px) {
+    .visit-us-horizontal .visit-us-col + .visit-us-col {
+        border-left: 1px solid rgba(255, 255, 255, 0.14);
+        padding-left: 1.5rem;
+    }
+}
+
+.visit-us-horizontal .visit-us-value {
+    font-size: 0.96rem;
+}
+
 /* ==========================================================================
    Section 6 Redesign: Security & Reliability, What Is Included, Who It Is For
    ========================================================================== */
@@ -3811,3 +3873,361 @@ body {
         width: 100%;
     }
 }
+
+/* ==========================================================================
+   Custom Configuration CTA Banner (Between Pricing Cards & Calculator)
+   ========================================================================== */
+#MainContentArea .custom-config-banner {
+    background: linear-gradient(135deg, #0D0608 0%, #24080F 58%, #63111D 100%);
+    border: 1px solid rgba(239, 68, 68, 0.36);
+    border-radius: 20px;
+    padding: 2rem 2.4rem;
+    box-shadow: 0 18px 40px rgba(45, 15, 22, 0.16);
+}
+
+.custom-config-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FCA5A5;
+}
+
+#MainContentArea .custom-config-banner h3 {
+    color: #FFFFFF !important;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+}
+
+#MainContentArea .custom-config-banner p {
+    color: rgba(255, 255, 255, 0.86) !important;
+    font-size: 0.98rem;
+}
+
+@media (max-width: 768px) {
+    #MainContentArea .custom-config-banner {
+        padding: 1.5rem 1.35rem;
+    }
+}
+
+/* ==========================================================================
+   Server Migration 3-Tab Quote & Scopes Tables
+   ========================================================================== */
+#MainContentArea .mig-quote-shell {
+    background: linear-gradient(145deg, #FAF3F4 0%, #F4E9EB 100%) !important;
+    border: 1px solid rgba(185, 28, 28, 0.22) !important;
+    box-shadow: 0 12px 30px rgba(45, 15, 22, 0.08) !important;
+}
+
+.mig-quote-table-wrap {
+    background: #FFFFFF;
+    border: 1px solid rgba(185, 28, 28, 0.16);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.mig-quote-table {
+    color: #2D181E;
+    font-size: 0.94rem;
+}
+
+.mig-quote-table thead th {
+    background: #FBF4F5;
+    color: #18080B;
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid rgba(185, 28, 28, 0.18);
+}
+
+.mig-quote-table tbody td {
+    padding: 0.95rem 1.15rem;
+    border-color: rgba(185, 28, 28, 0.1);
+    color: #4A3136;
+    background: #FFFFFF;
+}
+
+.mig-quote-table tbody td.fw-bold {
+    color: #18080B;
+}
+
+.mig-quote-table tbody tr:hover td {
+    background: #FFF9FA;
+}
+
+/* ==========================================================================
+   Included With Every Migration Commitment Card
+   ========================================================================== */
+#MainContentArea .mig-commitment-card {
+    background: linear-gradient(145deg, #FAF3F4 0%, #F4E9EB 100%) !important;
+    border: 1px solid rgba(185, 28, 28, 0.22) !important;
+    box-shadow: 0 12px 30px rgba(45, 15, 22, 0.08) !important;
+}
+
+.mig-commit-item {
+    font-size: 0.93rem;
+    color: #2D181E;
+    line-height: 1.5;
+}
+
+#MainContentArea .mig-ready-box {
+    background: #EFE4E6 !important;
+    border: 1px solid rgba(185, 28, 28, 0.2) !important;
+}
+
+/* ==========================================================================
+   Dark-to-Theme Gradient Eyebrow Pill & Feature Icon Box (.sls-icon-box)
+   ========================================================================== */
+.sls-gradient-pill,
+#MainContentArea .sls-gradient-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, #111116 0%, #881337 45%, #DC2626 100%) !important;
+    color: #FFFFFF !important;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.42rem 1.05rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 4px 14px rgba(185, 28, 28, 0.24);
+}
+
+.sls-icon-box,
+.feature-icon-box.sls-icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #111116 0%, #7F1D1D 52%, #DC2626 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    box-shadow: 0 8px 18px rgba(185, 28, 28, 0.28);
+}
+
+.sls-icon-box svg {
+    width: 24px;
+    height: 24px;
+    stroke: #FFFFFF;
+    stroke-width: 2.3;
+}
+
+/* ==========================================================================
+   Soft Tinted Summary Card (Server Management & Migration Guardrails)
+   ========================================================================== */
+#MainContentArea .sls-summary-card {
+    background: linear-gradient(145deg, #FAF3F4 0%, #F4E9EB 100%) !important;
+    border: 1px solid rgba(185, 28, 28, 0.22) !important;
+    border-radius: 20px;
+    padding: 1.9rem 2rem;
+    box-shadow: 0 12px 30px rgba(45, 15, 22, 0.08);
+}
+
+.sls-summary-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(185, 28, 28, 0.16);
+}
+
+#MainContentArea .sls-summary-card-header h5 {
+    color: #18080B !important;
+    font-size: 1.1rem;
+}
+
+.sls-summary-header-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #111116 0%, #991B1B 60%, #DC2626 100%);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.sls-summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sls-summary-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+}
+
+.sls-summary-item-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(220, 38, 38, 0.1);
+    color: #DC2626;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+#MainContentArea .sls-summary-item strong {
+    color: #18080B !important;
+    font-size: 0.96rem;
+    margin-bottom: 0.15rem;
+}
+
+#MainContentArea .sls-summary-item small {
+    color: #4A3136 !important;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    display: block;
+}
+
+/* ==========================================================================
+   Clean Minimal Cards (Management Six Pillars & Audience / Advantage)
+   ========================================================================== */
+#MainContentArea .sls-minimal-card {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(185, 28, 28, 0.16) !important;
+    border-radius: 16px;
+    padding: 1.75rem 1.6rem;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+    box-shadow: 0 4px 14px rgba(45, 15, 22, 0.04) !important;
+}
+
+#MainContentArea .sls-minimal-card:hover {
+    border-color: #DC2626 !important;
+    box-shadow: 0 12px 28px rgba(185, 28, 28, 0.12) !important;
+    transform: translateY(-3px);
+}
+
+.sls-minimal-icon {
+    display: block;
+    font-size: 1.85rem;
+    color: #DC2626;
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+
+#MainContentArea .sls-minimal-card h5 {
+    color: #18080B !important;
+    font-weight: 700;
+    font-size: 1.08rem;
+    margin-bottom: 0.55rem;
+}
+
+#MainContentArea .sls-minimal-card p {
+    color: #4A3136 !important;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Migration 2-Column Dark-Header Table (.sls-dark-table)
+   ========================================================================== */
+.sls-dark-table-wrap {
+    background: #FFFFFF;
+    border: 1px solid rgba(185, 28, 28, 0.2);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(45, 15, 22, 0.07);
+}
+
+.sls-dark-table {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+.sls-dark-table thead th {
+    background: linear-gradient(135deg, #111116 0%, #450A0A 65%, #7F1D1D 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 0.94rem;
+    padding: 1rem 1.35rem;
+    border: none !important;
+}
+
+.sls-dark-table tbody tr:nth-child(odd) td {
+    background-color: #FFFFFF !important;
+}
+
+.sls-dark-table tbody tr:nth-child(even) td {
+    background-color: #FAF3F4 !important;
+}
+
+.sls-dark-table tbody td {
+    padding: 1rem 1.35rem;
+    border-color: rgba(185, 28, 28, 0.12) !important;
+    color: #4A3136 !important;
+}
+
+.sls-dark-table tbody td.fw-bold {
+    color: #18080B !important;
+}
+
+.sls-dark-table tbody td.sls-managed-cell {
+    font-weight: 600;
+    color: #18080B !important;
+}
+
+/* ==========================================================================
+   Centered Soft-Tinted Promise Cards (Migration Guarantees)
+   ========================================================================== */
+#MainContentArea .sls-promise-card {
+    background: linear-gradient(145deg, #FAF3F4 0%, #F4E9EB 100%) !important;
+    border: 1px solid rgba(185, 28, 28, 0.18) !important;
+    border-radius: 16px;
+    padding: 1.85rem 1.5rem;
+    text-align: center;
+    transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    box-shadow: 0 6px 18px rgba(45, 15, 22, 0.05) !important;
+}
+
+#MainContentArea .sls-promise-card:hover {
+    border-color: #DC2626 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(185, 28, 28, 0.12) !important;
+}
+
+.sls-promise-icon {
+    font-size: 2rem;
+    color: #DC2626;
+    margin-bottom: 0.9rem;
+    line-height: 1;
+}
+
+#MainContentArea .sls-promise-card h5 {
+    color: #18080B !important;
+    font-weight: 700;
+    font-size: 1.08rem;
+    margin-bottom: 0.5rem;
+}
+
+#MainContentArea .sls-promise-card p {
+    color: #4A3136 !important;
+    font-size: 0.89rem;
+    line-height: 1.55;
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Footer Description Under Logo (.sls-footer-desc)
+   ========================================================================== */
+.sls-footer-desc {
+    margin-top: 1rem;
+    margin-bottom: 0;
+    color: #CBD5E1;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    max-width: 280px;
+}
+

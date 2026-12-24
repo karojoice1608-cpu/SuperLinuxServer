@@ -29,8 +29,6 @@ D:\Projects\SuperLinuxServer\obj\Debug\net10.0\SuperLinuxServers.genruntimeconfi
 D:\Projects\SuperLinuxServer\obj\Debug\net10.0\ref\SuperLinuxServers.dll
 D:\Projects\SuperLinuxServer\bin\Debug\net10.0\appsettings.Development.json
 D:\Projects\SuperLinuxServer\bin\Debug\net10.0\appsettings.json
-D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\vszsh6mvgl-{0}-94htwu4d20-94htwu4d20.gz
-D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\v1rm9ufx4v-{0}-q92cmqrg3u-q92cmqrg3u.gz
 D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\0qde3chngk-{0}-p5df2jhptn-p5df2jhptn.gz
 D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\hsazg2x5fb-{0}-20btbfwo9p-20btbfwo9p.gz
 D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\s0ji447y4n-{0}-7prcgswx4a-7prcgswx4a.gz
@@ -56,3 +54,6 @@ D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\n3u00u6enn-{0}-lzaumum
 D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\ujdnk0t3h9-{0}-nelzo5fz3z-nelzo5fz3z.gz
 D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\x8qei1yufj-{0}-a85lc1wjzi-a85lc1wjzi.gz
 D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\gejd9m0tbv-{0}-yawwzlip97-yawwzlip97.gz
+D:\Projects\SuperLinuxServer\obj\Debug\net10.0\SuperLinuxServers.sourcelink.json
+D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\vszsh6mvgl-{0}-c5qbhscsvg-c5qbhscsvg.gz
+D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\v1rm9ufx4v-{0}-4bxpfdzmsw-4bxpfdzmsw.gz

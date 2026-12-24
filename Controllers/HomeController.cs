@@ -39,8 +39,27 @@ public class HomeController : Controller
 
     [Route("Contact")]
     [Route("Contact.aspx")]
-    public IActionResult Contact()
+    public IActionResult Contact(string? service = null, string? specs = null, string? price = null, string? currency = null, string? billing = null)
     {
+        if (!string.IsNullOrWhiteSpace(specs))
+        {
+            var cur = string.Equals(currency, "USD", StringComparison.OrdinalIgnoreCase) ? "USD" : "INR";
+            var sym = cur == "USD" ? "$" : "₹";
+            var periodWord = string.Equals(billing, "yearly", StringComparison.OrdinalIgnoreCase) ? "year" : "month";
+            var rateLine = string.Empty;
+
+            if (!string.IsNullOrWhiteSpace(price) &&
+                decimal.TryParse(price, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var parsedPrice))
+            {
+                var formatted = cur == "USD"
+                    ? parsedPrice.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("en-US"))
+                    : Math.Round(parsedPrice).ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("en-IN"));
+                rateLine = $"\nEstimated Rate: {sym}{formatted}/{periodWord} ({cur})";
+            }
+
+            ViewBag.PrefilledService = service ?? "Dedicated";
+            ViewBag.PrefilledMessage = $"Hello SuperLinuxServers team,\n\nI configured/selected: {specs}.{rateLine}\nPlease share provisioning details and deployment quote.";
+        }
         return View();
     }
 

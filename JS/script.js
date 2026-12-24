@@ -5,7 +5,7 @@
  */
 
 window.slsCurrency = localStorage.getItem('sls_currency') || 'INR';
-window.slsUsdRate = 0.012;
+window.slsUsdDivisor = 75;
 
 function getCurrencySymbol() {
     return window.slsCurrency === 'USD' ? '$' : '₹';
@@ -13,13 +13,23 @@ function getCurrencySymbol() {
 
 function convertFromInr(inrAmount) {
     if (window.slsCurrency === 'USD') {
-        return Math.max(1, Math.round(inrAmount * window.slsUsdRate));
+        return Math.round((inrAmount / window.slsUsdDivisor) * 10) / 10;
     }
     return Math.round(inrAmount);
 }
 
 function formatConvertedNumber(convertedAmount) {
-    return convertedAmount.toLocaleString(window.slsCurrency === 'USD' ? 'en-US' : 'en-IN');
+    if (window.slsCurrency === 'USD') {
+        return Number(convertedAmount).toLocaleString('en-US', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+    return Math.round(convertedAmount).toLocaleString('en-IN');
+}
+
+function formatSlsMoneyHtml(convertedAmount) {
+    return '<span class="sls-curr-sym">' + getCurrencySymbol() + '</span>' + formatConvertedNumber(convertedAmount);
 }
 
 function formatSlsMoney(inrAmount, includeSymbol) {
@@ -210,6 +220,7 @@ function initCalculator() {
 
     var modeBadgeEl = document.getElementById('calc-mode-badge');
     var summaryDescEl = document.getElementById('calc-summary-desc');
+    var periodLabelEl = document.getElementById('calc-period-label');
     var yearlyNoteEl = document.getElementById('calc-yearly-note');
     var calcPriceEl = document.getElementById('calc-total-price');
     var calcSymbolEl = document.getElementById('calc-currency-symbol');
@@ -230,7 +241,7 @@ function initCalculator() {
     function getTierMeta(cpu, ram, bw) {
         if (cpu === 4 && ram === 8 && bw === 5) {
             return {
-                badge: 'Plan 1 · Dedicated Starter',
+                badge: 'Plan 1 · Small Biz',
                 disk: '2 x 500 GB SATA Hard Disks',
                 port: '100 Mbps Port Speed',
                 ips: '2 Dedicated IP Addresses'
@@ -238,7 +249,7 @@ function initCalculator() {
         }
         if (cpu === 4 && ram === 16 && bw === 10) {
             return {
-                badge: 'Plan 2 · Dedicated Business',
+                badge: 'Plan 2 · SME',
                 disk: '2 x 500 GB SATA Hard Disks',
                 port: '100 Mbps Port Speed',
                 ips: '2 Dedicated IP Addresses'
@@ -246,7 +257,7 @@ function initCalculator() {
         }
         if (cpu === 4 && ram === 32 && bw === 10) {
             return {
-                badge: 'Plan 3 · Dedicated Pro',
+                badge: 'Plan 3 · Corporate',
                 disk: '2 x 1 TB Enterprise SATA Disks',
                 port: '1 Gbps Port Speed',
                 ips: '2 Dedicated IP Addresses'
@@ -326,18 +337,23 @@ function initCalculator() {
 
         var monthlyInr = calcMonthlyInr(cpu, ram, bw);
         var unitMonthly = convertFromInr(monthlyInr);
+        var unitOrigMonthly = (window.slsCurrency === 'USD') ? (unitMonthly * 1.25) : Math.round(unitMonthly * 1.25);
         var sym = getCurrencySymbol();
 
         var displayConverted = unitMonthly;
         if (currentCalcCycle === 'yearly') {
             var annualTotal = unitMonthly * 10;
-            var annualSave = unitMonthly * 2;
-            displayConverted = Math.round(annualTotal / 12);
+            var origAnnual = unitOrigMonthly * 10;
+            var annualSave = origAnnual - annualTotal;
+            var monthlyEquiv = (window.slsCurrency === 'USD') ? (annualTotal / 12) : Math.round(annualTotal / 12);
+            displayConverted = annualTotal;
+            if (periodLabelEl) periodLabelEl.textContent = '/ year';
             if (yearlyNoteEl) {
-                yearlyNoteEl.innerHTML = '<i class="bi bi-check-circle me-1"></i> Billed ' + sym + formatConvertedNumber(annualTotal) + ' / year (Save ' + sym + formatConvertedNumber(annualSave) + ')';
+                yearlyNoteEl.innerHTML = '<i class="bi bi-check-circle me-1"></i> ' + formatSlsMoneyHtml(monthlyEquiv) + ' / month &bull; Save ' + formatSlsMoneyHtml(annualSave) + ' / year';
             }
             if (discountBadge) discountBadge.classList.remove('d-none');
         } else {
+            if (periodLabelEl) periodLabelEl.textContent = '/ month';
             if (discountBadge) discountBadge.classList.add('d-none');
         }
 
@@ -345,11 +361,14 @@ function initCalculator() {
         if (calcPriceEl) calcPriceEl.textContent = formatConvertedNumber(displayConverted);
 
         if (calcApplyBtn) {
-            var specsStr = meta.badge + ' (' + cpuLabel + ', ' + ramStr + ', ' + meta.disk + ', ' + bw + ' TB Bandwidth/mo, ' + meta.port + ', ' + meta.ips + ' — ' + (currentCalcCycle === 'yearly' ? 'Yearly Plan' : 'Monthly Plan') + ')';
+            var specsStr = meta.badge + ' (' + cpuLabel + ', ' + ramStr + ', ' + meta.disk + ', ' + bw + ' TB Bandwidth/mo, ' + meta.port + ', ' + meta.ips + ')';
+            var activePriceStr = (window.slsCurrency === 'USD') ? Number(displayConverted).toFixed(2) : String(Math.round(displayConverted));
             calcApplyBtn.href = '/Contact?service=Dedicated' +
                 '&specs=' + encodeURIComponent(specsStr) +
-                '&price=' + encodeURIComponent(displayConverted) +
-                '&currency=' + encodeURIComponent(window.slsCurrency);
+                '&price=' + encodeURIComponent(activePriceStr) +
+                '&currency=' + encodeURIComponent(window.slsCurrency) +
+                '&billing=' + encodeURIComponent(currentCalcCycle) +
+                '#contact-form';
         }
     }
 
@@ -363,7 +382,7 @@ function initCalculator() {
 }
 
 /**
- * Automatically pre-fill Contact Form when directed from Calculator
+ * Automatically pre-fill Contact Form when directed from Pricing Cards or Calculator
  */
 function initContactPrefill() {
     if (!window.location.search) return;
@@ -372,6 +391,7 @@ function initContactPrefill() {
     var specsParam = urlParams.get('specs');
     var priceParam = urlParams.get('price');
     var serviceParam = urlParams.get('service');
+    var billingParam = (urlParams.get('billing') || 'monthly').toLowerCase();
 
     if (specsParam) {
         var serverSpecsInput = document.getElementById('serverSpecs');
@@ -385,15 +405,21 @@ function initContactPrefill() {
         }
 
         var msgArea = document.getElementById('inquiryMessage') || document.getElementById('gsMessage');
-        if (msgArea && !msgArea.value) {
-            var currencyParam = urlParams.get('currency') || 'INR';
+        if (msgArea) {
+            var currencyParam = (urlParams.get('currency') || 'INR').toUpperCase();
             var curSym = currencyParam === 'USD' ? '$' : '₹';
-            var curLocale = currencyParam === 'USD' ? 'en-US' : 'en-IN';
-            var formattedPrice = priceParam ? ' (Estimated at ' + curSym + Number(priceParam).toLocaleString(curLocale) + '/month)' : '';
-            msgArea.value = 'Hello SuperLinuxServers team,\n\nI configured a custom server instance: ' + specsParam + formattedPrice + '.\nPlease provide provisioning details and deployment quote.';
+            var periodWord = billingParam === 'yearly' ? 'year' : 'month';
+            var numVal = priceParam ? Number(priceParam) : NaN;
+            var formattedNum = !isNaN(numVal)
+                ? (currencyParam === 'USD'
+                    ? numVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                    : Math.round(numVal).toLocaleString('en-IN'))
+                : '';
+            var rateLine = formattedNum ? '\nEstimated Rate: ' + curSym + formattedNum + '/' + periodWord + ' (' + currencyParam + ')' : '';
+            msgArea.value = 'Hello SuperLinuxServers team,\n\nI configured/selected: ' + specsParam + '.' + rateLine + '\nPlease provide provisioning details and deployment quote.';
         }
 
-        var contactSection = document.getElementById('contact-form-section') || document.getElementById('get-started');
+        var contactSection = document.getElementById('contact-form') || document.getElementById('get-started');
         if (contactSection) {
             setTimeout(function () {
                 contactSection.scrollIntoView({ behavior: 'smooth' });
@@ -403,11 +429,36 @@ function initContactPrefill() {
 }
 
 /**
- * Billing Cycle Switcher (Monthly / Yearly - 2 Months Free) in Pricing Sections
+ * Billing Cycle Switcher (Monthly / Yearly - Save 20%) in Pricing Sections
  */
 function initPricingCycleToggle() {
     var cycleBtns = document.querySelectorAll('.billing-cycle-btn');
     if (!cycleBtns.length) return;
+
+    function updateBenefitStrip(cycle) {
+        var chip1 = document.getElementById('benefit-chip-1');
+        var chip2 = document.getElementById('benefit-chip-2');
+        var chip3 = document.getElementById('benefit-chip-3');
+        if (!chip1 || !chip2 || !chip3) return;
+
+        // Top plan = CORPORATE (Monthly INR 13,998)
+        var topMonthly = convertFromInr(13998);
+        var topOrigMonthly = (window.slsCurrency === 'USD') ? (topMonthly * 1.25) : Math.round(topMonthly * 1.25);
+
+        if (cycle === 'yearly') {
+            var topAnnual = topMonthly * 10;
+            var topOrigAnnual = topOrigMonthly * 10;
+            var topAnnualSave = topOrigAnnual - topAnnual;
+            chip1.innerHTML = '<i class="bi bi-gift-fill text-danger"></i> Pay for 10 months, use for 12 (2 Months Free)';
+            chip2.innerHTML = '<i class="bi bi-cash-stack text-success"></i> Save up to ' + formatSlsMoneyHtml(topAnnualSave) + '/yr on CORPORATE';
+            chip3.innerHTML = '<i class="bi bi-shield-lock-fill text-danger"></i> Lock in your price for a full year';
+        } else {
+            var topMonthlySave = topOrigMonthly - topMonthly;
+            chip1.innerHTML = '<i class="bi bi-calendar-check text-danger"></i> Flexible month-to-month billing';
+            chip2.innerHTML = '<i class="bi bi-cash-stack text-success"></i> Save up to ' + formatSlsMoneyHtml(topMonthlySave) + '/mo on CORPORATE';
+            chip3.innerHTML = '<i class="bi bi-sliders text-danger"></i> Scale or cancel anytime &mdash; no lock-in';
+        }
+    }
 
     function applyCycle(cycle) {
         cycleBtns.forEach(function (btn) {
@@ -418,72 +469,67 @@ function initPricingCycleToggle() {
             }
         });
 
-        // Update period text on legacy pricing cards cleanly
-        var pricePeriods = document.querySelectorAll('.pricing-card .price-period');
-        pricePeriods.forEach(function (el) {
-            el.textContent = (cycle === 'yearly')
-                ? 'per month (billed yearly — 2 Months Free)'
-                : 'per month (monthly billing)';
-        });
+        updateBenefitStrip(cycle);
 
         // Update dynamic pricing cards (.plan-price-box)
         var planBoxes = document.querySelectorAll('.plan-price-box[data-inr-monthly]');
         planBoxes.forEach(function (box) {
             var monthlyInr = parseFloat(box.getAttribute('data-inr-monthly') || '0');
-            var origInr = parseFloat(box.getAttribute('data-inr-original') || '0');
             var symbolEl = box.querySelector('.plan-currency');
             var amountEl = box.querySelector('.plan-amount');
+            var periodEl = box.querySelector('.plan-period');
             var subPeriodEl = box.querySelector('.plan-sub-period');
             var origCurrEl = box.querySelector('.orig-currency');
             var origAmtEl = box.querySelector('.orig-amount');
             var cardEl = box.closest('.pricing-card');
-            var saveBadgeEl = cardEl ? cardEl.querySelector('.save-badge-text') : null;
-            var savePillContainer = cardEl ? cardEl.querySelector('.plan-save-pill') : null;
+            var buyBtn = cardEl ? cardEl.querySelector('.plan-buy-btn') : null;
 
             if (!symbolEl || !amountEl) return;
 
             var sym = getCurrencySymbol();
             var unitMonthly = convertFromInr(monthlyInr);
-            var unitOrig = origInr > 0 ? convertFromInr(origInr) : 0;
+            var unitOrigMonthly = (window.slsCurrency === 'USD') ? (unitMonthly * 1.25) : Math.round(unitMonthly * 1.25);
 
-            if (origCurrEl) origCurrEl.textContent = sym;
-            if (origAmtEl && unitOrig > 0) origAmtEl.textContent = formatConvertedNumber(unitOrig);
-
+            var activePrice = unitMonthly;
             if (cycle === 'monthly') {
                 symbolEl.textContent = sym;
                 amountEl.textContent = formatConvertedNumber(unitMonthly);
+                if (periodEl) periodEl.textContent = '/ month';
+                if (origCurrEl) origCurrEl.textContent = sym;
+                if (origAmtEl) origAmtEl.textContent = formatConvertedNumber(unitOrigMonthly);
+
                 if (subPeriodEl) {
-                    if (unitOrig > unitMonthly) {
-                        var monthlyDiff = unitOrig - unitMonthly;
-                        subPeriodEl.innerHTML = 'Regular ' + sym + formatConvertedNumber(unitOrig) + ' / mo &mdash; Save ' + sym + formatConvertedNumber(monthlyDiff) + ' / mo';
-                    } else {
-                        subPeriodEl.innerHTML = '<span class="text-secondary fw-normal">Flexible &mdash; cancel anytime</span>';
-                    }
+                    subPeriodEl.classList.remove('d-none');
+                    subPeriodEl.innerHTML = 'Billed monthly &bull; Switch to Yearly for 20% off';
                 }
-                if (saveBadgeEl) {
-                    var annualSave = unitMonthly * 2;
-                    saveBadgeEl.textContent = 'Pay yearly to save ' + sym + formatConvertedNumber(annualSave) + ' (17% off)';
-                }
-                if (savePillContainer) {
-                    savePillContainer.style.opacity = '0.85';
-                }
+                activePrice = unitMonthly;
             } else {
-                var totalDisplay = unitMonthly * 10;
-                var normalDisplay = unitMonthly * 12;
-                var saveDisplay = normalDisplay - totalDisplay;
-                var effectiveDisplay = Math.round(totalDisplay / 12);
+                var annualDiscounted = unitMonthly * 10;
+                var origAnnual = unitOrigMonthly * 10;
 
                 symbolEl.textContent = sym;
-                amountEl.textContent = formatConvertedNumber(effectiveDisplay);
+                amountEl.textContent = formatConvertedNumber(annualDiscounted);
+                if (periodEl) periodEl.textContent = '/ year';
+                if (origCurrEl) origCurrEl.textContent = sym;
+                if (origAmtEl) origAmtEl.textContent = formatConvertedNumber(origAnnual);
+
                 if (subPeriodEl) {
-                    subPeriodEl.innerHTML = 'Billed ' + sym + formatConvertedNumber(totalDisplay) + ' / year <span class="text-muted text-decoration-line-through fw-normal ms-1">(' + sym + formatConvertedNumber(normalDisplay) + ')</span>';
+                    subPeriodEl.classList.add('d-none');
+                    subPeriodEl.innerHTML = '';
                 }
-                if (saveBadgeEl) {
-                    saveBadgeEl.textContent = 'Save ' + sym + formatConvertedNumber(saveDisplay) + ' &mdash; 2 months free (17% off)';
-                }
-                if (savePillContainer) {
-                    savePillContainer.style.opacity = '1';
-                }
+                activePrice = annualDiscounted;
+            }
+
+            if (buyBtn) {
+                var svc = buyBtn.getAttribute('data-plan-service') || 'Dedicated';
+                var spc = buyBtn.getAttribute('data-plan-specs') || '';
+                var priceStr = (window.slsCurrency === 'USD') ? Number(activePrice).toFixed(2) : String(Math.round(activePrice));
+                buyBtn.href = '/Contact?service=' + encodeURIComponent(svc) +
+                    '&specs=' + encodeURIComponent(spc) +
+                    '&price=' + encodeURIComponent(priceStr) +
+                    '&currency=' + encodeURIComponent(window.slsCurrency) +
+                    '&billing=' + encodeURIComponent(cycle) +
+                    '#contact-form';
             }
         });
     }
@@ -528,7 +574,7 @@ function initCurrencySwitcher() {
         // Update static INR spans (.currency-val[data-inr])
         document.querySelectorAll('.currency-val[data-inr]').forEach(function (el) {
             var inrVal = parseFloat(el.getAttribute('data-inr') || '0');
-            el.textContent = formatSlsMoney(inrVal, true);
+            el.innerHTML = formatSlsMoneyHtml(convertFromInr(inrVal));
         });
 
         // Update any select option labels containing ₹ amounts

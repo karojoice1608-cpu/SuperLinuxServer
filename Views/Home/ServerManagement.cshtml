@@ -20,7 +20,7 @@
                 </p>
                 <div class="d-flex flex-wrap gap-3 mb-4">
                     <a href="#support-levels" class="btn btn-sls-red btn-lg rounded-pill px-4">
-                        <i class="bi bi-shield-check me-2"></i>View Support Plans
+                        <i class="bi bi-shield-check me-2"></i>Get a Management Plan
                     </a>
                 </div>
                 <!-- Trust highlights -->
@@ -44,22 +44,60 @@
                 </div>
             </div>
 
-            <!-- Right Column: 24x7 Proactive Server Management Visual Card (Image 2 Reference) -->
+            <!-- Right Column: 24x7 Proactive Server Management Composite Frame with 3-Step Stepper -->
             <div class="col-lg-6">
                 <div class="hero-datacenter-wrapper">
                     <div class="hero-datacenter-card">
-                        <!-- Server Management Visual -->
-                        <img src="~/images/linux-server-management-hero.jpg" alt="24x7 Proactive Linux Server Management" class="hero-datacenter-img" style="height: 390px;" />
+                        <img src="~/images/linux-server-management-hero.jpg" asp-append-version="true" alt="24x7 Proactive Linux Server Management" class="hero-datacenter-img" />
 
-                        <!-- Bottom Floating Status Pill -->
-                        <div class="hero-datacenter-badge">
-                            <div class="badge-status">
+                        <!-- Top Floating Status Pill -->
+                        <div class="hero-datacenter-top-pill">
+                            <div class="d-flex align-items-center gap-2">
                                 <span class="server-status-dot"></span>
-                                <span>24&times;7 Proactive Server Management</span>
+                                <span class="fw-semibold">24&times;7 Proactive Server Management</span>
                             </div>
                             <span class="badge-stat">
                                 <i class="bi bi-shield-check text-success me-1"></i> 100% Monitored
                             </span>
+                        </div>
+
+                        <!-- Integrated 3-Step Process -->
+                        <div class="hero-banner-stepper">
+                            <div class="stepper-header">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="stepper-tag">HOW IT WORKS</span>
+                                    <span class="stepper-heading">Get Started in Three Steps</span>
+                                </div>
+                                <span class="stepper-subtext d-none d-sm-inline">
+                                    <i class="bi bi-patch-check-fill text-danger me-1"></i> Certified Engineers
+                                </span>
+                            </div>
+
+                            <div class="stepper-items-grid">
+                                <a href="#what-is-it" class="stepper-step-item" title="Audit &amp; Secure">
+                                    <span class="stepper-step-num">1</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Audit &amp; Secure</span>
+                                        <span class="stepper-step-desc">Check setup &amp; fix weak points</span>
+                                    </div>
+                                </a>
+
+                                <a href="#responsibilities" class="stepper-step-item" title="Daily Care">
+                                    <span class="stepper-step-num">2</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Daily Care</span>
+                                        <span class="stepper-step-desc">Updates &amp; 24&times;7 monitoring</span>
+                                    </div>
+                                </a>
+
+                                <a href="#management-form" class="stepper-step-item" title="Direct Support">
+                                    <span class="stepper-step-num">3</span>
+                                    <div class="stepper-step-body">
+                                        <span class="stepper-step-title">Direct Support</span>
+                                        <span class="stepper-step-desc">24&times;7 engineer response</span>
+                                    </div>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -82,28 +120,56 @@
                 <p class="fs-5 text-secondary mb-3">
                     A production Linux server requires constant vigilance: kernel security advisories, database performance degradations, log accumulation, backup integrity audits, and resource saturation.
                 </p>
-                <p class="text-secondary mb-0">
+                <p class="text-secondary mb-4">
                     Server management delegates that responsibility to veteran sysadmins. You focus purely on shipping code and growing your business, while our team ensures your infrastructure is fortified, updated, monitored, and delivering peak throughput 24x7. Whether your servers live on SuperLinuxServers, AWS, Hetzner, DigitalOcean, or private bare-metal colocation, we manage them seamlessly.
                 </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#support-levels" class="btn btn-sls-red rounded-pill px-4 py-2">
+                        View Support Levels <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                    <a href="#management-form" class="btn btn-outline-secondary rounded-pill px-4 py-2">
+                        Request Free Audit
+                    </a>
+                </div>
             </div>
 
             <div class="col-lg-6">
-                <div class="p-4 p-lg-5 rounded-4 border shadow-sm" style="background: var(--sls-soft-grey, #F8FAFD);">
-                    <h5 class="fw-bold mb-3 text-dark">
-                        <i class="bi bi-clipboard-pulse text-danger me-2"></i>The Reality of Running Linux Servers
-                    </h5>
-                    <div class="d-flex align-items-start mb-3">
-                        <div class="me-3 text-danger fs-4"><i class="bi bi-x-circle-fill"></i></div>
-                        <div>
-                            <strong class="d-block text-dark">Without Management</strong>
-                            <small class="text-muted">Unpatched vulnerabilities, slow database queries, untracked disk fills, and waking up at 3 AM to an offline site.</small>
-                        </div>
+                <div class="sls-summary-card">
+                    <div class="sls-summary-card-header">
+                        <span class="sls-summary-header-icon">
+                            <i class="bi bi-check-lg"></i>
+                        </span>
+                        <h5 class="fw-bold mb-0">With SuperLinuxServers.com Management</h5>
                     </div>
-                    <div class="d-flex align-items-start">
-                        <div class="me-3 text-success fs-4"><i class="bi bi-check-circle-fill"></i></div>
-                        <div>
-                            <strong class="d-block text-dark">With SuperLinuxServer Management</strong>
-                            <small class="text-muted">Instant response by certified sysadmins, proactive preventative patching, sub-second TTFB, and verified automated offsite backups.</small>
+
+                    <div class="sls-summary-list">
+                        <div class="sls-summary-item">
+                            <span class="sls-summary-item-icon"><i class="bi bi-activity"></i></span>
+                            <div>
+                                <strong class="d-block">24&times;7 Proactive Monitoring</strong>
+                                <small>Continuous uptime, load, and service health alerts triaged immediately by our NOC.</small>
+                            </div>
+                        </div>
+                        <div class="sls-summary-item">
+                            <span class="sls-summary-item-icon"><i class="bi bi-shield-lock-fill"></i></span>
+                            <div>
+                                <strong class="d-block">Kernel &amp; CVE Patching</strong>
+                                <small>Timely Linux security updates, firewall rules, and SSH hardening with zero disruption.</small>
+                            </div>
+                        </div>
+                        <div class="sls-summary-item">
+                            <span class="sls-summary-item-icon"><i class="bi bi-speedometer2"></i></span>
+                            <div>
+                                <strong class="d-block">Stack &amp; Database Tuning</strong>
+                                <small>Nginx, PHP-FPM, MySQL/MariaDB, and PostgreSQL optimization for sub-second speed.</small>
+                            </div>
+                        </div>
+                        <div class="sls-summary-item">
+                            <span class="sls-summary-item-icon"><i class="bi bi-cloud-check-fill"></i></span>
+                            <div>
+                                <strong class="d-block">Verified Offsite Backups</strong>
+                                <small>Automated encrypted snapshots with regular restore checks and 15-minute response SLA.</small>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -113,90 +179,70 @@
 </section>
 
 <!-- ====================================================================
-     SECTION 3: WHAT WE TAKE CARE OF (RESPONSIBILITIES)
+     SECTION 3: SIX PILLARS OF MANAGED RELIABILITY
      ==================================================================== -->
 <section class="py-5 bg-sls-soft-grey" id="responsibilities">
     <div class="container py-4">
         <div class="section-header text-center mb-5">
-            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1 rounded-pill text-uppercase mb-2" style="font-weight: 700; letter-spacing: 0.5px;">
-                Comprehensive Care
-            </span>
-            <h2 class="display-6 fw-bold">What Our Linux Engineers Take Care Of</h2>
+            <span class="sls-gradient-pill mb-3">Comprehensive Care</span>
+            <h2 class="display-6 fw-bold">Six Pillars of Managed Reliability</h2>
             <p class="text-muted mx-auto" style="max-width: 650px;">
-                From base OS installation to continuous vulnerability mitigation and low-level kernel tuning, our team covers every layer of your stack.
+                From base Linux provisioning to continuous vulnerability mitigation and kernel tuning, our team covers every layer of your stack.
             </p>
         </div>
 
         <div class="row g-4">
-            <!-- Card 1 -->
-            <div class="col-lg-3 col-md-6">
-                <div class="included-feature-card h-100">
-                    <i class="bi bi-sliders"></i>
-                    <h5>OS Setup & Kernel Hardening</h5>
-                    <p>Clean installation of Ubuntu, Debian, AlmaLinux, or Rocky Linux with tuned sysctl parameters, optimized file descriptors, and custom swappiness.</p>
+            <!-- Pillar 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sls-minimal-card h-100">
+                    <i class="bi bi-sliders sls-minimal-icon"></i>
+                    <h5>OS Setup &amp; Kernel Hardening</h5>
+                    <p>Clean setup of Ubuntu, Debian, AlmaLinux, or Rocky Linux with tuned sysctl parameters and custom resource limits.</p>
                 </div>
             </div>
 
-            <!-- Card 2 -->
-            <div class="col-lg-3 col-md-6">
-                <div class="included-feature-card h-100">
-                    <i class="bi bi-shield-lock"></i>
-                    <h5>Security Hardening & CVE Patches</h5>
-                    <p>Fail2ban configuration, custom SSH ports with ed25519 key authentication, Lynis security audits, and timely kernel vulnerability patching.</p>
+            <!-- Pillar 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sls-minimal-card h-100">
+                    <i class="bi bi-shield-lock sls-minimal-icon"></i>
+                    <h5>Security Hardening &amp; CVE Patches</h5>
+                    <p>Fail2ban enforcement, ed25519 SSH key auth, Lynis security audits, and proactive zero-day kernel vulnerability patching.</p>
                 </div>
             </div>
 
-            <!-- Card 3 -->
-            <div class="col-lg-3 col-md-6">
-                <div class="included-feature-card h-100">
-                    <i class="bi bi-speedometer2"></i>
-                    <h5>Web Server Optimization</h5>
-                    <p>Nginx reverse proxy caching, Apache event MPM tuning, PHP-FPM pool optimization, and HTTP/3 QUIC activation for lightning-fast delivery.</p>
+            <!-- Pillar 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sls-minimal-card h-100">
+                    <i class="bi bi-speedometer2 sls-minimal-icon"></i>
+                    <h5>Web &amp; Database Optimization</h5>
+                    <p>Nginx caching, PHP-FPM pool sizing, and MySQL, MariaDB, or PostgreSQL query tuning for peak throughput.</p>
                 </div>
             </div>
 
-            <!-- Card 4 -->
-            <div class="col-lg-3 col-md-6">
-                <div class="included-feature-card h-100">
-                    <i class="bi bi-database-check"></i>
-                    <h5>Database Maintenance & Tuning</h5>
-                    <p>MySQL, MariaDB, and PostgreSQL buffer pool sizing, query cache indexing, slow-query analysis, and automated table optimization routines.</p>
+            <!-- Pillar 4 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sls-minimal-card h-100">
+                    <i class="bi bi-activity sls-minimal-icon"></i>
+                    <h5>24&times;7 Real-Time Monitoring</h5>
+                    <p>Continuous synthetic health checks, CPU/RAM threshold tracking, disk forecasting, and instant NOC alert routing.</p>
                 </div>
             </div>
 
-            <!-- Card 5 -->
-            <div class="col-lg-3 col-md-6">
-                <div class="included-feature-card h-100">
-                    <i class="bi bi-activity"></i>
-                    <h5>24x7 Real-Time Metric Monitoring</h5>
-                    <p>Continuous synthetic health checks, CPU/RAM threshold alerts, disk space forecasting, and instant alert routing to our on-duty NOC.</p>
+            <!-- Pillar 5 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sls-minimal-card h-100">
+                    <i class="bi bi-cloud-arrow-up sls-minimal-icon"></i>
+                    <h5>Disaster Recovery &amp; Backups</h5>
+                    <p>Encrypted incremental backups shipped offsite to redundant S3 storage, backed by scheduled restoration drills.</p>
                 </div>
             </div>
 
-            <!-- Card 6 -->
-            <div class="col-lg-3 col-md-6">
-                <div class="included-feature-card h-100">
-                    <i class="bi bi-cloud-arrow-up"></i>
-                    <h5>Disaster Recovery & Backups</h5>
-                    <p>Encrypted incremental backups shipped offsite to redundant S3-compatible object storage, accompanied by routine restore drills.</p>
-                </div>
-            </div>
-
-            <!-- Card 7 -->
-            <div class="col-lg-3 col-md-6">
-                <div class="included-feature-card h-100">
-                    <i class="bi bi-shield-shaded"></i>
-                    <h5>Firewall & DDoS Mitigation</h5>
-                    <p>Advanced CSF, UFW, and nftables firewall rules, SYN flood rate-limiting, geo-blocking malicious CIDRs, and Cloudflare integration.</p>
-                </div>
-            </div>
-
-            <!-- Card 8 -->
-            <div class="col-lg-3 col-md-6">
-                <div class="included-feature-card h-100">
-                    <i class="bi bi-window-stack"></i>
-                    <h5>Control Panel Management</h5>
-                    <p>Full maintenance and updates for cPanel/WHM, Plesk, CyberPanel, DirectAdmin, Webmin, or raw command-line LEMP/LAMP servers.</p>
+            <!-- Pillar 6 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="sls-minimal-card h-100">
+                    <i class="bi bi-window-stack sls-minimal-icon"></i>
+                    <h5>Firewall &amp; Control Panels</h5>
+                    <p>Advanced CSF, UFW, and nftables filtering plus full care for cPanel/WHM, Plesk, CyberPanel, and raw LEMP stacks.</p>
                 </div>
             </div>
         </div>
@@ -326,72 +372,9 @@
 </section>
 
 <!-- ====================================================================
-     SECTION 5: SELF-MANAGED VS FULLY MANAGED COMPARISON TABLE
+     SECTION 5: WHO IS IT FOR? & WHY CHOOSE US?
      ==================================================================== -->
-<section class="py-5 bg-sls-soft-grey" id="self-vs-managed">
-    <div class="container py-4">
-        <div class="section-header text-center mb-5">
-            <span class="badge bg-white text-danger border border-2 px-3 py-1 rounded-pill text-uppercase mb-2" style="font-weight: 700; letter-spacing: 0.5px; border-color: var(--sls-primary-red) !important;">
-                Comparison
-            </span>
-            <h2 class="display-6 fw-bold">Self-Managed or Managed? Pick What Suits You</h2>
-            <p class="text-muted mx-auto" style="max-width: 650px;">
-                Compare managing production servers internally versus partnering with our certified 24x7 Linux engineering team.
-            </p>
-        </div>
-
-        <div class="scs-table-wrapper mb-3">
-            <div class="table-responsive">
-                <table class="table scs-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 35%;">Responsibility Area</th>
-                            <th style="width: 32%;">Self-Managed (Unmanaged)</th>
-                            <th style="width: 33%;" class="highlight-col">SuperLinuxServer Managed</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>OS Setup &amp; LEMP/LAMP Stack</strong></td>
-                            <td>You execute all manual shell commands and troubleshooting</td>
-                            <td class="highlight-col"><i class="bi bi-check-circle-fill text-success me-1"></i> Turnkey setup tuned for your application</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Kernel Security &amp; CVE Updates</strong></td>
-                            <td>You track security advisories and run terminal patches</td>
-                            <td class="highlight-col"><i class="bi bi-check-circle-fill text-success me-1"></i> Proactive testing and zero-day patching</td>
-                        </tr>
-                        <tr>
-                            <td><strong>3 AM Outage Alert Triaging</strong></td>
-                            <td>Your team wakes up to investigate alarms and downtime</td>
-                            <td class="highlight-col"><i class="bi bi-check-circle-fill text-success me-1"></i> Our 24x7 NOC handles it before you notice</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Database Query Tuning</strong></td>
-                            <td>Requires hiring expensive external DBAs</td>
-                            <td class="highlight-col"><i class="bi bi-check-circle-fill text-success me-1"></i> Included slow-query profiling &amp; indexing advice</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Disaster Recovery Drills</strong></td>
-                            <td>Often neglected until data loss occurs</td>
-                            <td class="highlight-col"><i class="bi bi-check-circle-fill text-success me-1"></i> Automated snapshots + periodic restoration tests</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Monthly Cost Equivalent</strong></td>
-                            <td><span class="currency-val" data-inr="60000">₹60,000</span>+ / mo for full-time internal sysadmin</td>
-                            <td class="highlight-col"><strong class="text-danger">From only <span class="currency-val" data-inr="1499">₹1,499</span> / mo</strong> (Fraction of the cost)</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ====================================================================
-     SECTION 6: WHO IS IT FOR? & WHY CHOOSE US?
-     ==================================================================== -->
-<section class="py-5 bg-white" id="who-is-it-for">
+<section class="py-5 bg-sls-soft-grey" id="who-is-it-for">
     <div class="container py-4">
         <!-- Tab Navigation Buttons -->
         <div class="d-flex justify-content-center mb-4">
@@ -413,36 +396,53 @@
             <!-- TAB 1: Who Is It For? -->
             <div class="tab-pane fade show active" id="tab-audience" role="tabpanel" aria-labelledby="audience-tab">
                 <div class="text-center mb-5">
-                    <h3 class="fw-bold">Engineered for Teams That Need Maximum Uptime</h3>
-                    <p class="text-muted">Designed for organizations who depend on fast, secure Linux servers without hiring a full-time sysadmin.</p>
+                    <span class="sls-gradient-pill mb-3">IDEAL AUDIENCE</span>
+                    <h2 class="display-6 fw-bold mb-2">Who Is Server Management For?</h2>
+                    <p class="text-muted mx-auto" style="max-width: 650px;">
+                        Designed for teams and businesses that depend on fast, secure Linux servers without hiring a full-time system administrator.
+                    </p>
                 </div>
                 <div class="row g-4">
-                    <div class="col-md-6 col-lg-3">
-                        <div class="benefit-card">
-                            <i class="bi bi-shop text-danger fs-2 mb-3 d-block"></i>
-                            <h5 class="fw-bold">E-Commerce &amp; High-Volume Retail</h5>
-                            <p class="text-muted small">Keep WooCommerce, Magento, or custom carts running fast during flash sales and traffic spikes with zero downtime.</p>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="sls-minimal-card h-100">
+                            <i class="bi bi-briefcase sls-minimal-icon"></i>
+                            <h5>Business owners</h5>
+                            <p>Keep corporate portals, ERP workloads, and customer-facing apps fast and online 24&times;7 without handling server maintenance yourself.</p>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-3">
-                        <div class="benefit-card">
-                            <i class="bi bi-code-slash text-danger fs-2 mb-3 d-block"></i>
-                            <h5 class="fw-bold">Agencies &amp; Web Developers</h5>
-                            <p class="text-muted small">Deliver client projects on rock-solid infrastructure while we handle ongoing server updates, security, and DNS.</p>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="sls-minimal-card h-100">
+                            <i class="bi bi-shop sls-minimal-icon"></i>
+                            <h5>Online stores</h5>
+                            <p>Keep WooCommerce, Magento, and high-traffic checkouts fast during flash sales and peak seasons with zero unexpected downtime.</p>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-3">
-                        <div class="benefit-card">
-                            <i class="bi bi-cpu text-danger fs-2 mb-3 d-block"></i>
-                            <h5 class="fw-bold">SaaS &amp; Tech Startups</h5>
-                            <p class="text-muted small">Scale your API servers, database clusters, and background queue workers without maintaining an internal DevOps team.</p>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="sls-minimal-card h-100">
+                            <i class="bi bi-code-slash sls-minimal-icon"></i>
+                            <h5>Agencies &amp; web developers</h5>
+                            <p>Deliver client sites on hardened Linux infrastructure while our engineers handle patches, security tuning, and 24&times;7 monitoring.</p>
                         </div>
                     </div>
-                    <div class="col-md-6 col-lg-3">
-                        <div class="benefit-card">
-                            <i class="bi bi-buildings text-danger fs-2 mb-3 d-block"></i>
-                            <h5 class="fw-bold">Growing Enterprises</h5>
-                            <p class="text-muted small">Maintain compliance, stringent SLA uptime, enterprise backups, and disaster recovery runbooks around the clock.</p>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="sls-minimal-card h-100">
+                            <i class="bi bi-rocket-takeoff sls-minimal-icon"></i>
+                            <h5>Start-ups</h5>
+                            <p>Scale production APIs, Docker workloads, and queue workers rapidly without building an expensive in-house operations team.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="sls-minimal-card h-100">
+                            <i class="bi bi-hdd-network sls-minimal-icon"></i>
+                            <h5>Companies with external servers</h5>
+                            <p>Already hosted on AWS, Hetzner, DigitalOcean, Linode, or private colocation? Our team manages any Linux server anywhere.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="sls-minimal-card h-100">
+                            <i class="bi bi-database-check sls-minimal-icon"></i>
+                            <h5>Mission-Critical Databases</h5>
+                            <p>High-throughput MySQL, MariaDB, PostgreSQL, and Redis clusters tuned for query speed, replication health, and verified backups.</p>
                         </div>
                     </div>
                 </div>
@@ -451,39 +451,190 @@
             <!-- TAB 2: Why Choose Us? -->
             <div class="tab-pane fade" id="tab-why-choose" role="tabpanel" aria-labelledby="why-choose-tab">
                 <div class="text-center mb-5">
-                    <h3 class="fw-bold">Why Super Linux Server is Your Ideal Sysadmin Partner</h3>
-                    <p class="text-muted">Over 15 years of deep Linux engineering experience, trusted by thousands of businesses globally.</p>
+                    <span class="sls-gradient-pill mb-3">OUR ADVANTAGE</span>
+                    <h2 class="display-6 fw-bold mb-2">Why Choose SuperLinuxServers?</h2>
+                    <p class="text-muted mx-auto" style="max-width: 650px;">
+                        Over 15 years of deep Linux engineering experience, trusted by businesses worldwide for mission-critical server uptime.
+                    </p>
                 </div>
                 <div class="row g-4">
                     <div class="col-md-6 col-lg-3">
-                        <div class="benefit-card">
-                            <i class="bi bi-award text-danger fs-2 mb-3 d-block"></i>
-                            <h5 class="fw-bold">Certified Engineers Only</h5>
-                            <p class="text-muted small">No tier-1 call center bots. You speak directly with Red Hat and Linux Professional Institute certified engineers.</p>
+                        <div class="sls-minimal-card h-100">
+                            <i class="bi bi-award sls-minimal-icon"></i>
+                            <h5>Certified Engineers Only</h5>
+                            <p>No tier-1 call center scripts. You work directly with RHCE and Linux Professional Institute certified sysadmins.</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3">
-                        <div class="benefit-card">
-                            <i class="bi bi-lightning-charge text-danger fs-2 mb-3 d-block"></i>
-                            <h5 class="fw-bold">Guaranteed Fast Response</h5>
-                            <p class="text-muted small">When an emergency occurs, our on-duty NOC responds within 15 minutes to diagnose and resolve incidents.</p>
+                        <div class="sls-minimal-card h-100">
+                            <i class="bi bi-lightning-charge sls-minimal-icon"></i>
+                            <h5>15-Minute Emergency SLA</h5>
+                            <p>When an alert fires day or night, our on-duty NOC responds within 15 minutes to diagnose and restore operations.</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3">
-                        <div class="benefit-card">
-                            <i class="bi bi-key text-danger fs-2 mb-3 d-block"></i>
-                            <h5 class="fw-bold">You Retain Full Root Access</h5>
-                            <p class="text-muted small">We never lock you out. You retain full administrative ownership and root privileges of your instances at all times.</p>
+                        <div class="sls-minimal-card h-100">
+                            <i class="bi bi-key sls-minimal-icon"></i>
+                            <h5>You Retain Full Root Access</h5>
+                            <p>We never lock you out of your infrastructure. You keep full administrative SSH and root privileges at all times.</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3">
-                        <div class="benefit-card">
-                            <i class="bi bi-cloud-check text-danger fs-2 mb-3 d-block"></i>
-                            <h5 class="fw-bold">Any Cloud or Bare Metal</h5>
-                            <p class="text-muted small">We manage servers on SuperLinuxServers, AWS, Hetzner, DigitalOcean, OVH, Linode, or on-premise private racks.</p>
+                        <div class="sls-minimal-card h-100">
+                            <i class="bi bi-cloud-check sls-minimal-icon"></i>
+                            <h5>Any Cloud or Bare Metal</h5>
+                            <p>Seamless management across SuperLinuxServers.com bare metal, AWS, Hetzner, DigitalOcean, OVH, and private racks.</p>
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ====================================================================
+     SECTION 6: SELF-MANAGED VS FULLY MANAGED COMPARISON TABLE
+     ==================================================================== -->
+<section class="py-5 bg-white" id="self-vs-managed">
+    <div class="container py-4">
+        <div class="section-header text-center mb-5">
+            <span class="badge bg-white text-danger border border-2 px-3 py-1 rounded-pill text-uppercase mb-2" style="font-weight: 700; letter-spacing: 0.5px; border-color: var(--sls-primary-red) !important;">
+                Comparison
+            </span>
+            <h2 class="display-6 fw-bold">Self-Managed or Managed? Pick What Suits You</h2>
+            <p class="text-muted mx-auto" style="max-width: 650px;">
+                Compare managing production servers internally versus partnering with our certified 24x7 Linux engineering team.
+            </p>
+        </div>
+
+        <div class="sls-dark-table-wrap mb-3">
+            <div class="table-responsive">
+                <table class="table sls-dark-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 28%;">Criteria</th>
+                            <th style="width: 36%;"><i class="bi bi-sliders text-danger me-2"></i>Self-managed server</th>
+                            <th style="width: 36%;"><i class="bi bi-shield-check text-danger me-2"></i>Fully managed server</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">Who manages the server</td>
+                            <td>You or your in-house administrator</td>
+                            <td class="sls-managed-cell">Provider&rsquo;s certified Linux server management engineers</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Initial server setup &amp; deployment</td>
+                            <td>Configured entirely by you or your technical team</td>
+                            <td class="sls-managed-cell">Setup, stack configuration, and initial hardening handled by provider</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Operating system choice &amp; reinstall</td>
+                            <td>You choose and rebuild the Linux OS from standard templates</td>
+                            <td class="sls-managed-cell">Provider assists with OS selection, template setup, rebuilds, and reinstall</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">OS updates, patches &amp; licence management</td>
+                            <td>You identify, test, and apply updates; manage licences manually</td>
+                            <td class="sls-managed-cell">Provider schedules, tests, and applies OS patches; handles licence activation</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Control panel management (cPanel / Plesk)</td>
+                            <td>Optional; you install, configure, license, and maintain the control panel</td>
+                            <td class="sls-managed-cell">Installed, secured, optimized, and maintained by the provider</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Software runtimes (PHP, Python, MySQL, Node.js)</td>
+                            <td>You install, configure, upgrade, and test required runtimes and modules</td>
+                            <td class="sls-managed-cell">Provider configures and upgrades supported runtime versions within service scope</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Resizing CPU, RAM &amp; storage (Server scaling)</td>
+                            <td>You monitor, trigger, resize, and test resource upgrades</td>
+                            <td class="sls-managed-cell">Provider reviews resource trends, advises on sizing, and coordinates upgrades</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Failover &amp; high availability</td>
+                            <td>Automated snapshot recovery; you configure and verify application redundancy</td>
+                            <td class="sls-managed-cell">Provider actively monitors node events and verifies that services restart correctly</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Snapshots, backups &amp; image archives</td>
+                            <td>You schedule, verify, create, and delete server snapshots and backup sets</td>
+                            <td class="sls-managed-cell">Provider configures, schedules, and manages backup policies included in plan</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Firewall configuration &amp; DDoS protection</td>
+                            <td>Platform-level DDoS protection; you write and maintain local firewall rules</td>
+                            <td class="sls-managed-cell">Provider tunes firewall policies, reviews attack patterns, and adapts defenses</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Security hardening &amp; malware scanning</td>
+                            <td>You run periodic scans, apply hardening standards, and clean up threats</td>
+                            <td class="sls-managed-cell">Provider executes scheduled malware scans, audits security, and cleans covered threats</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">SSL certificates &amp; DNS management</td>
+                            <td>You generate CSRs, install certificates, track renewals, and edit DNS</td>
+                            <td class="sls-managed-cell">Provider provisions, installs, and renews SSL certificates; assists with server DNS</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Email server (SMTP, spam &amp; virus filters)</td>
+                            <td>You configure mail daemons, SPF/DKIM/DMARC records, and spam filters</td>
+                            <td class="sls-managed-cell">Provider configures, monitors, and optimizes mail transport and filtering services</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Server health &amp; resource monitoring</td>
+                            <td>You deploy your own monitoring agents, track metrics, and review alerts</td>
+                            <td class="sls-managed-cell">24&times;7 proactive monitoring of server availability, disk space, CPU, and memory</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Troubleshooting &amp; incident investigation</td>
+                            <td>You diagnose and resolve server-side errors, crashed daemons, and slowdowns</td>
+                            <td class="sls-managed-cell">Provider investigates and resolves covered server-level and OS-level incidents</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Application code management</td>
+                            <td>You maintain and debug your custom applications, scripts, and code</td>
+                            <td class="sls-managed-cell">Application code remains customer-owned; server environment is tuned for it</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Root / administrator access</td>
+                            <td>Full, unrestricted SSH root &amp; IPMI/KVM console access provided</td>
+                            <td class="sls-managed-cell">Shared or coordinated administrative access based on service scope</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Support coverage &amp; response time</td>
+                            <td>24&times;7 support for server platform, network, and hardware issues</td>
+                            <td class="sls-managed-cell">24&times;7 server-level engineering support with guaranteed alert response times</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Hardware &amp; network SLA</td>
+                            <td>99.99% server platform and network uptime SLA</td>
+                            <td class="sls-managed-cell">99.99% platform SLA plus guaranteed response commitments for server alerts</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Scope exclusions (What is not covered)</td>
+                            <td>All server OS, security, and software maintenance outside core hardware</td>
+                            <td class="sls-managed-cell">Custom code fixes, third-party software bugs, and recovery without backups</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Time spent on server administration</td>
+                            <td>Regular time needed for routine maintenance, patching, and issue handling</td>
+                            <td class="sls-managed-cell">Reduced day-to-day server administration effort</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Technical expertise required</td>
+                            <td>Requires in-house server administration skills</td>
+                            <td class="sls-managed-cell">Minimal in-house server administration knowledge required</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">Best suited for</td>
+                            <td>Developers, DevOps, and IT teams with server management capability</td>
+                            <td class="sls-managed-cell">Businesses wanting to focus on core operations without managing infrastructure</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
@@ -622,8 +773,8 @@
                 <a href="#management-form" class="btn btn-light text-danger fw-bold rounded-pill px-4 py-3 fs-6 shadow">
                     <i class="bi bi-envelope-fill me-2"></i>Get in touch
                 </a>
-                <a href="https://wa.me/917401666633?text=Hello%20SuperLinuxServers%20team%2C%20I%E2%80%99m%20interested%20in%20your%2024x7%20Linux%20server%20management%20services.%20Could%20you%20help%20me%3F" target="_blank" rel="noopener" class="btn btn-dark text-white fw-bold rounded-pill px-4 py-3 fs-6 shadow">
-                    <i class="bi bi-whatsapp text-success me-2"></i>WhatsApp us
+                <a href="https://wa.me/917401666633?text=Hello%20SuperLinuxServers%20team%2C%20I%E2%80%99m%20interested%20in%20your%2024x7%20Linux%20server%20management%20services.%20Could%20you%20help%20me%3F" target="_blank" rel="noopener" class="btn btn-dark text-white fw-bold rounded-pill px-4 py-3 fs-6 shadow d-inline-flex align-items-center">
+                    <partial name="_WhatsAppIcon" />WhatsApp us
                 </a>
             </div>
         </div>
