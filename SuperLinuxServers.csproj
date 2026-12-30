@@ -7,4 +7,13 @@
     <RootNamespace>SuperLinuxServers</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="5.2.0" />
+    <PackageReference Include="MimeKit" Version="5.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Templates\" />
+  </ItemGroup>
+
 </Project>

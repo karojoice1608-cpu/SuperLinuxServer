@@ -1,0 +1,101 @@
+# ==============================================================================
+# .NET 10 & Build Results
+# ==============================================================================
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+
+# .NET Core / NuGet / Modern SDK artifacts
+project.lock.json
+project.fragment.lock.json
+*.nuget.props
+*.nuget.targets
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# ==============================================================================
+# Visual Studio & VS Code
+# ==============================================================================
+.vs/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.pidb
+*.svclog
+*.scc
+*.cache
+!?*.cache/
+*.lscache
+
+# Test & Benchmark Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+BenchmarkDotNet.Artifacts/
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# VS Code (uncomment the lines below if you want to share team workspace settings)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+.history/
+
+# ==============================================================================
+# GitHub Copilot
+# ==============================================================================
+# Local Copilot agent scratchpads, tracking, and chat logs
+.copilot-tracking/
+.copilot/
+*.copilot.md
+
+# Note: Remove the line below if you want to commit shared repo instructions
+.github/copilot-instructions.md
+
+# ==============================================================================
+# Google Antigravity IDE
+# ==============================================================================
+# Local agent state, plans, rules, and memory
+.agent/
+.agents/
+.antigravity/
+.gemini/
+
+# ==============================================================================
+# Secrets, Local Overrides & OS Files
+# ==============================================================================
+.env
+.env.*
+*.local
+#appsettings.*.local.json
+*.pfx
+#*.publishsettings
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini

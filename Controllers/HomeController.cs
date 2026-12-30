@@ -1,10 +1,11 @@
+using Celexsa.Utilities.Integrations;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
+using SuperLinuxServers.Models;
 using System.Diagnostics;
-using System.Net;
 using System.Net.Mail;
 using System.Text;
 using System.Text.Json;
-using Microsoft.AspNetCore.Mvc;
-using SuperLinuxServers.Models;
 
 namespace SuperLinuxServers.Controllers;
 
@@ -24,12 +25,22 @@ public class HomeController : Controller
     private readonly ILogger<HomeController> _logger;
     private readonly IConfiguration _config;
     private readonly IWebHostEnvironment _env;
+    private readonly IEmailService _emailService;
 
-    public HomeController(ILogger<HomeController> logger, IConfiguration config, IWebHostEnvironment env)
+    private bool smtpSent = false;
+    private string companyEmail = AppConstants.DefaultCompanyEmail;
+    private string formLabel = "Website Inquiry";
+
+	  public HomeController(
+        ILogger<HomeController> logger,
+        IConfiguration config,
+        IWebHostEnvironment env,
+        IEmailService emailService)
     {
         _logger = logger;
         _config = config;
         _env = env;
+        _emailService = emailService;
     }
 
     public IActionResult Index()
@@ -101,39 +112,19 @@ public class HomeController : Controller
 
     [HttpPost]
     [Route("Home/SubmitInquiry")]
-    public async Task<IActionResult> SubmitInquiry([FromBody] InquirySubmissionRequest request)
+	  [ValidateAntiForgeryToken]
+	  [EnableRateLimiting("InquiryLimit")]
+	  public async Task<IActionResult> SubmitInquiry([FromBody] InquirySubmissionRequest request)
     {
         if (request == null || string.IsNullOrWhiteSpace(request.FullName) || string.IsNullOrWhiteSpace(request.Email))
         {
             return BadRequest(new { success = false, error = "Full name and email are required." });
         }
 
-        var companyEmail = _config["EmailSettings:CompanyEmail"] ?? "contact@superlinuxservers.com";
-        var formLabel = string.IsNullOrWhiteSpace(request.FormType) ? "Website Inquiry" : request.FormType;
+        //Validate each form field to ensure they are not maliciously crafted
 
-        var bodyBuilder = new StringBuilder();
-        bodyBuilder.AppendLine($"New {formLabel} from SuperLinuxServers");
-        bodyBuilder.AppendLine("----------------------------------------");
-        bodyBuilder.AppendLine($"Full Name: {request.FullName}");
-        bodyBuilder.AppendLine($"Email:     {request.Email}");
-        if (!string.IsNullOrWhiteSpace(request.Phone))
-            bodyBuilder.AppendLine($"Phone:     {request.Phone}");
-        if (!string.IsNullOrWhiteSpace(request.Company))
-            bodyBuilder.AppendLine($"Company:   {request.Company}");
-        if (request.ExtraFields != null)
-        {
-            foreach (var kv in request.ExtraFields)
-            {
-                if (!string.IsNullOrWhiteSpace(kv.Value))
-                    bodyBuilder.AppendLine($"{kv.Key}: {kv.Value}");
-            }
-        }
-        if (!string.IsNullOrWhiteSpace(request.Message))
-        {
-            bodyBuilder.AppendLine();
-            bodyBuilder.AppendLine("Details / Message:");
-            bodyBuilder.AppendLine(request.Message);
-        }
+
+        //Call Email code
 
         // Persist inquiry record locally in App_Data/inquiries.jsonl
         try
@@ -159,41 +150,6 @@ public class HomeController : Controller
             _logger.LogWarning(ex, "Could not write inquiry log file.");
         }
 
-        // Send via SMTP if configured in appsettings.json -> EmailSettings
-        var smtpSent = false;
-        var smtpHost = _config["EmailSettings:SmtpHost"];
-        if (!string.IsNullOrWhiteSpace(smtpHost))
-        {
-            try
-            {
-                var smtpPort = _config.GetValue<int?>("EmailSettings:SmtpPort") ?? 587;
-                var enableSsl = _config.GetValue<bool?>("EmailSettings:EnableSsl") ?? true;
-                var smtpUser = _config["EmailSettings:SmtpUsername"] ?? "";
-                var smtpPass = _config["EmailSettings:SmtpPassword"] ?? "";
-                var fromEmail = _config["EmailSettings:FromEmail"] ?? companyEmail;
-                var fromName = _config["EmailSettings:FromName"] ?? "SuperLinuxServers";
-
-                using var mail = new MailMessage();
-                mail.From = new MailAddress(fromEmail, fromName);
-                mail.To.Add(companyEmail);
-                mail.ReplyToList.Add(new MailAddress(request.Email, request.FullName));
-                mail.Subject = $"[SuperLinuxServers] {formLabel} - {request.FullName}";
-                mail.Body = bodyBuilder.ToString();
-
-                using var client = new SmtpClient(smtpHost, smtpPort);
-                client.EnableSsl = enableSsl;
-                if (!string.IsNullOrWhiteSpace(smtpUser))
-                {
-                    client.Credentials = new NetworkCredential(smtpUser, smtpPass);
-                }
-                await client.SendMailAsync(mail);
-                smtpSent = true;
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "SMTP delivery failed for inquiry from {Email}", request.Email);
-            }
-        }
 
         _logger.LogInformation("Inquiry ({FormType}) from {Name} <{Email}> processed for {CompanyEmail} (SMTP sent: {SmtpSent})",
             formLabel, request.FullName, request.Email, companyEmail, smtpSent);
@@ -210,5 +166,57 @@ public class HomeController : Controller
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+    }
+
+    public async void SendInquiryEmailFromForm(InquirySubmissionRequest request)
+    {
+
+	    companyEmail = _config["EmailSettings:CompanyEmail"] ?? AppConstants.DefaultCompanyEmail;
+	    var salesEmail = _config["EmailSettings:SalesEmail"] ?? null;
+
+	    formLabel = string.IsNullOrWhiteSpace(request.FormType) ? "Website Inquiry" : request.FormType;
+
+      string EmailBody = CommonFuncs.ReadFileContent(AppConstants.HTML_Email_Inquiry_Company);
+
+	    var bodyBuilder = new StringBuilder();
+	    bodyBuilder.AppendLine($"New {formLabel} from SuperLinuxServers");
+	    bodyBuilder.AppendLine("----------------------------------------");
+	    bodyBuilder.AppendLine($"Full Name: {request.FullName}");
+	    bodyBuilder.AppendLine($"Email:     {request.Email}");
+	    if (!string.IsNullOrWhiteSpace(request.Phone))
+		    bodyBuilder.AppendLine($"Phone:     {request.Phone}");
+	    if (!string.IsNullOrWhiteSpace(request.Company))
+		    bodyBuilder.AppendLine($"Company:   {request.Company}");
+	    if (request.ExtraFields != null)
+	    {
+		    foreach (var kv in request.ExtraFields)
+		    {
+			    if (!string.IsNullOrWhiteSpace(kv.Value))
+				    bodyBuilder.AppendLine($"{kv.Key}: {kv.Value}");
+		    }
+	    }
+	    if (!string.IsNullOrWhiteSpace(request.Message))
+	    {
+		    bodyBuilder.AppendLine();
+		    bodyBuilder.AppendLine("Details / Message:");
+		    bodyBuilder.AppendLine(request.Message);
+	    }
+
+	    var htmlBody = System.Net.WebUtility.HtmlEncode(bodyBuilder.ToString())
+			    .Replace(Environment.NewLine, "<br>", StringComparison.Ordinal);
+
+	    string FromName = request.FullName;
+	    string strSubject = _config["EmailSettings:Subject_Company"] ?? AppConstants.DefaultEmailSubjectCompany;
+	    strSubject = strSubject.Replace("{now}", DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"))
+													    .Replace("{formLabel}", formLabel)
+													    .Replace("{fullName}", request.FullName);
+
+	    smtpSent = await _emailService.SendAsync(
+					    FromName,
+					    [companyEmail],
+					    strSubject,
+					    htmlBody,
+					    bcc: salesEmail != null ? new[] { salesEmail } : null,
+					    replyToList: [new MailAddress(request.Email, request.FullName)]);
     }
 }
