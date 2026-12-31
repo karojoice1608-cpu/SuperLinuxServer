@@ -17,6 +17,7 @@ public class InquirySubmissionRequest
     public string? Phone { get; set; }
     public string? Company { get; set; }
     public string? Message { get; set; }
+    public bool? MarketingConsent { get; set; }
     public Dictionary<string, string>? ExtraFields { get; set; }
 }
 
@@ -116,15 +117,268 @@ public class HomeController : Controller
 	  [EnableRateLimiting("InquiryLimit")]
 	  public async Task<IActionResult> SubmitInquiry([FromBody] InquirySubmissionRequest request)
     {
-        if (request == null || string.IsNullOrWhiteSpace(request.FullName) || string.IsNullOrWhiteSpace(request.Email))
+        if (request == null)
         {
-            return BadRequest(new { success = false, error = "Full name and email are required." });
+            return BadRequest(new { success = false, error = "Invalid request payload." });
         }
 
-        //Validate each form field to ensure they are not maliciously crafted
+        // Validate each form field to ensure they are properly formatted and not maliciously crafted
+        var errors = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
+        static bool HasControlChars(string value, bool allowNewLines = false)
+        {
+            foreach (var ch in value)
+            {
+                if (ch == '\0') return true;
+                if (allowNewLines && (ch == '\r' || ch == '\n' || ch == '\t')) continue;
+                if (char.IsControl(ch)) return true;
+            }
+            return false;
+        }
 
-        //Call Email code
+        static bool ContainsDangerousContent(string value)
+        {
+            return System.Text.RegularExpressions.Regex.IsMatch(
+                value,
+                @"<\s*/?\s*(script|iframe|object|embed|svg|style|link|meta|img|form)\b|javascript\s*:|vbscript\s*:|data\s*:\s*text/html|on(error|load|click|mouseover|focus|submit)\s*=",
+                System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        }
+
+        // Trim top-level fields
+        var formType = string.IsNullOrWhiteSpace(request.FormType) ? "Website Inquiry" : request.FormType.Trim();
+        var fullName = request.FullName?.Trim() ?? string.Empty;
+        var email = request.Email?.Trim() ?? string.Empty;
+        var phone = request.Phone?.Trim() ?? string.Empty;
+        var company = request.Company?.Trim() ?? string.Empty;
+        var message = request.Message?.Trim() ?? string.Empty;
+
+        // 1. FormType validation
+        var allowedFormTypes = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "Website Inquiry",
+            "Linux Server Contact Enquiry",
+            "Linux Server Direct Setup Enquiry",
+            "Server Management Callback Request",
+            "Server Migration Request"
+        };
+        if (formType.Length > 100 || HasControlChars(formType) || !allowedFormTypes.Contains(formType))
+        {
+            errors["FormType"] = "Invalid form type.";
+        }
+
+        // 2. FullName validation (required on all forms, at least 3 letters, no numbers)
+        var nameLetterCount = fullName.Count(char.IsLetter);
+        if (!CommonFuncs.CheckValidTextEntry(fullName, "Full Name", out var fullNameErr))
+        {
+            errors["FullName"] = fullNameErr;
+        }
+        else if (fullName.Any(char.IsDigit) ||
+                 HasControlChars(fullName) || ContainsDangerousContent(fullName) ||
+                 fullName.Contains('<') || fullName.Contains('>') ||
+                 !System.Text.RegularExpressions.Regex.IsMatch(fullName, @"^[\p{L}\p{M} .,'’-]+$"))
+        {
+            errors["FullName"] = "Full name must contain letters only and cannot include numbers.";
+        }
+        else if (nameLetterCount < 3 || fullName.Length > 100)
+        {
+            errors["FullName"] = "Full name must contain at least 3 letters (maximum 100 characters).";
+        }
+
+        // 3. Email validation (required on all forms, must include valid @ domain)
+        if (!CommonFuncs.CheckValidTextEntry(email, "Email", out var emailErr))
+        {
+            errors["Email"] = emailErr;
+        }
+        else if (email.Length > 150 || HasControlChars(email) || ContainsDangerousContent(email) ||
+                 !System.Text.RegularExpressions.Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$") ||
+                 !MailAddress.TryCreate(email, out var parsedEmail) ||
+                 !string.Equals(parsedEmail.Address, email, StringComparison.OrdinalIgnoreCase))
+        {
+            errors["Email"] = "Please enter a valid email address with @ (for example, name@company.com).";
+        }
+
+        // 4. Phone validation (required on all forms, digits only, exact 10 digits)
+        if (!CommonFuncs.CheckValidTextEntry(phone, "Phone Number", out var phoneErr))
+         {
+    errors["Phone"] = phoneErr;
+       }
+else if (HasControlChars(phone) ||
+         !System.Text.RegularExpressions.Regex.IsMatch(phone, @"^(?:\+91)?[6-9]\d{9}$"))
+    {
+    errors["Phone"] = "Enter a valid Indian phone number with 10 digits, optionally starting with +91.";
+}
+
+        // 5. Company validation (optional)
+        if (!string.IsNullOrEmpty(company))
+        {
+            if (company.Length < 2 || company.Length > 150)
+            {
+                errors["Company"] = "Company name must be between 2 and 150 characters.";
+            }
+            else if (HasControlChars(company) || ContainsDangerousContent(company) ||
+                     company.Contains('<') || company.Contains('>'))
+            {
+                errors["Company"] = "Company name contains invalid characters.";
+            }
+        }
+
+        // 6. Message validation (optional across all forms)
+        if (!string.IsNullOrEmpty(message))
+        {
+            if (message.Length > 4000)
+            {
+                errors["Message"] = "Message must not exceed 4000 characters.";
+            }
+            else if (HasControlChars(message, allowNewLines: true) || ContainsDangerousContent(message))
+            {
+                errors["Message"] = "Message contains invalid or unsafe content.";
+            }
+        }
+
+        // 7. ExtraFields validation (Server Management & Server Migration specific fields)
+        var normalizedExtraFields = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (request.ExtraFields != null)
+        {
+            if (request.ExtraFields.Count > 20)
+            {
+                errors["ExtraFields"] = "Too many additional fields submitted.";
+            }
+            else
+            {
+                var allowedHostedOn = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                {
+                    "SuperLinuxServer", "AWS", "DigitalOcean", "Hetzner", "Linode / Akamai", "Other / On-Premise"
+                };
+                var allowedSupportLevels = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                {
+                    "Essential", "Business", "Complete", "Custom"
+                };
+                var allowedServerTypes = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                {
+                    "Shared hosting", "VPS", "Cloud Server", "Dedicated Server", "Other"
+                };
+                var allowedPlatforms = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                {
+                    "Linux", "Windows", "Not sure"
+                };
+                var allowedEmailMoved = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                {
+                    "Yes", "No", "Not sure"
+                };
+
+                foreach (var kv in request.ExtraFields)
+                {
+                    var key = kv.Key?.Trim() ?? string.Empty;
+                    var val = kv.Value?.Trim() ?? string.Empty;
+
+                    if (string.IsNullOrEmpty(key) || key.Length > 60 || HasControlChars(key) ||
+                        key.Contains('<') || key.Contains('>') || ContainsDangerousContent(key))
+                    {
+                        errors["ExtraFields"] = "Invalid additional field name.";
+                        break;
+                    }
+
+                    if (string.IsNullOrEmpty(val))
+                    {
+                        continue;
+                    }
+
+                    if (val.Length > 500 || HasControlChars(val) ||
+                        val.Contains('<') || val.Contains('>') || ContainsDangerousContent(val))
+                    {
+                        errors[key] = $"{key} contains invalid or unsafe content.";
+                        continue;
+                    }
+
+                    switch (key)
+                    {
+                        case "Server Hosted On":
+                            if (!allowedHostedOn.Contains(val))
+                                errors[key] = "Please select a valid hosting provider.";
+                            break;
+                        case "Support Level":
+                            if (!allowedSupportLevels.Contains(val))
+                                errors[key] = "Please select a valid support level.";
+                            break;
+                        case "Current Host / Provider":
+                            if (val.Length > 150)
+                                errors[key] = "Current host or provider must not exceed 150 characters.";
+                            break;
+                        case "Current Server Type":
+                            if (!allowedServerTypes.Contains(val))
+                                errors[key] = "Please select a valid current server type.";
+                            break;
+                        case "Platform":
+                            if (!allowedPlatforms.Contains(val))
+                                errors[key] = "Please select a valid platform.";
+                            break;
+                        case "Number of Websites":
+                            if (!System.Text.RegularExpressions.Regex.IsMatch(val, @"^\d+$") ||
+                                val.Length > 6 ||
+                                CommonFuncs.ConvertintNumber(val) < 1 ||
+                                CommonFuncs.ConvertintNumber(val) > 100000)
+                                errors[key] = "Number of websites must be a whole number between 1 and 100,000.";
+                            break;
+                        case "Approximate Data Size (GB)":
+                            if (!System.Text.RegularExpressions.Regex.IsMatch(val, @"^\d+(\.\d{1,2})?\s*(MB|GB|TB)?$", System.Text.RegularExpressions.RegexOptions.IgnoreCase) ||
+                                (decimal.TryParse(System.Text.RegularExpressions.Regex.Match(val, @"^\d+(\.\d{1,2})?").Value, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var sizeVal) && sizeVal <= 0))
+                                errors[key] = "Approximate data size must be a positive number (e.g. 15 or 15 GB).";
+                            break;
+                        case "Need Email Moved":
+                            if (!allowedEmailMoved.Contains(val))
+                                errors[key] = "Please select Yes, No, or Not sure for email migration.";
+                            break;
+                        case "Preferred Switch Date":
+                            if (!CommonFuncs.IsValidDate(val) ||
+                                !DateOnly.TryParseExact(val, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var switchDate))
+                                errors[key] = "Please provide a valid preferred switch date (YYYY-MM-DD).";
+                            else if (switchDate < DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-1)) || switchDate > DateOnly.FromDateTime(DateTime.UtcNow.AddYears(5)))
+                                errors[key] = "Preferred switch date must be today or within the next 5 years.";
+                            break;
+                    }
+
+                    normalizedExtraFields[key] = val;
+                }
+            }
+        }
+
+        // Enforce form-specific required ExtraFields
+        if (string.Equals(formType, "Server Management Callback Request", StringComparison.OrdinalIgnoreCase))
+        {
+            if (!normalizedExtraFields.ContainsKey("Server Hosted On") && !errors.ContainsKey("Server Hosted On"))
+                errors["Server Hosted On"] = "Please specify where your server is hosted.";
+        }
+        else if (string.Equals(formType, "Server Migration Request", StringComparison.OrdinalIgnoreCase))
+        {
+            if (!normalizedExtraFields.ContainsKey("Current Server Type") && !errors.ContainsKey("Current Server Type"))
+                errors["Current Server Type"] = "Please select your current server type.";
+            if (!normalizedExtraFields.ContainsKey("Platform") && !errors.ContainsKey("Platform"))
+                errors["Platform"] = "Please select your platform.";
+            if (!normalizedExtraFields.ContainsKey("Need Email Moved") && !errors.ContainsKey("Need Email Moved"))
+                errors["Need Email Moved"] = "Please specify whether you need email moved.";
+        }
+
+        if (errors.Count > 0)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                error = errors.Values.First(),
+                errors
+            });
+        }
+
+        // Persist sanitized/trimmed values
+        request.FormType = formType;
+        request.FullName = fullName;
+        request.Email = email;
+        request.Phone = phone;
+        request.Company = company;
+        request.Message = message;
+        request.ExtraFields = normalizedExtraFields;
+
+        // Call Email code (sends company inquiry email + customer thank-you email)
+        await SendInquiryEmailFromForm(request);
 
         // Persist inquiry record locally in App_Data/inquiries.jsonl
         try
@@ -140,6 +394,7 @@ public class HomeController : Controller
                 request.Email,
                 request.Phone,
                 request.Company,
+                marketingConsent = request.MarketingConsent == true ? "Yes" : "No",
                 request.ExtraFields,
                 request.Message
             });
@@ -168,55 +423,126 @@ public class HomeController : Controller
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 
-    public async void SendInquiryEmailFromForm(InquirySubmissionRequest request)
+    private async Task SendInquiryEmailFromForm(InquirySubmissionRequest request)
     {
+        companyEmail = _config["EmailSettings:CompanyEmail"] ?? AppConstants.DefaultCompanyEmail;
+        var salesEmail = _config["EmailSettings:SalesEmail"];
+        var supportPhone = "+91 7401 6666 33";
+        var baseUrl = _config["App:BaseUrl"] ?? "https://www.SuperLinuxServers.com";
 
-	    companyEmail = _config["EmailSettings:CompanyEmail"] ?? AppConstants.DefaultCompanyEmail;
-	    var salesEmail = _config["EmailSettings:SalesEmail"] ?? null;
+        var fullName = request.FullName ?? string.Empty;
+        var customerEmail = request.Email ?? string.Empty;
+        var phone = string.IsNullOrWhiteSpace(request.Phone) ? "Not provided" : request.Phone;
+        var company = string.IsNullOrWhiteSpace(request.Company) ? "Not provided" : request.Company;
+        var rawMessage = string.IsNullOrWhiteSpace(request.Message) ? "No additional message provided." : request.Message;
+        var marketingConsentText = request.MarketingConsent == true ? "Yes" : "No";
 
-	    formLabel = string.IsNullOrWhiteSpace(request.FormType) ? "Website Inquiry" : request.FormType;
+        formLabel = string.IsNullOrWhiteSpace(request.FormType) ? "Website Inquiry" : request.FormType;
+        var submittedOn = DateTime.UtcNow.ToString("dd MMM yyyy, HH:mm") + " UTC";
 
-      string EmailBody = CommonFuncs.ReadFileContent(AppConstants.HTML_Email_Inquiry_Company);
+        // Build encoded ExtraFields HTML rows
+        var extraRowsBuilder = new StringBuilder();
+        if (request.ExtraFields != null)
+        {
+            foreach (var kv in request.ExtraFields)
+            {
+                if (string.IsNullOrWhiteSpace(kv.Value)) continue;
+                var encodedKey = System.Net.WebUtility.HtmlEncode(kv.Key);
+                var encodedVal = System.Net.WebUtility.HtmlEncode(kv.Value);
+                extraRowsBuilder.AppendLine(
+                    $"<tr>" +
+                    $"<td valign=\"top\" style=\"padding: 10px 14px; font-size: 13px; font-weight: 600; color: #553B40; background-color: #FAF6F7; border-bottom: 1px solid #E2E8F0;\">{encodedKey}</td>" +
+                    $"<td valign=\"top\" style=\"padding: 10px 14px; font-size: 13px; color: #0F172A; border-bottom: 1px solid #E2E8F0;\">{encodedVal}</td>" +
+                    $"</tr>");
+            }
+        }
 
-	    var bodyBuilder = new StringBuilder();
-	    bodyBuilder.AppendLine($"New {formLabel} from SuperLinuxServers");
-	    bodyBuilder.AppendLine("----------------------------------------");
-	    bodyBuilder.AppendLine($"Full Name: {request.FullName}");
-	    bodyBuilder.AppendLine($"Email:     {request.Email}");
-	    if (!string.IsNullOrWhiteSpace(request.Phone))
-		    bodyBuilder.AppendLine($"Phone:     {request.Phone}");
-	    if (!string.IsNullOrWhiteSpace(request.Company))
-		    bodyBuilder.AppendLine($"Company:   {request.Company}");
-	    if (request.ExtraFields != null)
-	    {
-		    foreach (var kv in request.ExtraFields)
-		    {
-			    if (!string.IsNullOrWhiteSpace(kv.Value))
-				    bodyBuilder.AppendLine($"{kv.Key}: {kv.Value}");
-		    }
-	    }
-	    if (!string.IsNullOrWhiteSpace(request.Message))
-	    {
-		    bodyBuilder.AppendLine();
-		    bodyBuilder.AppendLine("Details / Message:");
-		    bodyBuilder.AppendLine(request.Message);
-	    }
+        string ApplyTemplate(string templateContent)
+        {
+            return templateContent
+                .Replace("{FormType}", System.Net.WebUtility.HtmlEncode(formLabel))
+                .Replace("{FullName}", System.Net.WebUtility.HtmlEncode(fullName))
+                .Replace("{Email}", System.Net.WebUtility.HtmlEncode(customerEmail))
+                .Replace("{Phone}", System.Net.WebUtility.HtmlEncode(phone))
+                .Replace("{Company}", System.Net.WebUtility.HtmlEncode(company))
+                .Replace("{Message}", System.Net.WebUtility.HtmlEncode(rawMessage).Replace("\r\n", "<br />").Replace("\n", "<br />"))
+                .Replace("{MarketingConsent}", System.Net.WebUtility.HtmlEncode(marketingConsentText))
+                .Replace("{ExtraFieldsHtml}", extraRowsBuilder.ToString())
+                .Replace("{SubmittedOn}", System.Net.WebUtility.HtmlEncode(submittedOn))
+                .Replace("{CompanyEmail}", System.Net.WebUtility.HtmlEncode(companyEmail))
+                .Replace("{SupportPhone}", System.Net.WebUtility.HtmlEncode(supportPhone))
+                .Replace("{BaseUrl}", System.Net.WebUtility.HtmlEncode(baseUrl));
+        }
 
-	    var htmlBody = System.Net.WebUtility.HtmlEncode(bodyBuilder.ToString())
-			    .Replace(Environment.NewLine, "<br>", StringComparison.Ordinal);
+        // 1. Send Company Inquiry Email
+        var companyTemplatePath = Path.Combine(_env.ContentRootPath, AppConstants.HTML_Email_Inquiry_Company);
+        var companyTemplate = CommonFuncs.ReadFileContent(companyTemplatePath);
+        string companyHtmlBody;
+        if (!string.IsNullOrWhiteSpace(companyTemplate))
+        {
+            companyHtmlBody = ApplyTemplate(companyTemplate);
+        }
+        else
+        {
+            var bodyBuilder = new StringBuilder();
+            bodyBuilder.AppendLine($"New {formLabel} from SuperLinuxServers");
+            bodyBuilder.AppendLine("----------------------------------------");
+            bodyBuilder.AppendLine($"Full Name: {fullName}");
+            bodyBuilder.AppendLine($"Email:     {customerEmail}");
+            bodyBuilder.AppendLine($"Phone:     {phone}");
+            bodyBuilder.AppendLine($"Company:   {company}");
+            if (request.ExtraFields != null)
+            {
+                foreach (var kv in request.ExtraFields)
+                {
+                    if (!string.IsNullOrWhiteSpace(kv.Value))
+                        bodyBuilder.AppendLine($"{kv.Key}: {kv.Value}");
+                }
+            }
+            bodyBuilder.AppendLine();
+            bodyBuilder.AppendLine("Details / Message:");
+            bodyBuilder.AppendLine(rawMessage);
+            companyHtmlBody = System.Net.WebUtility.HtmlEncode(bodyBuilder.ToString())
+                .Replace("\r\n", "<br />").Replace("\n", "<br />");
+        }
 
-	    string FromName = request.FullName;
-	    string strSubject = _config["EmailSettings:Subject_Company"] ?? AppConstants.DefaultEmailSubjectCompany;
-	    strSubject = strSubject.Replace("{now}", DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"))
-													    .Replace("{formLabel}", formLabel)
-													    .Replace("{fullName}", request.FullName);
+        var nowText = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss");
+        var companySubject = (_config["EmailSettings:Subject_Company"] ?? AppConstants.DefaultEmailSubjectCompany)
+            .Replace("{now}", nowText)
+            .Replace("{formLabel}", formLabel)
+            .Replace("{FullName}", fullName)
+            .Replace("{fullName}", fullName);
 
-	    smtpSent = await _emailService.SendAsync(
-					    FromName,
-					    [companyEmail],
-					    strSubject,
-					    htmlBody,
-					    bcc: salesEmail != null ? new[] { salesEmail } : null,
-					    replyToList: [new MailAddress(request.Email, request.FullName)]);
+        smtpSent = await _emailService.SendAsync(
+            fullName,
+            [companyEmail],
+            companySubject,
+            companyHtmlBody,
+            bcc: !string.IsNullOrWhiteSpace(salesEmail) ? [salesEmail] : null,
+            replyToList: [new MailAddress(customerEmail, fullName)]);
+
+        // 2. Send Customer Thank-You Email
+        var thankYouTemplatePath = Path.Combine(_env.ContentRootPath, AppConstants.HTML_Email_ThankYou_Customer);
+        var thankYouTemplate = CommonFuncs.ReadFileContent(thankYouTemplatePath);
+        if (!string.IsNullOrWhiteSpace(thankYouTemplate))
+        {
+            var customerHtmlBody = ApplyTemplate(thankYouTemplate);
+            var customerSubject = (_config["EmailSettings:Subject_User"] ?? AppConstants.DefaultEmailSubjectUser)
+                .Replace("{FullName}", fullName)
+                .Replace("{fullName}", fullName)
+                .Replace("{formLabel}", formLabel)
+                .Replace("{now}", nowText);
+
+            await _emailService.SendAsync(
+                _config["Smtp:FromName"] ?? "Super Linux Servers",
+                [customerEmail],
+                customerSubject,
+                customerHtmlBody,
+                replyToList: [new MailAddress(companyEmail, "SuperLinuxServers Support")]);
+        }
+        else
+        {
+            _logger.LogWarning("Customer thank-you email template not found at {Path}.", thankYouTemplatePath);
+        }
     }
 }

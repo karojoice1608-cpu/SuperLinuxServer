@@ -621,8 +621,80 @@ function initInquiryForms() {
     if (!forms.length) return;
 
     forms.forEach(function (form) {
+        var nameInput = form.querySelector('input[name="FullName"]');
+        var emailInput = form.querySelector('input[name="Email"]');
+        var phoneInput = form.querySelector('input[name="Phone"]');
+
+        function validateNameField() {
+            if (!nameInput) return true;
+            var noDigits = nameInput.value.replace(/[0-9]/g, '');
+            if (noDigits !== nameInput.value) {
+                nameInput.value = noDigits;
+            }
+            var trimmed = noDigits.trim();
+            var letterCount = trimmed.replace(/[^A-Za-z]/g, '').length;
+            if (!trimmed) {
+                nameInput.setCustomValidity('Full name is required.');
+                return false;
+            }
+            if (/\d/.test(trimmed)) {
+                nameInput.setCustomValidity('Name cannot contain numbers.');
+                return false;
+            }
+            if (letterCount < 3) {
+                nameInput.setCustomValidity('Name must contain at least 3 letters.');
+                return false;
+            }
+            nameInput.setCustomValidity('');
+            return true;
+        }
+
+        function validatePhoneField() {
+            if (!phoneInput) return true;
+            var digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+            if (digits !== phoneInput.value) {
+                phoneInput.value = digits;
+            }
+            if (!digits) {
+                phoneInput.setCustomValidity('Phone number is required.');
+                return false;
+            }
+            if (!/^\d{10}$/.test(digits)) {
+                phoneInput.setCustomValidity('Phone number must be 10 digits (numbers only, max 10).');
+                return false;
+            }
+            phoneInput.setCustomValidity('');
+            return true;
+        }
+
+        function validateEmailField() {
+            if (!emailInput) return true;
+            var val = emailInput.value.trim();
+            if (!val) {
+                emailInput.setCustomValidity('Email address is required.');
+                return false;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) {
+                emailInput.setCustomValidity('Please enter a valid email address with @ (e.g. name@company.com).');
+                return false;
+            }
+            emailInput.setCustomValidity('');
+            return true;
+        }
+
+        if (nameInput) nameInput.addEventListener('input', validateNameField);
+        if (phoneInput) phoneInput.addEventListener('input', validatePhoneField);
+        if (emailInput) emailInput.addEventListener('input', validateEmailField);
+
         form.addEventListener('submit', function (e) {
             e.preventDefault();
+
+            var okName = validateNameField();
+            var okEmail = validateEmailField();
+            var okPhone = validatePhoneField();
+            if (!okName || !okEmail || !okPhone || !form.reportValidity()) {
+                return;
+            }
 
             var formType = form.getAttribute('data-form-type') || 'Website Inquiry';
             var alertId = form.getAttribute('data-alert-id');
@@ -631,6 +703,11 @@ function initInquiryForms() {
             var originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
 
             var formData = new FormData(form);
+            var tokenInput = form.querySelector('input[name="__RequestVerificationToken"]');
+            var antiForgeryToken = tokenInput ? tokenInput.value : '';
+            var consentInput = form.querySelector('input[type="checkbox"][id$="Consent"]');
+            var marketingConsent = consentInput ? Boolean(consentInput.checked) : false;
+
             var payload = {
                 formType: formType,
                 fullName: (formData.get('FullName') || '').toString().trim(),
@@ -638,6 +715,7 @@ function initInquiryForms() {
                 phone: (formData.get('Phone') || '').toString().trim(),
                 company: (formData.get('Company') || '').toString().trim(),
                 message: (formData.get('Message') || '').toString().trim(),
+                marketingConsent: marketingConsent,
                 extraFields: {}
             };
 
@@ -648,9 +726,10 @@ function initInquiryForms() {
             ];
             if (payload.phone) mailLines.push('Phone: ' + payload.phone);
             if (payload.company) mailLines.push('Company: ' + payload.company);
+            mailLines.push('Marketing Consent: ' + (marketingConsent ? 'Yes' : 'No'));
 
             formData.forEach(function (value, key) {
-                if (['FullName', 'Email', 'Phone', 'Company', 'Message'].indexOf(key) === -1) {
+                if (['FullName', 'Email', 'Phone', 'Company', 'Message', '__RequestVerificationToken'].indexOf(key) === -1) {
                     var strVal = (value || '').toString().trim();
                     if (strVal) {
                         payload.extraFields[key] = strVal;
@@ -670,14 +749,62 @@ function initInquiryForms() {
                 submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Sending...';
             }
 
+            var headers = { 'Content-Type': 'application/json' };
+            if (antiForgeryToken) {
+                headers['RequestVerificationToken'] = antiForgeryToken;
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
             fetch('/Home/SubmitInquiry', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: headers,
                 body: JSON.stringify(payload)
             })
-                .then(function (resp) { return resp.json(); })
-                .then(function (data) {
-                    var targetEmail = (data && data.companyEmail) ? data.companyEmail : 'contact@superlinuxservers.com';
+                .then(function (resp) {
+                    return resp.text().then(function (text) {
+                        var data = null;
+                        if (text) {
+                            try { data = JSON.parse(text); } catch (_) { data = null; }
+                        }
+                        return { ok: resp.ok, status: resp.status, data: data };
+                    });
+                })
+                .then(function (result) {
+                    var data = result.data;
+
+                    if (!result.ok || !data || !data.success) {
+                        var errorMsg = 'Unable to submit your request. Please check your details and try again.';
+                        if (result.status === 429) {
+                            errorMsg = 'Too many requests submitted. Please wait a few minutes and try again.';
+                        } else if (data && data.errors && typeof data.errors === 'object') {
+                            var errorList = Object.keys(data.errors).map(function (k) {
+                                return '<li>' + escapeHtml(data.errors[k]) + '</li>';
+                            }).join('');
+                            if (errorList) {
+                                errorMsg = '<ul class="mb-0 ps-3">' + errorList + '</ul>';
+                            }
+                        } else if (data && data.error) {
+                            errorMsg = escapeHtml(data.error);
+                        }
+
+                        if (alertEl) {
+                            alertEl.classList.remove('d-none', 'alert-success');
+                            alertEl.classList.add('alert-danger');
+                            alertEl.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i><strong>Please fix the following:</strong><div class="mt-1">' + errorMsg + '</div>';
+                            alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        return;
+                    }
+
+                    var targetEmail = data.companyEmail || 'contact@superlinuxservers.com';
                     if (alertEl) {
                         var subject = encodeURIComponent('[SuperLinuxServers] ' + formType + ' - ' + payload.fullName);
                         var body = encodeURIComponent(mailLines.join('\n'));
@@ -685,7 +812,7 @@ function initInquiryForms() {
 
                         alertEl.classList.remove('d-none', 'alert-danger');
                         alertEl.classList.add('alert-success');
-                        alertEl.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i><strong>Thank you!</strong> Your ' + formType + ' has been submitted to <strong>' + targetEmail + '</strong>.' +
+                        alertEl.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i><strong>Thank you!</strong> Your ' + escapeHtml(formType) + ' has been submitted to <strong>' + escapeHtml(targetEmail) + '</strong>.' +
                             (!data.smtpSent ? ' <a href="' + mailtoUrl + '" class="alert-link ms-2 text-decoration-underline">Open in Email App</a>' : '');
                         alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }

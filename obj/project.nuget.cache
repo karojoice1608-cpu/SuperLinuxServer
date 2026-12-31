@@ -1,8 +1,15 @@
 {
   "version": 2,
-  "dgSpecHash": "hRGQXULxt48=",
+  "dgSpecHash": "vfx7tIn15Sc=",
   "success": true,
   "projectFilePath": "D:\\Projects\\SuperLinuxServer\\SuperLinuxServers.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\karol\\.nuget\\packages\\bouncycastle.cryptography\\2.7.0\\bouncycastle.cryptography.2.7.0.nupkg.sha512",
+    "C:\\Users\\karol\\.nuget\\packages\\mailkit\\5.2.0\\mailkit.5.2.0.nupkg.sha512",
+    "C:\\Users\\karol\\.nuget\\packages\\mimekit\\5.2.0\\mimekit.5.2.0.nupkg.sha512",
+    "C:\\Users\\karol\\.nuget\\packages\\mimekit.core\\5.2.0\\mimekit.core.5.2.0.nupkg.sha512",
+    "C:\\Users\\karol\\.nuget\\packages\\mimekit.cryptography\\5.2.0\\mimekit.cryptography.5.2.0.nupkg.sha512",
+    "C:\\Users\\karol\\.nuget\\packages\\system.security.cryptography.pkcs\\10.0.16\\system.security.cryptography.pkcs.10.0.16.nupkg.sha512"
+  ],
   "logs": []
 }

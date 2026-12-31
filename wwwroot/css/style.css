@@ -4231,3 +4231,67 @@ body {
     max-width: 280px;
 }
 
+/* ==========================================================================
+   Global Compact Sizing Scale
+   Slightly reduces text, spacing, and container frame widths site-wide
+   without changing colors, layout structure, or content.
+   ========================================================================== */
+html {
+    font-size: 15px;
+}
+
+@media (min-width: 992px) {
+    .container {
+        max-width: 930px;
+    }
+
+    .hero-banner {
+        padding: 4.25rem 0 4rem;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1095px;
+    }
+}
+
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1250px;
+    }
+}
+
+.top-announcement-bar {
+    font-size: 11.25px;
+    min-height: 32px;
+    padding: 3.5px 0;
+}
+
+.currency-toggle-btn {
+    font-size: 10.5px;
+    padding: 1px 7.5px;
+}
+
+.sls-brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9.5px;
+}
+
+.hero-datacenter-img {
+    height: 410px;
+}
+
+@media (max-width: 991.98px) {
+    .hero-datacenter-img {
+        height: 320px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-datacenter-img {
+        height: 240px;
+    }
+}
+

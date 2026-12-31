@@ -7,8 +7,74 @@
   "targets": {
     ".NETCoreApp,Version=v10.0": {
       "SuperLinuxServers/1.0.0": {
+        "dependencies": {
+          "MailKit": "5.2.0",
+          "MimeKit": "5.2.0"
+        },
         "runtime": {
           "SuperLinuxServers.dll": {}
+        }
+      },
+      "BouncyCastle.Cryptography/2.7.0": {
+        "runtime": {
+          "lib/net6.0/BouncyCastle.Cryptography.dll": {
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.7.0.16391"
+          }
+        }
+      },
+      "MailKit/5.2.0": {
+        "dependencies": {
+          "MimeKit.Core": "5.2.0"
+        },
+        "runtime": {
+          "lib/net10.0/MailKit.dll": {
+            "assemblyVersion": "5.2.0.0",
+            "fileVersion": "5.2.0.0"
+          }
+        }
+      },
+      "MimeKit/5.2.0": {
+        "dependencies": {
+          "MimeKit.Core": "5.2.0",
+          "MimeKit.Cryptography": "5.2.0"
+        }
+      },
+      "MimeKit.Core/5.2.0": {
+        "runtime": {
+          "lib/net10.0/MimeKit.Core.dll": {
+            "assemblyVersion": "5.2.0.0",
+            "fileVersion": "5.2.0.0"
+          }
+        }
+      },
+      "MimeKit.Cryptography/5.2.0": {
+        "dependencies": {
+          "BouncyCastle.Cryptography": "2.7.0",
+          "MimeKit.Core": "5.2.0",
+          "System.Security.Cryptography.Pkcs": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/MimeKit.Cryptography.dll": {
+            "assemblyVersion": "5.2.0.0",
+            "fileVersion": "5.2.0.0"
+          }
+        }
+      },
+      "System.Security.Cryptography.Pkcs/10.0.16": {
+        "runtime": {
+          "lib/net10.0/System.Security.Cryptography.Pkcs.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010"
+          }
+        },
+        "runtimeTargets": {
+          "runtimes/win/lib/net10.0/System.Security.Cryptography.Pkcs.dll": {
+            "rid": "win",
+            "assetType": "runtime",
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010"
+          }
         }
       }
     }
@@ -18,6 +84,48 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "BouncyCastle.Cryptography/2.7.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-U+12df8UEWHgBi04YVf/Lgi2dy3SItlIYvHjjEVa/BngCQIzDCDRBk50DDByCfDvSbe5pRNFr3b7UrVK2kMcLw==",
+      "path": "bouncycastle.cryptography/2.7.0",
+      "hashPath": "bouncycastle.cryptography.2.7.0.nupkg.sha512"
+    },
+    "MailKit/5.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Ppqoq2BKkwwDDQJgsNmNRmr+qkDH6WSG8T3HrjX+qhkIzbohpHak0idVT/aF1L8VFhnMHOGIMAfxh9/2acxteg==",
+      "path": "mailkit/5.2.0",
+      "hashPath": "mailkit.5.2.0.nupkg.sha512"
+    },
+    "MimeKit/5.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZDsDFvVJn3Zolh8hx1c0Lk3ILhueVEhFVS1ce3a5iqVTwoglJDmwiGyI8XRGcX5BZu1NygqnXoORf6RWC7BfUw==",
+      "path": "mimekit/5.2.0",
+      "hashPath": "mimekit.5.2.0.nupkg.sha512"
+    },
+    "MimeKit.Core/5.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-70fuALKkNl9z/fpuRfIv7EkCsE27c649E0crdYlRiTBQiI5r/m55gDgoXMzi8XRO88s5D+6LOVsXoPkeODWvaQ==",
+      "path": "mimekit.core/5.2.0",
+      "hashPath": "mimekit.core.5.2.0.nupkg.sha512"
+    },
+    "MimeKit.Cryptography/5.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-v9qljcqzZ+smIpAHgWIOif2dkJ3zpj4qEOkkUj3N9SOZ+6K5CDdw3o4E2E6YX9mLEtva2J1XqViNi4kNqVvDRQ==",
+      "path": "mimekit.cryptography/5.2.0",
+      "hashPath": "mimekit.cryptography.5.2.0.nupkg.sha512"
+    },
+    "System.Security.Cryptography.Pkcs/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-gRnExUQuTqqhqKjmluyrH+oALicoAA+2wXWgT4zEIwOdLkNdcZwnUh4nEjyNh1HjhFEQLDwA2fCibQaNbMPKag==",
+      "path": "system.security.cryptography.pkcs/10.0.16",
+      "hashPath": "system.security.cryptography.pkcs.10.0.16.nupkg.sha512"
     }
   }
 }
