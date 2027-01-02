@@ -1531,7 +1531,14 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold text-dark" for="gsPhone">Phone Number <span class="text-danger">*</span></label>
-                                <input type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" class="form-control py-2" id="gsPhone" name="Phone" placeholder="10-digit mobile number" title="Please enter a 10-digit phone number (numbers only)." required />
+                                <div class="input-group sls-phone-group">
+                                    <select class="form-select py-2 sls-phone-country" name="PhoneCountry" aria-label="Country code">
+                                        <option value="IN" selected>IN +91</option>
+                                        <option value="US">US +1</option>
+                                    </select>
+                                    <input type="tel" class="form-control py-2 sls-phone-input" id="gsPhone" name="Phone" placeholder="98765 43210" autocomplete="tel-national" required />
+                                </div>
+                                <div class="invalid-feedback d-none sls-phone-error" role="alert"></div>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold text-dark" for="gsCompany">Company Name</label>

@@ -59,6 +59,10 @@
             "MimeKit": {
               "target": "Package",
               "version": "[5.2.0, )"
+            },
+            "libphonenumber-csharp": {
+              "target": "Package",
+              "version": "[9.0.46, )"
             }
           },
           "imports": [

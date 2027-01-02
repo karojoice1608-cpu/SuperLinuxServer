@@ -1,0 +1,23 @@
+{
+  "name": "superlinuxserver",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/karojoice1608-cpu/SuperLinuxServer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/karojoice1608-cpu/SuperLinuxServer/issues"
+  },
+  "homepage": "https://github.com/karojoice1608-cpu/SuperLinuxServer#readme",
+  "dependencies": {
+    "libphonenumber-js": "^1.13.19"
+  }
+}

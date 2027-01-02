@@ -2,10 +2,12 @@ using Celexsa.Utilities.Integrations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using SuperLinuxServers.Models;
+using System.ComponentModel.DataAnnotations;
 using System.Diagnostics;
 using System.Net.Mail;
 using System.Text;
 using System.Text.Json;
+using SuperLinuxServers.Validation;
 
 namespace SuperLinuxServers.Controllers;
 
@@ -14,6 +16,8 @@ public class InquirySubmissionRequest
     public string? FormType { get; set; }
     public string? FullName { get; set; }
     public string? Email { get; set; }
+    [Required(ErrorMessage = "Phone number is required.")]
+    [UsOrIndiaPhone]
     public string? Phone { get; set; }
     public string? Company { get; set; }
     public string? Message { get; set; }
@@ -166,47 +170,49 @@ public class HomeController : Controller
             errors["FormType"] = "Invalid form type.";
         }
 
-        // 2. FullName validation (required on all forms, at least 3 letters, no numbers)
-        var nameLetterCount = fullName.Count(char.IsLetter);
+        // 2. FullName validation (required on all forms) — uses CommonFuncs.CheckValidTextEntry
         if (!CommonFuncs.CheckValidTextEntry(fullName, "Full Name", out var fullNameErr))
         {
             errors["FullName"] = fullNameErr;
         }
-        else if (fullName.Any(char.IsDigit) ||
-                 HasControlChars(fullName) || ContainsDangerousContent(fullName) ||
+        else if (fullName.Length < 2 || fullName.Length > 100)
+        {
+            errors["FullName"] = "Full name must be between 2 and 100 characters.";
+        }
+        else if (HasControlChars(fullName) || ContainsDangerousContent(fullName) ||
                  fullName.Contains('<') || fullName.Contains('>') ||
                  !System.Text.RegularExpressions.Regex.IsMatch(fullName, @"^[\p{L}\p{M} .,'’-]+$"))
         {
-            errors["FullName"] = "Full name must contain letters only and cannot include numbers.";
-        }
-        else if (nameLetterCount < 3 || fullName.Length > 100)
-        {
-            errors["FullName"] = "Full name must contain at least 3 letters (maximum 100 characters).";
+            errors["FullName"] = "Full name contains invalid characters.";
         }
 
-        // 3. Email validation (required on all forms, must include valid @ domain)
+        // 3. Email validation (required on all forms) — uses CommonFuncs.CheckValidTextEntry + CommonFuncs.EmailValidation
         if (!CommonFuncs.CheckValidTextEntry(email, "Email", out var emailErr))
         {
             errors["Email"] = emailErr;
         }
         else if (email.Length > 150 || HasControlChars(email) || ContainsDangerousContent(email) ||
-                 !System.Text.RegularExpressions.Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$") ||
-                 !MailAddress.TryCreate(email, out var parsedEmail) ||
-                 !string.Equals(parsedEmail.Address, email, StringComparison.OrdinalIgnoreCase))
+                 (!CommonFuncs.EmailValidation(email) &&
+                  (!MailAddress.TryCreate(email, out var parsedEmail) ||
+                   !string.Equals(parsedEmail.Address, email, StringComparison.OrdinalIgnoreCase) ||
+                   !System.Text.RegularExpressions.Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$"))))
         {
-            errors["Email"] = "Please enter a valid email address with @ (for example, name@company.com).";
+            errors["Email"] = "Please enter a valid email address.";
         }
 
-        // 4. Phone validation (required on all forms, digits only, exact 10 digits)
-        if (!CommonFuncs.CheckValidTextEntry(phone, "Phone Number", out var phoneErr))
-         {
-    errors["Phone"] = phoneErr;
-       }
-else if (HasControlChars(phone) ||
-         !System.Text.RegularExpressions.Regex.IsMatch(phone, @"^(?:\+91)?[6-9]\d{9}$"))
-    {
-    errors["Phone"] = "Enter a valid Indian phone number with 10 digits, optionally starting with +91.";
-}
+        // 4. Phone validation (required on all forms) — driven by [Required] and [UsOrIndiaPhone] DataAnnotations
+        if (ModelState.TryGetValue(nameof(InquirySubmissionRequest.Phone), out var phoneState) &&
+            phoneState.Errors.Count > 0)
+        {
+            var firstPhoneError = phoneState.Errors
+                .Select(e => e.ErrorMessage)
+                .FirstOrDefault(msg => !string.IsNullOrWhiteSpace(msg));
+            errors["Phone"] = firstPhoneError ?? "Please enter a valid US (+1) or India (+91) phone number in E.164 format.";
+        }
+        else if (HasControlChars(phone))
+        {
+            errors["Phone"] = "Phone number contains invalid characters.";
+        }
 
         // 5. Company validation (optional)
         if (!string.IsNullOrEmpty(company))
@@ -222,8 +228,16 @@ else if (HasControlChars(phone) ||
             }
         }
 
-        // 6. Message validation (optional across all forms)
-        if (!string.IsNullOrEmpty(message))
+        // 6. Message validation (required for Contact and Server Management forms) — uses CommonFuncs.CheckValidTextEntry
+        var messageRequired =
+            string.Equals(formType, "Linux Server Contact Enquiry", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(formType, "Server Management Callback Request", StringComparison.OrdinalIgnoreCase);
+
+        if (messageRequired && !CommonFuncs.CheckValidTextEntry(message, "Message", out var messageErr))
+        {
+            errors["Message"] = messageErr;
+        }
+        else if (!string.IsNullOrEmpty(message))
         {
             if (message.Length > 4000)
             {
@@ -537,8 +551,7 @@ else if (HasControlChars(phone) ||
                 _config["Smtp:FromName"] ?? "Super Linux Servers",
                 [customerEmail],
                 customerSubject,
-                customerHtmlBody,
-                replyToList: [new MailAddress(companyEmail, "SuperLinuxServers Support")]);
+                customerHtmlBody);
         }
         else
         {

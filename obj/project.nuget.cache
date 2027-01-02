@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "vfx7tIn15Sc=",
+  "dgSpecHash": "wbM8QlvB4TM=",
   "success": true,
   "projectFilePath": "D:\\Projects\\SuperLinuxServer\\SuperLinuxServers.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\karol\\.nuget\\packages\\bouncycastle.cryptography\\2.7.0\\bouncycastle.cryptography.2.7.0.nupkg.sha512",
+    "C:\\Users\\karol\\.nuget\\packages\\libphonenumber-csharp\\9.0.46\\libphonenumber-csharp.9.0.46.nupkg.sha512",
     "C:\\Users\\karol\\.nuget\\packages\\mailkit\\5.2.0\\mailkit.5.2.0.nupkg.sha512",
     "C:\\Users\\karol\\.nuget\\packages\\mimekit\\5.2.0\\mimekit.5.2.0.nupkg.sha512",
     "C:\\Users\\karol\\.nuget\\packages\\mimekit.core\\5.2.0\\mimekit.core.5.2.0.nupkg.sha512",

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SuperLinuxServers")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7c47a4916980e32208fc8e7f33a1d276d71e0c4e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+957b63ec5d794fa46d2ee32b3ec2f8ff76220560")]
 [assembly: System.Reflection.AssemblyProductAttribute("SuperLinuxServers")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SuperLinuxServers")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

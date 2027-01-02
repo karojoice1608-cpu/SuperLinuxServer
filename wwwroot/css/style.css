@@ -4295,3 +4295,15 @@ html {
     }
 }
 
+/* Phone Country Code Selector (US +1 / India +91) */
+.sls-phone-group .sls-phone-country {
+    max-width: 122px;
+    flex: 0 0 122px;
+    font-weight: 600;
+}
+
+.sls-phone-error {
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+}
+

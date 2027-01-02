@@ -99,3 +99,6 @@ coverage*.info
 Thumbs.db
 ehthumbs.db
 [Dd]esktop.ini
+
+# Node modules (browser bundle copied into wwwroot/lib/libphonenumber-js/)
+node_modules/

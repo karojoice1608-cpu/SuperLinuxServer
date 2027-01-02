@@ -15,6 +15,19 @@
           }
         }
       },
+      "libphonenumber-csharp/9.0.46": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/PhoneNumbers.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/PhoneNumbers.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "MailKit/5.2.0": {
         "type": "package",
         "dependencies": {
@@ -112,6 +125,25 @@
         "lib/netstandard2.0/BouncyCastle.Cryptography.dll",
         "lib/netstandard2.0/BouncyCastle.Cryptography.xml",
         "packageIcon.png"
+      ]
+    },
+    "libphonenumber-csharp/9.0.46": {
+      "sha512": "H2iTSg4edWLoO1r2Uu6HwE0fiP6mmyfayjDlFOLTZCE2XVGioY7J3Z6nbq6SgmrnlXs+IA1erQELpBQJR6CmDg==",
+      "type": "package",
+      "path": "libphonenumber-csharp/9.0.46",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "icon.png",
+        "lib/net10.0/PhoneNumbers.dll",
+        "lib/net10.0/PhoneNumbers.xml",
+        "lib/net8.0/PhoneNumbers.dll",
+        "lib/net8.0/PhoneNumbers.xml",
+        "lib/netstandard2.0/PhoneNumbers.dll",
+        "lib/netstandard2.0/PhoneNumbers.xml",
+        "libphonenumber-csharp.9.0.46.nupkg.sha512",
+        "libphonenumber-csharp.nuspec"
       ]
     },
     "MailKit/5.2.0": {
@@ -284,7 +316,8 @@
   "projectFileDependencyGroups": {
     "net10.0": [
       "MailKit >= 5.2.0",
-      "MimeKit >= 5.2.0"
+      "MimeKit >= 5.2.0",
+      "libphonenumber-csharp >= 9.0.46"
     ]
   },
   "packageFolders": {
@@ -346,6 +379,10 @@
           "MimeKit": {
             "target": "Package",
             "version": "[5.2.0, )"
+          },
+          "libphonenumber-csharp": {
+            "target": "Package",
+            "version": "[9.0.46, )"
           }
         },
         "imports": [

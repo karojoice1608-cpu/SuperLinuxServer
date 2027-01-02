@@ -614,6 +614,60 @@ function initCurrencySwitcher() {
 }
 
 /**
+ * Validate and normalize US (+1) or India (+91) phone numbers to E.164 using libphonenumber-js
+ */
+var SLS_PHONE_CONFIG = {
+    IN: { label: 'India (+91)', placeholder: '98765 43210', example: '98765 43210' },
+    US: { label: 'US (+1)', placeholder: '(213) 373-4253', example: '(213) 373-4253' }
+};
+
+function sanitizePhoneDisplayInput(raw) {
+    return String(raw || '')
+        .trim()
+        // Keep optional leading '+' while collapsing spaces, dashes, dots, and parentheses cleanly
+        .replace(/[().\-\s]+/g, ' ')
+        .trim();
+}
+
+function validateAndNormalizePhone(rawInput, countryCode) {
+    var region = (countryCode === 'US' || countryCode === 'IN') ? countryCode : 'IN';
+    var cfg = SLS_PHONE_CONFIG[region];
+    var trimmed = String(rawInput || '').trim();
+
+    if (!trimmed) {
+        return { valid: false, empty: true, error: 'Phone number is required.' };
+    }
+
+    if (typeof window.libphonenumber === 'undefined' ||
+        typeof window.libphonenumber.parsePhoneNumberFromString !== 'function') {
+        return { valid: false, empty: false, error: 'Phone validation library failed to load. Please refresh the page.' };
+    }
+
+    if (!/^[+\d\s().\-]+$/.test(trimmed)) {
+        return { valid: false, empty: false, error: 'Phone number can only contain digits, spaces, dashes, parentheses, and a leading +.' };
+    }
+
+    var cleaned = sanitizePhoneDisplayInput(trimmed);
+    var parsed = window.libphonenumber.parsePhoneNumberFromString(cleaned, region);
+
+    if (!parsed || !parsed.isValid()) {
+        return { valid: false, empty: false, error: 'Please enter a valid ' + cfg.label + ' phone number (e.g., ' + cfg.example + ').' };
+    }
+
+    if (parsed.country !== region) {
+        return { valid: false, empty: false, error: 'This number does not belong to ' + cfg.label + '. Please check the country code.' };
+    }
+
+    return {
+        valid: true,
+        empty: false,
+        country: parsed.country,
+        e164: parsed.format('E.164'),
+        error: ''
+    };
+}
+
+/**
  * Inquiry & Consultation Forms -> POST /Home/SubmitInquiry (Company Email)
  */
 function initInquiryForms() {
@@ -623,7 +677,40 @@ function initInquiryForms() {
     forms.forEach(function (form) {
         var nameInput = form.querySelector('input[name="FullName"]');
         var emailInput = form.querySelector('input[name="Email"]');
+        var phoneCountrySelect = form.querySelector('.sls-phone-country');
         var phoneInput = form.querySelector('input[name="Phone"]');
+        var phoneErrorEl = form.querySelector('.sls-phone-error');
+        var lastPhoneE164 = '';
+
+        function showPhoneError(message) {
+            if (phoneInput) {
+                phoneInput.classList.add('is-invalid');
+                phoneInput.classList.remove('is-valid');
+                phoneInput.setAttribute('aria-invalid', 'true');
+            }
+            if (phoneErrorEl) {
+                phoneErrorEl.textContent = message;
+                phoneErrorEl.classList.remove('d-none');
+                phoneErrorEl.classList.add('d-block');
+            }
+        }
+
+        function clearPhoneError(markValid) {
+            if (phoneInput) {
+                phoneInput.classList.remove('is-invalid');
+                phoneInput.removeAttribute('aria-invalid');
+                if (markValid) {
+                    phoneInput.classList.add('is-valid');
+                } else {
+                    phoneInput.classList.remove('is-valid');
+                }
+            }
+            if (phoneErrorEl) {
+                phoneErrorEl.textContent = '';
+                phoneErrorEl.classList.add('d-none');
+                phoneErrorEl.classList.remove('d-block');
+            }
+        }
 
         function validateNameField() {
             if (!nameInput) return true;
@@ -649,21 +736,23 @@ function initInquiryForms() {
             return true;
         }
 
-        function validatePhoneField() {
+        function validatePhoneField(showEmptyError) {
             if (!phoneInput) return true;
-            var digits = phoneInput.value.replace(/\D/g, '').slice(0, 10);
-            if (digits !== phoneInput.value) {
-                phoneInput.value = digits;
-            }
-            if (!digits) {
-                phoneInput.setCustomValidity('Phone number is required.');
+            var region = phoneCountrySelect ? phoneCountrySelect.value : 'IN';
+            var result = validateAndNormalizePhone(phoneInput.value, region);
+            if (!result.valid) {
+                lastPhoneE164 = '';
+                phoneInput.setCustomValidity(result.error);
+                if (!result.empty || showEmptyError) {
+                    showPhoneError(result.error);
+                } else {
+                    clearPhoneError(false);
+                }
                 return false;
             }
-            if (!/^\d{10}$/.test(digits)) {
-                phoneInput.setCustomValidity('Phone number must be 10 digits (numbers only, max 10).');
-                return false;
-            }
+            lastPhoneE164 = result.e164;
             phoneInput.setCustomValidity('');
+            clearPhoneError(true);
             return true;
         }
 
@@ -683,15 +772,43 @@ function initInquiryForms() {
         }
 
         if (nameInput) nameInput.addEventListener('input', validateNameField);
-        if (phoneInput) phoneInput.addEventListener('input', validatePhoneField);
         if (emailInput) emailInput.addEventListener('input', validateEmailField);
+
+        if (phoneCountrySelect && phoneInput) {
+            phoneCountrySelect.addEventListener('change', function () {
+                var cfg = SLS_PHONE_CONFIG[phoneCountrySelect.value] || SLS_PHONE_CONFIG.IN;
+                phoneInput.placeholder = cfg.placeholder;
+                if (phoneInput.value.trim()) {
+                    validatePhoneField(false);
+                } else {
+                    phoneInput.setCustomValidity('');
+                    clearPhoneError(false);
+                }
+            });
+        }
+
+        if (phoneInput) {
+            phoneInput.addEventListener('blur', function () {
+                if (phoneInput.value.trim()) {
+                    validatePhoneField(false);
+                }
+            });
+            phoneInput.addEventListener('input', function () {
+                if (phoneInput.classList.contains('is-invalid')) {
+                    validatePhoneField(false);
+                } else {
+                    phoneInput.setCustomValidity('');
+                    clearPhoneError(false);
+                }
+            });
+        }
 
         form.addEventListener('submit', function (e) {
             e.preventDefault();
 
             var okName = validateNameField();
             var okEmail = validateEmailField();
-            var okPhone = validatePhoneField();
+            var okPhone = validatePhoneField(true);
             if (!okName || !okEmail || !okPhone || !form.reportValidity()) {
                 return;
             }
@@ -712,7 +829,7 @@ function initInquiryForms() {
                 formType: formType,
                 fullName: (formData.get('FullName') || '').toString().trim(),
                 email: (formData.get('Email') || '').toString().trim(),
-                phone: (formData.get('Phone') || '').toString().trim(),
+                phone: lastPhoneE164 || (formData.get('Phone') || '').toString().trim(),
                 company: (formData.get('Company') || '').toString().trim(),
                 message: (formData.get('Message') || '').toString().trim(),
                 marketingConsent: marketingConsent,
@@ -729,7 +846,7 @@ function initInquiryForms() {
             mailLines.push('Marketing Consent: ' + (marketingConsent ? 'Yes' : 'No'));
 
             formData.forEach(function (value, key) {
-                if (['FullName', 'Email', 'Phone', 'Company', 'Message', '__RequestVerificationToken'].indexOf(key) === -1) {
+                if (['FullName', 'Email', 'Phone', 'PhoneCountry', 'Company', 'Message', '__RequestVerificationToken'].indexOf(key) === -1) {
                     var strVal = (value || '').toString().trim();
                     if (strVal) {
                         payload.extraFields[key] = strVal;
@@ -781,6 +898,9 @@ function initInquiryForms() {
                     var data = result.data;
 
                     if (!result.ok || !data || !data.success) {
+                        if (data && data.errors && data.errors.Phone) {
+                            showPhoneError(data.errors.Phone);
+                        }
                         var errorMsg = 'Unable to submit your request. Please check your details and try again.';
                         if (result.status === 429) {
                             errorMsg = 'Too many requests submitted. Please wait a few minutes and try again.';
@@ -806,17 +926,17 @@ function initInquiryForms() {
 
                     var targetEmail = data.companyEmail || 'contact@superlinuxservers.com';
                     if (alertEl) {
-                        var subject = encodeURIComponent('[SuperLinuxServers] ' + formType + ' - ' + payload.fullName);
-                        var body = encodeURIComponent(mailLines.join('\n'));
-                        var mailtoUrl = 'mailto:' + targetEmail + '?subject=' + subject + '&body=' + body;
-
                         alertEl.classList.remove('d-none', 'alert-danger');
                         alertEl.classList.add('alert-success');
-                        alertEl.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i><strong>Thank you!</strong> Your ' + escapeHtml(formType) + ' has been submitted to <strong>' + escapeHtml(targetEmail) + '</strong>.' +
-                            (!data.smtpSent ? ' <a href="' + mailtoUrl + '" class="alert-link ms-2 text-decoration-underline">Open in Email App</a>' : '');
+                        alertEl.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i><strong>Thank you!</strong> Your ' + escapeHtml(formType) + ' has been submitted to <strong>' + escapeHtml(targetEmail) + '</strong>.';
                         alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
                     form.reset();
+                    lastPhoneE164 = '';
+                    clearPhoneError(false);
+                    if (phoneCountrySelect && phoneInput) {
+                        phoneInput.placeholder = (SLS_PHONE_CONFIG[phoneCountrySelect.value] || SLS_PHONE_CONFIG.IN).placeholder;
+                    }
                 })
                 .catch(function () {
                     var mailtoUrl = 'mailto:contact@superlinuxservers.com?subject=' +

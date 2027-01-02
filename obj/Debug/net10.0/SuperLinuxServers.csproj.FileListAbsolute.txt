@@ -64,8 +64,6 @@ D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\womf4gawtk-{0}-qo5pe0l
 D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\png3k9rd10-{0}-9kxykj1357-9kxykj1357.gz
 D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\gejd9m0tbv-{0}-jyha4gj0jc-jyha4gj0jc.gz
 D:\Projects\SuperLinuxServer\obj\Debug\net10.0\SuperLin.33C2F567.Up2Date
-D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\v1rm9ufx4v-{0}-8nc9mu5ldy-8nc9mu5ldy.gz
-D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\vszsh6mvgl-{0}-mgoie0kbj6-mgoie0kbj6.gz
 C:\Users\karol\.gemini\antigravity\brain\e5f3f399-fe6a-45bb-8cf9-3f02841a8e82\scratch\verify-build\appsettings.Development.json
 C:\Users\karol\.gemini\antigravity\brain\e5f3f399-fe6a-45bb-8cf9-3f02841a8e82\scratch\verify-build\appsettings.json
 C:\Users\karol\.gemini\antigravity\brain\e5f3f399-fe6a-45bb-8cf9-3f02841a8e82\scratch\verify-build\appsettings.Production.json
@@ -76,3 +74,9 @@ C:\Users\karol\.gemini\antigravity\brain\e5f3f399-fe6a-45bb-8cf9-3f02841a8e82\sc
 C:\Users\karol\.gemini\antigravity\brain\e5f3f399-fe6a-45bb-8cf9-3f02841a8e82\scratch\verify-build\SuperLinuxServers.runtimeconfig.json
 C:\Users\karol\.gemini\antigravity\brain\e5f3f399-fe6a-45bb-8cf9-3f02841a8e82\scratch\verify-build\SuperLinuxServers.dll
 C:\Users\karol\.gemini\antigravity\brain\e5f3f399-fe6a-45bb-8cf9-3f02841a8e82\scratch\verify-build\SuperLinuxServers.pdb
+D:\Projects\SuperLinuxServer\bin\Debug\net10.0\package-lock.json
+D:\Projects\SuperLinuxServer\bin\Debug\net10.0\package.json
+D:\Projects\SuperLinuxServer\bin\Debug\net10.0\PhoneNumbers.dll
+D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\v1rm9ufx4v-{0}-5wjnzlk2uj-5wjnzlk2uj.gz
+D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\vszsh6mvgl-{0}-43ich0yr07-43ich0yr07.gz
+D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\uiqtrq0fi9-{0}-5s4madfe45-5s4madfe45.gz
