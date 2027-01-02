@@ -77,6 +77,7 @@ C:\Users\karol\.gemini\antigravity\brain\e5f3f399-fe6a-45bb-8cf9-3f02841a8e82\sc
 D:\Projects\SuperLinuxServer\bin\Debug\net10.0\package-lock.json
 D:\Projects\SuperLinuxServer\bin\Debug\net10.0\package.json
 D:\Projects\SuperLinuxServer\bin\Debug\net10.0\PhoneNumbers.dll
-D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\v1rm9ufx4v-{0}-5wjnzlk2uj-5wjnzlk2uj.gz
-D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\vszsh6mvgl-{0}-43ich0yr07-43ich0yr07.gz
 D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\uiqtrq0fi9-{0}-5s4madfe45-5s4madfe45.gz
+D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\v1rm9ufx4v-{0}-0oh1ua6zr0-0oh1ua6zr0.gz
+D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\vszsh6mvgl-{0}-a6nk462ow7-a6nk462ow7.gz
+D:\Projects\SuperLinuxServer\obj\Debug\net10.0\compressed\7038bj9wg0-{0}-55h83t12mw-55h83t12mw.gz

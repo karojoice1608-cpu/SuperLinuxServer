@@ -614,12 +614,87 @@ function initCurrencySwitcher() {
 }
 
 /**
- * Validate and normalize US (+1) or India (+91) phone numbers to E.164 using libphonenumber-js
+ * Validate and normalize international phone numbers (all countries, default India +91)
+ * to E.164 using libphonenumber-js
  */
-var SLS_PHONE_CONFIG = {
-    IN: { label: 'India (+91)', placeholder: '98765 43210', example: '98765 43210' },
-    US: { label: 'US (+1)', placeholder: '(213) 373-4253', example: '(213) 373-4253' }
+var SLS_PHONE_PLACEHOLDERS = {
+    IN: '98765 43210',
+    US: '(213) 373-4253',
+    GB: '020 7946 0958',
+    AE: '50 123 4567',
+    SG: '9123 4567',
+    AU: '0412 345 678',
+    CA: '(416) 555-0199'
 };
+
+var SLS_REGION_DISPLAY = (typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function')
+    ? new Intl.DisplayNames(['en'], { type: 'region' })
+    : null;
+
+function getPhoneCountryName(countryCode) {
+    if (!countryCode) return '';
+    try {
+        return (SLS_REGION_DISPLAY ? SLS_REGION_DISPLAY.of(countryCode) : countryCode) || countryCode;
+    } catch (_) {
+        return countryCode;
+    }
+}
+
+function getPhoneCountryLabel(countryCode) {
+    var callingCode = (typeof window.libphonenumber !== 'undefined' && typeof window.libphonenumber.getCountryCallingCode === 'function')
+        ? window.libphonenumber.getCountryCallingCode(countryCode)
+        : '';
+    var name = getPhoneCountryName(countryCode);
+    return callingCode ? (name + ' (+' + callingCode + ')') : name;
+}
+
+function getPhoneExample(countryCode) {
+    if (typeof window.SLS_PHONE_EXAMPLES === 'object' && window.SLS_PHONE_EXAMPLES && window.SLS_PHONE_EXAMPLES[countryCode]) {
+        return window.SLS_PHONE_EXAMPLES[countryCode];
+    }
+    return SLS_PHONE_PLACEHOLDERS[countryCode] || '';
+}
+
+function getPhonePlaceholder(countryCode) {
+    return getPhoneExample(countryCode) || 'Enter phone number';
+}
+
+function populatePhoneCountrySelect(selectEl) {
+    if (!selectEl ||
+        typeof window.libphonenumber === 'undefined' ||
+        typeof window.libphonenumber.getCountries !== 'function' ||
+        typeof window.libphonenumber.getCountryCallingCode !== 'function') {
+        return;
+    }
+
+    var previousVal = selectEl.value || 'IN';
+    var countries = window.libphonenumber.getCountries().map(function (code) {
+        var callingCode = window.libphonenumber.getCountryCallingCode(code);
+        var name = getPhoneCountryName(code);
+        return { code: code, name: name, callingCode: callingCode, label: name + ' (+' + callingCode + ')' };
+    });
+
+    countries.sort(function (a, b) {
+        return a.name.localeCompare(b.name);
+    });
+
+    var fragment = document.createDocumentFragment();
+    countries.forEach(function (item) {
+        var opt = document.createElement('option');
+        opt.value = item.code;
+        opt.textContent = item.label;
+        if (item.code === previousVal) {
+            opt.selected = true;
+        }
+        fragment.appendChild(opt);
+    });
+
+    selectEl.innerHTML = '';
+    selectEl.appendChild(fragment);
+    if (!selectEl.value) {
+        selectEl.value = 'IN';
+    }
+}
 
 function sanitizePhoneDisplayInput(raw) {
     return String(raw || '')
@@ -630,38 +705,64 @@ function sanitizePhoneDisplayInput(raw) {
 }
 
 function validateAndNormalizePhone(rawInput, countryCode) {
-    var region = (countryCode === 'US' || countryCode === 'IN') ? countryCode : 'IN';
-    var cfg = SLS_PHONE_CONFIG[region];
+    var region = (countryCode || 'IN').toUpperCase();
     var trimmed = String(rawInput || '').trim();
-
-    if (!trimmed) {
-        return { valid: false, empty: true, error: 'Phone number is required.' };
-    }
 
     if (typeof window.libphonenumber === 'undefined' ||
         typeof window.libphonenumber.parsePhoneNumberFromString !== 'function') {
-        return { valid: false, empty: false, error: 'Phone validation library failed to load. Please refresh the page.' };
+        return { valid: false, empty: !trimmed, error: 'Phone validation library failed to load. Please refresh the page.' };
+    }
+
+    var allCountries = (typeof window.libphonenumber.getCountries === 'function')
+        ? window.libphonenumber.getCountries()
+        : ['IN', 'US'];
+    if (allCountries.indexOf(region) === -1) {
+        region = 'IN';
+    }
+
+    var selectedLabel = getPhoneCountryLabel(region);
+    var example = getPhoneExample(region);
+
+    if (!trimmed) {
+        return {
+            valid: false,
+            empty: true,
+            error: 'Phone number is required' + (example ? ' (e.g., ' + example + ' for ' + selectedLabel + ').' : '.')
+        };
     }
 
     if (!/^[+\d\s().\-]+$/.test(trimmed)) {
-        return { valid: false, empty: false, error: 'Phone number can only contain digits, spaces, dashes, parentheses, and a leading +.' };
+        return {
+            valid: false,
+            empty: false,
+            error: 'Phone number can only contain digits, spaces, dashes, parentheses, and a leading +' + (example ? ' (e.g., ' + example + ').' : '.')
+        };
     }
 
     var cleaned = sanitizePhoneDisplayInput(trimmed);
     var parsed = window.libphonenumber.parsePhoneNumberFromString(cleaned, region);
 
     if (!parsed || !parsed.isValid()) {
-        return { valid: false, empty: false, error: 'Please enter a valid ' + cfg.label + ' phone number (e.g., ' + cfg.example + ').' };
+        return {
+            valid: false,
+            empty: false,
+            error: 'Please enter a valid ' + selectedLabel + ' phone number' + (example ? ' (e.g., ' + example + ').' : '.')
+        };
     }
 
-    if (parsed.country !== region) {
-        return { valid: false, empty: false, error: 'This number does not belong to ' + cfg.label + '. Please check the country code.' };
+    if (parsed.country && parsed.country !== region) {
+        var detectedLabel = getPhoneCountryLabel(parsed.country);
+        return {
+            valid: false,
+            empty: false,
+            error: 'This number belongs to ' + detectedLabel + ', not ' + selectedLabel + '.' + (example ? ' Example: ' + example + '.' : ' Please select the matching country code.')
+        };
     }
 
     return {
         valid: true,
         empty: false,
-        country: parsed.country,
+        country: parsed.country || region,
         e164: parsed.format('E.164'),
         error: ''
     };
@@ -775,9 +876,11 @@ function initInquiryForms() {
         if (emailInput) emailInput.addEventListener('input', validateEmailField);
 
         if (phoneCountrySelect && phoneInput) {
+            populatePhoneCountrySelect(phoneCountrySelect);
+            phoneInput.placeholder = getPhonePlaceholder(phoneCountrySelect.value || 'IN');
+
             phoneCountrySelect.addEventListener('change', function () {
-                var cfg = SLS_PHONE_CONFIG[phoneCountrySelect.value] || SLS_PHONE_CONFIG.IN;
-                phoneInput.placeholder = cfg.placeholder;
+                phoneInput.placeholder = getPhonePlaceholder(phoneCountrySelect.value || 'IN');
                 if (phoneInput.value.trim()) {
                     validatePhoneField(false);
                 } else {
@@ -935,7 +1038,8 @@ function initInquiryForms() {
                     lastPhoneE164 = '';
                     clearPhoneError(false);
                     if (phoneCountrySelect && phoneInput) {
-                        phoneInput.placeholder = (SLS_PHONE_CONFIG[phoneCountrySelect.value] || SLS_PHONE_CONFIG.IN).placeholder;
+                        phoneCountrySelect.value = 'IN';
+                        phoneInput.placeholder = getPhonePlaceholder('IN');
                     }
                 })
                 .catch(function () {

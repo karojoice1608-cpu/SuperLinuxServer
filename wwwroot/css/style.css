@@ -4295,11 +4295,19 @@ html {
     }
 }
 
-/* Phone Country Code Selector (US +1 / India +91) */
+/* Phone Country Code Selector (All Countries, default India +91) */
 .sls-phone-group .sls-phone-country {
-    max-width: 122px;
-    flex: 0 0 122px;
+    max-width: 175px;
+    flex: 0 0 175px;
     font-weight: 600;
+    font-size: 0.875rem;
+}
+
+@media (max-width: 575.98px) {
+    .sls-phone-group .sls-phone-country {
+        max-width: 145px;
+        flex: 0 0 145px;
+    }
 }
 
 .sls-phone-error {

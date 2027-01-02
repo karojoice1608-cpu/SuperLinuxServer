@@ -17,7 +17,7 @@ public class InquirySubmissionRequest
     public string? FullName { get; set; }
     public string? Email { get; set; }
     [Required(ErrorMessage = "Phone number is required.")]
-    [UsOrIndiaPhone]
+    [InternationalPhone]
     public string? Phone { get; set; }
     public string? Company { get; set; }
     public string? Message { get; set; }
@@ -200,14 +200,14 @@ public class HomeController : Controller
             errors["Email"] = "Please enter a valid email address.";
         }
 
-        // 4. Phone validation (required on all forms) — driven by [Required] and [UsOrIndiaPhone] DataAnnotations
+        // 4. Phone validation (required on all forms) — driven by [Required] and [InternationalPhone] DataAnnotations
         if (ModelState.TryGetValue(nameof(InquirySubmissionRequest.Phone), out var phoneState) &&
             phoneState.Errors.Count > 0)
         {
             var firstPhoneError = phoneState.Errors
                 .Select(e => e.ErrorMessage)
                 .FirstOrDefault(msg => !string.IsNullOrWhiteSpace(msg));
-            errors["Phone"] = firstPhoneError ?? "Please enter a valid US (+1) or India (+91) phone number in E.164 format.";
+            errors["Phone"] = firstPhoneError ?? "Please enter a valid phone number in E.164 format.";
         }
         else if (HasControlChars(phone))
         {
