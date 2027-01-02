@@ -1,4 +1,10 @@
 # ==============================================================================
+# Specific Folders & Files
+# ==============================================================================
+App_Data/Emails/
+App_Data/Inquiries.jsonl
+
+# ==============================================================================
 # .NET 10 & Build Results
 # ==============================================================================
 [Dd]ebug/
@@ -11,7 +17,8 @@ x86/
 [Aa][Rr][Mm]/
 [Aa][Rr][Mm]64/
 bld/
-[Bb]in/
+[Bb]in/[Dd]ebug/
+[Bb]in/[Rr]elease/
 [Oo]bj/
 [Ll]og/
 [Ll]ogs/
@@ -90,9 +97,9 @@ coverage*.info
 .env
 .env.*
 *.local
-#appsettings.*.local.json
+appsettings.*.local.json
 *.pfx
-#*.publishsettings
+*.publishsettings
 
 # OS generated files
 .DS_Store
