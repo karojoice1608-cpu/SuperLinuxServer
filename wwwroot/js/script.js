@@ -769,6 +769,190 @@ function validateAndNormalizePhone(rawInput, countryCode) {
 }
 
 /**
+ * Upgrade a populated <select class="sls-phone-country"> into a searchable dropdown
+ * while keeping the original <select> synced as the form's source of truth.
+ */
+function initSearchablePhoneCountryDropdown(selectEl) {
+    if (!selectEl || selectEl.dataset.searchableReady === '1') return null;
+    var group = selectEl.closest('.sls-phone-group');
+    if (!group) return null;
+
+    selectEl.dataset.searchableReady = '1';
+
+    var items = Array.prototype.slice.call(selectEl.options).map(function (opt) {
+        var code = opt.value;
+        var label = opt.textContent || code;
+        var dialMatch = label.match(/\(\+\d+\)/);
+        var dial = dialMatch ? dialMatch[0].replace(/[()]/g, '') : '';
+        return {
+            code: code,
+            label: label,
+            dial: dial,
+            searchText: (label + ' ' + code + ' ' + dial.replace('+', '')).toLowerCase()
+        };
+    });
+
+    // Hide native select while preserving it for FormData / events
+    selectEl.classList.add('d-none');
+
+    var wrapper = document.createElement('div');
+    wrapper.className = 'sls-country-picker';
+
+    var toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'form-select py-2 sls-country-picker-toggle';
+    toggleBtn.setAttribute('aria-haspopup', 'listbox');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.setAttribute('aria-label', 'Select country code');
+
+    var labelSpan = document.createElement('span');
+    labelSpan.className = 'sls-country-picker-label';
+    toggleBtn.appendChild(labelSpan);
+
+    var menu = document.createElement('div');
+    menu.className = 'sls-country-picker-menu d-none';
+    menu.setAttribute('role', 'listbox');
+
+    var searchWrap = document.createElement('div');
+    searchWrap.className = 'sls-country-picker-search';
+
+    var searchInput = document.createElement('input');
+    searchInput.type = 'search';
+    searchInput.className = 'form-control form-control-sm';
+    searchInput.placeholder = 'Search country or code...';
+    searchInput.autocomplete = 'off';
+    searchInput.setAttribute('aria-label', 'Search country or dial code');
+    searchWrap.appendChild(searchInput);
+
+    var listEl = document.createElement('div');
+    listEl.className = 'sls-country-picker-list';
+
+    menu.appendChild(searchWrap);
+    menu.appendChild(listEl);
+    wrapper.appendChild(toggleBtn);
+    wrapper.appendChild(menu);
+
+    group.insertBefore(wrapper, selectEl);
+
+    function syncLabel() {
+        var current = items.find(function (it) { return it.code === selectEl.value; }) || items[0];
+        if (current) {
+            labelSpan.textContent = current.label;
+            toggleBtn.title = current.label;
+        }
+    }
+
+    function renderList(query) {
+        var q = String(query || '').trim().toLowerCase();
+        var filtered = !q ? items : items.filter(function (it) {
+            return it.searchText.indexOf(q) !== -1;
+        });
+
+        listEl.innerHTML = '';
+        if (!filtered.length) {
+            var empty = document.createElement('div');
+            empty.className = 'sls-country-picker-empty';
+            empty.textContent = 'No matching country';
+            listEl.appendChild(empty);
+            return [];
+        }
+
+        var fragment = document.createDocumentFragment();
+        filtered.forEach(function (it) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'sls-country-picker-option' + (it.code === selectEl.value ? ' active' : '');
+            btn.setAttribute('role', 'option');
+            btn.setAttribute('aria-selected', it.code === selectEl.value ? 'true' : 'false');
+            btn.textContent = it.label;
+            btn.addEventListener('click', function () {
+                selectEl.value = it.code;
+                syncLabel();
+                closeMenu();
+                selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+            });
+            fragment.appendChild(btn);
+        });
+        listEl.appendChild(fragment);
+        return filtered;
+    }
+
+    function openMenu() {
+        // Close any other open country dropdown on the page
+        document.querySelectorAll('.sls-country-picker-menu:not(.d-none)').forEach(function (other) {
+            if (other !== menu) {
+                other.classList.add('d-none');
+                var otherToggle = other.parentElement ? other.parentElement.querySelector('.sls-country-picker-toggle') : null;
+                if (otherToggle) otherToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        menu.classList.remove('d-none');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        searchInput.value = '';
+        renderList('');
+
+        // Scroll active country into view
+        var activeBtn = listEl.querySelector('.sls-country-picker-option.active');
+        if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+            activeBtn.scrollIntoView({ block: 'nearest' });
+        }
+
+        setTimeout(function () {
+            searchInput.focus();
+        }, 0);
+    }
+
+    function closeMenu() {
+        menu.classList.add('d-none');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    toggleBtn.addEventListener('click', function () {
+        if (menu.classList.contains('d-none')) {
+            openMenu();
+        } else {
+            closeMenu();
+        }
+    });
+
+    searchInput.addEventListener('input', function () {
+        renderList(searchInput.value);
+    });
+
+    searchInput.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+            ev.preventDefault();
+            closeMenu();
+            toggleBtn.focus();
+        } else if (ev.key === 'Enter') {
+            ev.preventDefault();
+            var firstOpt = listEl.querySelector('.sls-country-picker-option');
+            if (firstOpt) firstOpt.click();
+        }
+    });
+
+    wrapper.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape' && !menu.classList.contains('d-none')) {
+            ev.preventDefault();
+            closeMenu();
+            toggleBtn.focus();
+        }
+    });
+
+    document.addEventListener('click', function (ev) {
+        if (!wrapper.contains(ev.target)) {
+            closeMenu();
+        }
+    });
+
+    selectEl.addEventListener('change', syncLabel);
+    syncLabel();
+
+    return { sync: syncLabel, close: closeMenu };
+}
+
+/**
  * Inquiry & Consultation Forms -> POST /Home/SubmitInquiry (Company Email)
  */
 function initInquiryForms() {
@@ -875,8 +1059,10 @@ function initInquiryForms() {
         if (nameInput) nameInput.addEventListener('input', validateNameField);
         if (emailInput) emailInput.addEventListener('input', validateEmailField);
 
+        var phoneCountryPicker = null;
         if (phoneCountrySelect && phoneInput) {
             populatePhoneCountrySelect(phoneCountrySelect);
+            phoneCountryPicker = initSearchablePhoneCountryDropdown(phoneCountrySelect);
             phoneInput.placeholder = getPhonePlaceholder(phoneCountrySelect.value || 'IN');
 
             phoneCountrySelect.addEventListener('change', function () {
@@ -1039,6 +1225,7 @@ function initInquiryForms() {
                     clearPhoneError(false);
                     if (phoneCountrySelect && phoneInput) {
                         phoneCountrySelect.value = 'IN';
+                        if (phoneCountryPicker) phoneCountryPicker.sync();
                         phoneInput.placeholder = getPhonePlaceholder('IN');
                     }
                 })
